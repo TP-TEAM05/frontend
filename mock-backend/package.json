@@ -1,0 +1,13 @@
+{
+    "type": "module",
+    "main": "main.js",
+    "dependencies": {
+        "express": "^4.17.1",
+        "http": "^0.0.1-security",
+        "socket.io": "^4.7.2",
+        "typescript": "^5.2.2"
+    },
+    "devDependencies": {
+        "@types/express": "^4.17.1"
+    }
+}
