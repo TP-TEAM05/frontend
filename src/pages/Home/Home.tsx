@@ -1,6 +1,6 @@
 import "./Home.css";
 import React from "react";
-import {ReactComponent as RacingCarBlue} from "../../assets/racing_car_blue.svg";
+import {ReactComponent as RacingCarBlue} from "assets/racing_car_blue.svg";
 import {Link} from "react-router-dom";
 
 function Home() {

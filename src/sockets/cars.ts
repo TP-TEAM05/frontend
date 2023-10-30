@@ -1,6 +1,6 @@
 import {Manager} from "socket.io-client";
-import {carConnected, carDisconnected, carList, CarState} from "../state/car/carSlice";
-import {store} from "../state/store";
+import {carConnected, carDisconnected, carList, CarState} from "state/car/carSlice";
+import {store} from "state/store";
 
 export default function carsNamespace(manager: Manager) {
     manager.socket("/cars")

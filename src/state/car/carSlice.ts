@@ -8,7 +8,6 @@ export interface CarState {
     vin: string;
     name: string;
     color: string;
-    firmware_version: string;
     connected: boolean;
 }
 

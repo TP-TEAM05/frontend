@@ -26,8 +26,7 @@ setInterval(() => {
     let car = {
         vin: 'CARF11757U' + (i).toString().padStart(7, '0'),
         name: 'Car ' + i++,
-        color: ['#ff0000', '#00ff00', '#0000ff'][Math.floor(Math.random() * 3)],
-        firmware_version: '1.0.0',
+        color: ['#FF41D5', '#00ACD2', '#75D65D', '#F0A83C'][Math.floor(Math.random() * 3)],
         connected: true
     };
     cars.push(car);
