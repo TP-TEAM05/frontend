@@ -21,16 +21,16 @@ export default function AvailableCarsTable() {
 
     return (
         <div>
-            {cars.length === 0 && <p className="text-center">No cars available</p>}
+            {cars.length === 0 && <p className="text-center py-8">No cars available</p>}
             {cars.map((car) =>
-                <div key={car.vin}
+                <section key={car.vin}
                      className="flex justify-between p-4 bg-white columns-12 mb-4 rounded-lg  shadow-[0_0_6px_0_rgba(0,0,0,0.15)]">
                     <div className="flex flex-1">
                         <div className="flex items-center">
                             <div className="w-4 h-4 mr-3 rounded-full" style={{"background": car.color}}>&nbsp;</div>
                         </div>
                         <div>
-                            <div className="text-primary font-semibold text-base leading-tight">{car.name}</div>
+                            <h2 className="text-primary font-semibold text-base leading-tight">{car.name}</h2>
                             <div className={'italic text-xs leading-tight ' +
                                 (car.connected ? 'text-green-600' : 'text-neutral-500')}>{car.connected ? 'Available' : 'Offline'}</div>
                         </div>
@@ -47,7 +47,7 @@ export default function AvailableCarsTable() {
                                name={'session-' + car.vin} id={'session-' + car.vin}/>
                         <label className="text-xs ms-1" htmlFor={'session-' + car.vin}>Add to session</label>
                     </div>
-                </div>
+                </section>
             )}
 
         </div>

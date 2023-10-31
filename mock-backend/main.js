@@ -14,7 +14,7 @@ nsp.on("connection", (socket) => {
     socket.on("disconnect", () => {
         console.log("user disconnected");
     });
-    socket.on("get_cars", (getCarsSocket) => {
+    socket.on("get_cars", () => {
         console.log("get_cars");
         nsp.to(socket.id).emit("cars", cars);
     });
@@ -22,7 +22,7 @@ nsp.on("connection", (socket) => {
 });
 
 let i = 1;
-setInterval(() => {
+let carint = setInterval(() => {
     let car = {
         vin: 'CARF11757U' + (i).toString().padStart(7, '0'),
         name: 'Car ' + i++,
@@ -32,7 +32,11 @@ setInterval(() => {
     cars.push(car);
     nsp.emit("car_connected", car);
     console.log("car_connected", car);
+    if (i > 4) {
+        clearInterval(carint);
+    }
 }, 10000);
+
 
 
 setInterval(() => {
@@ -54,4 +58,25 @@ io.listen(3333, {
     cors: {
         origin: "http://localhost:3000",
     }
+});
+
+
+let sessions = [];
+
+nsp = io.of('/sessions');
+
+nsp.on("connection", (socket) => {
+    socket.on("get_sessions", () => {
+        console.log("get_sessions");
+        nsp.to(socket.id).emit("sessions", sessions);
+    });
+    socket.on("new_session", (s) => {
+        let session = {
+            name: s.name,
+            cars: s.cars
+        };
+        sessions.push(session);
+        console.log("new_session", session);
+        nsp.emit("new_session", session);
+    });
 });
