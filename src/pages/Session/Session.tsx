@@ -16,10 +16,10 @@ export default function Session() {
     }
 
     return (
-        <div className="new-session max-w-xl px-2 mx-auto">
-            <h1 className="text-primary text-2xl font-semibold text-center pt-8 pb-8">{session.name}</h1>
-
-
+        <div className="new-session">
+            <div className="w-screen flex justify-center pt-2 pb-2 border-b-2 border-stone-300">
+                <h1 className="text-center text-stone-800">{session.name}</h1>
+            </div>
         </div>
     );
 }
