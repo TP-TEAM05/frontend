@@ -13,15 +13,15 @@ const root = ReactDOM.createRoot(
 );
 Sockets.bindSockets();
 
+console.log("rendering");
+
 // @ts-ignore
 root.render(
-    <React.StrictMode>
-        <Provider store={store}>
-            <BrowserRouter>
-                <App/>
-            </BrowserRouter>
-        </Provider>
-    </React.StrictMode>
+        <BrowserRouter>
+            <Provider store={store}>
+            <App/>
+            </Provider>
+        </BrowserRouter>
 );
 
 // If you want to start measuring performance in your app, pass a function
