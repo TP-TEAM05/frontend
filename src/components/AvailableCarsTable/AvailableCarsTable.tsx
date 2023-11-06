@@ -2,20 +2,20 @@ import {useSelector} from "react-redux";
 import {RootState} from "state/store";
 import {useState} from "react";
 
-export default function AvailableCarsTable() {
+export default function AvailableCarsTable(props: { selectedCars: string[], setSelectedCars: (selectedCars: string[]) => void }) {
     const cars = useSelector((state: RootState) => state.cars.cars);
 
-    const [selectedCars, setSelectedCars] = useState([] as string[])
+
 
     function toggleCarSelection(vin: string) {
-        if (selectedCars.includes(vin)) {
-            setSelectedCars(
-                selectedCars.filter(
+        if (props.selectedCars.includes(vin)) {
+            props.setSelectedCars(
+                props.selectedCars.filter(
                     (carVin) => carVin !== vin
                 )
             );
         } else {
-            setSelectedCars([...selectedCars, vin]);
+            props.setSelectedCars([...props.selectedCars, vin]);
         }
     }
 
@@ -42,7 +42,7 @@ export default function AvailableCarsTable() {
                     <div className="flex-1 flex justify-end items-center">
                         <input type="checkbox"
                                className="form-checkbox"
-                               checked={selectedCars.includes(car.vin)}
+                               checked={props.selectedCars.includes(car.vin)}
                                onChange={() => toggleCarSelection(car.vin)}
                                name={'session-' + car.vin} id={'session-' + car.vin}/>
                         <label className="text-xs ms-1" htmlFor={'session-' + car.vin}>Add to session</label>

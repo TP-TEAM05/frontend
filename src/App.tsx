@@ -4,6 +4,7 @@ import {Link, Routes, Route, useLocation} from "react-router-dom";
 import NewSession from "pages/NewSession/NewSession";
 import LoadSession from "pages/LoadSession/LoadSession";
 import Home from "pages/Home/Home";
+import Session from "pages/Session/Session";
 
 function App() {
     const location = useLocation();
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/new-session" Component={NewSession}/>
 
                 <Route path="/load-session" Component={LoadSession}/>
+                <Route path="/session/:id" Component={Session} />
             </Routes>
         </div>
     );

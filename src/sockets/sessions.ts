@@ -1,8 +1,8 @@
-import {Manager} from "socket.io-client";
 import {store} from "state/store";
 import {sessionList, SessionState,  newSession} from "../state/session/sessionSlice";
+import {manager} from "./sockets";
 
-export default function sessionsNamespace(manager: Manager) {
+export default function sessionsNamespace() {
     manager.socket("/sessions")
         .on("connect", () => {
             console.log("connected");
@@ -17,3 +17,9 @@ export default function sessionsNamespace(manager: Manager) {
             store.dispatch(newSession(session));
         });
 }
+
+function createSession(session: { name: string, cars: string[] }) {
+    manager.socket("/sessions").emit("new_session", session);
+}
+
+export {createSession};

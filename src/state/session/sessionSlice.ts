@@ -6,12 +6,14 @@ interface SessionsState {
 }
 
 export interface SessionState {
+    id: number;
     name: string;
     cars: CarState[];
+    created_at: Date;
 }
 
 const initialState: SessionsState = {
-    sessions: [],
+    sessions: localStorage.getItem("sessions") ? JSON.parse(localStorage.getItem("sessions")!) : [],
 };
 
 const sessionSlice = createSlice({
@@ -20,9 +22,11 @@ const sessionSlice = createSlice({
     reducers: {
         sessionList(state, action: PayloadAction<SessionState[]>) {
             state.sessions = action.payload;
+            localStorage.setItem("sessions", JSON.stringify(action.payload));
         },
         newSession(state, action: PayloadAction<SessionState>) {
             state.sessions.push(action.payload);
+            localStorage.setItem("sessions", JSON.stringify(state.sessions));
         },
     }
 });

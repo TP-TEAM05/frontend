@@ -1,8 +1,8 @@
-import {Manager} from "socket.io-client";
 import {carConnected, carDisconnected, carList, CarState} from "state/car/carSlice";
 import {store} from "state/store";
+import {manager} from "./sockets";
 
-export default function carsNamespace(manager: Manager) {
+export default function carsNamespace() {
     manager.socket("/cars")
         .on("connect", () => {
             console.log("connected");

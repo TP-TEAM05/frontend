@@ -6,9 +6,9 @@ const io = new Server({ /* options */});
 
 let cars = [];
 
-let nsp = io.of('/cars');
+let nspcar = io.of('/cars');
 
-nsp.on("connection", (socket) => {
+nspcar.on("connection", (socket) => {
     console.log("a user connected");
     console.log(socket.id);
     socket.on("disconnect", () => {
@@ -16,7 +16,7 @@ nsp.on("connection", (socket) => {
     });
     socket.on("get_cars", () => {
         console.log("get_cars");
-        nsp.to(socket.id).emit("cars", cars);
+        nspcar.to(socket.id).emit("cars", cars);
     });
 
 });
@@ -30,7 +30,7 @@ let carint = setInterval(() => {
         connected: true
     };
     cars.push(car);
-    nsp.emit("car_connected", car);
+    nspcar.emit("car_connected", car);
     console.log("car_connected", car);
     if (i > 4) {
         clearInterval(carint);
@@ -47,9 +47,9 @@ setInterval(() => {
     let car = cars[index];
     car.connected = !car.connected;
     if (car.connected) {
-        nsp.emit("car_connected", car);
+        nspcar.emit("car_connected", car);
     } else {
-        nsp.emit("car_disconnected", car.vin);
+        nspcar.emit("car_disconnected", car.vin);
     }
 }, 3000);
 
@@ -63,20 +63,22 @@ io.listen(3333, {
 
 let sessions = [];
 
-nsp = io.of('/sessions');
+let nspsession = io.of('/sessions');
 
-nsp.on("connection", (socket) => {
+nspsession.on("connection", (socket) => {
     socket.on("get_sessions", () => {
         console.log("get_sessions");
-        nsp.to(socket.id).emit("sessions", sessions);
+        nspsession.to(socket.id).emit("sessions", sessions);
     });
     socket.on("new_session", (s) => {
         let session = {
+            id: sessions.length + 1,
             name: s.name,
-            cars: s.cars
+            cars: s.cars,
+            created_at: new Date()
         };
         sessions.push(session);
         console.log("new_session", session);
-        nsp.emit("new_session", session);
+        nspsession.emit("new_session", session);
     });
 });
