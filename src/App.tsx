@@ -11,9 +11,9 @@ function App() {
 
     return (
         <div className="App">
-            <header className="App-header py-4 px-16 md:px-16 flex justify-between border-b border-b-neutral-300">
+            <header className="App-header py-4 px-16 md:px-16 flex justify-between border-b border-b-neutral-300 h-14">
                 <Link to={"/"}><Logo/></Link>
-                {location.pathname !== "/new-session" && <Link to="/new-session" className="font-semibold text-primary hover:text-primary-hover">New Session</Link>}
+                {location.pathname !== "/new-session" && !location.pathname.startsWith("/session") && <Link to="/new-session" className="font-semibold text-primary hover:text-primary-hover">New Session</Link>}
             </header>
             <Routes>
                 <Route path="/" Component={Home}></Route>

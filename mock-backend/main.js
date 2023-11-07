@@ -71,10 +71,13 @@ nspsession.on("connection", (socket) => {
         nspsession.to(socket.id).emit("sessions", sessions);
     });
     socket.on("new_session", (s) => {
+
         let session = {
             id: sessions.length + 1,
             name: s.name,
-            cars: s.cars,
+            cars: s.cars.map(cvin =>
+                cars.find(c => c.vin === cvin)
+            ),
             created_at: new Date()
         };
         sessions.push(session);
