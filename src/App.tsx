@@ -1,26 +1,29 @@
 import React from "react";
-import logo from "./logo.svg";
-import "./App.css";
+import {ReactComponent as Logo} from "assets/recofiit_logo.svg";
+import {Link, Routes, Route, useLocation} from "react-router-dom";
+import NewSession from "pages/NewSession/NewSession";
+import LoadSession from "pages/LoadSession/LoadSession";
+import Home from "pages/Home/Home";
+import Session from "pages/Session/Session";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="text-red-500"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const location = useLocation();
+
+    return (
+        <div className="App">
+            <header className="App-header py-4 px-16 md:px-16 flex justify-between border-b border-b-neutral-300 h-14">
+                <Link to={"/"}><Logo/></Link>
+                {location.pathname !== "/new-session" && !location.pathname.startsWith("/session") && <Link to="/new-session" className="font-semibold text-primary hover:text-primary-hover">New Session</Link>}
+            </header>
+            <Routes>
+                <Route path="/" Component={Home}></Route>
+                <Route path="/new-session" Component={NewSession}/>
+
+                <Route path="/load-session" Component={LoadSession}/>
+                <Route path="/session/:id" Component={Session} />
+            </Routes>
+        </div>
+    );
 }
 
 export default App;

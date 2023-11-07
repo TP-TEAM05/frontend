@@ -1,0 +1,39 @@
+#container-home {
+    position: relative;
+}
+
+#container-home svg {
+    width: 192px;
+    position: fixed;
+    top: 96px;
+    transform: translateX(-50%);
+    left: 50%;
+    animation-name: arrive;
+    animation-duration: 0.8s;
+}
+
+#container-home a {
+    animation-name: appear;
+    animation-duration: 0.8s;
+}
+
+@keyframes arrive {
+    from {
+        top: 800px;
+    }
+    to {
+        top: 96px;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0
+    }
+    to {
+        opacity: 1;
+    }
+}
