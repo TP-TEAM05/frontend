@@ -1,6 +1,6 @@
 import React from "react";
 import {useSelector} from "react-redux";
-import {RootState} from "../../state/store";
+import {RootState} from "state/store";
 
 function AvailableCar(props: { vin: string, selectedCars?: string[], setSelectedCars?: (selectedCars: string[]) => void, toggleCarSelection?: (vin: string) => void, showCheckBox: boolean }) {
     const car = useSelector((state: RootState) => {

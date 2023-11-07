@@ -1,6 +1,6 @@
 import {useSelector} from "react-redux";
 import {RootState} from "state/store";
-import AvailableCar from "../AvailableCar/AvailableCar";
+import AvailableCar from "components/AvailableCar/AvailableCar";
 
 export default function AvailableCarsTable(props: { selectedCars: string[], setSelectedCars: (selectedCars: string[]) => void }) {
     const cars = useSelector((state: RootState) => state.cars.cars);

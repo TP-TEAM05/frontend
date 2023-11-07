@@ -1,14 +1,13 @@
 import React, {useState} from "react";
 import {Navigate, useParams} from "react-router-dom";
 import {useSelector} from "react-redux";
-import {RootState} from "../../state/store";
+import {RootState} from "state/store";
 import {LayersControl, MapContainer, Marker, Popup, TileLayer} from "react-leaflet";
 import 'leaflet/dist/leaflet.css';
 import {DivIcon, Util} from "leaflet";
 import ReactDOMServer from "react-dom/server";
 import {ReactComponent as RacingCar} from "assets/racing_car.svg";
-import availableCar from "../../components/AvailableCar/AvailableCar";
-import AvailableCar from "../../components/AvailableCar/AvailableCar";
+import AvailableCar from "components/AvailableCar/AvailableCar";
 
 export default function Session() {
     const {id} = useParams();
