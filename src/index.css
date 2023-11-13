@@ -68,7 +68,7 @@ button,
 
 /************ LEAFLET ************/
 .leaflet-container {
-    height: calc(100vh - 97px);
+    height: calc(100vh - 89px);
     width: 100vw;
     z-index: 0;
 }
