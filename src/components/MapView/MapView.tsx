@@ -88,7 +88,7 @@ export default function MapView(props: { session: SessionState, setViewMode: Rea
                     </Popup>
                 </Marker>
             )}
-            <button className="all-cars-data secondary-button absolute top-3 right-20 px-2 text-base shadow-sm" onClick={() => props.setViewMode('all')}>
+            <button className="button all-cars-data secondary-button absolute top-3 right-20 px-2 text-base shadow-sm" onClick={() => props.setViewMode('all')}>
                 All cars data
             </button>
         </MapContainer>

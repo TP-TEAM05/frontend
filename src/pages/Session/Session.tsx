@@ -12,6 +12,7 @@ export default function Session() {
 
     let [viewMode, setViewMode] = useState('map');
     let [carDetailVin, setCarDetailVin] = useState('');
+    let [controlledCarVin, setControlledCarVin] = useState('');
 
     const session = useSelector((state: RootState) => {
         return state.sessions.sessions.find((session) => session.id.toString() === id)
@@ -30,7 +31,7 @@ export default function Session() {
             {viewMode === 'map' ?
                 <div className="flex">
                     <MapView session={session} setViewMode={setViewMode} />
-                    <CarSidePanel session={session} carDetailVin={carDetailVin} setCarDetailVin={setCarDetailVin} />
+                    <CarSidePanel session={session} carDetailVin={carDetailVin} setCarDetailVin={setCarDetailVin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
                 </div> :
                 <div className="flex justify-center relative">
                     <button className="text-stone-800 absolute top-2 right-2" onClick={() => setViewMode('map')}>
@@ -41,7 +42,7 @@ export default function Session() {
                     </button>
                     {session.cars.map((car, i) =>
                         <div className={"w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " + (i === session.cars.length-1 ? "border-r border-r-neutral-300" : "")}>
-                            <CarDetail vin={car.vin}/>
+                            <CarDetail vin={car.vin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
                         </div>
                     )}
                 </div>
