@@ -46,6 +46,10 @@ button,
     align-items: center;
 }
 
+button:disabled {
+    opacity: 0.7;
+}
+
 .primary-button {
     background-color: rgb(var(--color-primary));
     color: white;

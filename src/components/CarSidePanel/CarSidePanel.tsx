@@ -3,7 +3,7 @@ import {SessionState} from "state/session/sessionSlice";
 import CarDetail from "components/CarDetail/CarDetail";
 import AvailableCar from "components/AvailableCar/AvailableCar";
 
-export default function CarSidePanel(props: { session: SessionState, carDetailVin: string, setCarDetailVin: React.Dispatch<React.SetStateAction<string>> }) {
+export default function CarSidePanel(props: { session: SessionState, carDetailVin: string, setCarDetailVin: React.Dispatch<React.SetStateAction<string>>, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
     const session = props.session;
 
     return (
@@ -11,14 +11,14 @@ export default function CarSidePanel(props: { session: SessionState, carDetailVi
             {props.carDetailVin === '' ?
                 <>
                     <div>
-                        {session.cars.map((car, i) => <div className="cursor-pointer"
+                        {session.cars.map((car, i) => <div key={car.vin} className="cursor-pointer"
                                                            onClick={() => props.setCarDetailVin(car.vin)}>
-                                <AvailableCar key={car.vin} vin={car.vin} showCheckBox={false}/>
+                                <AvailableCar vin={car.vin} showCheckBox={false}/>
                             </div>
                         )}
                     </div>
                     <button
-                        className="primary-button absolute bottom-16 w-48 -translate-x-1/2 left-1/2 flex justify-center items-center">
+                        className="button primary-button absolute bottom-16 w-48 -translate-x-1/2 left-1/2">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                              className="bi bi-play-fill mr-1" viewBox="0 0 16 16">
                             <path
@@ -34,7 +34,7 @@ export default function CarSidePanel(props: { session: SessionState, carDetailVi
                             <path fillRule="evenodd" d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"/>
                         </svg>
                     </button>
-                    <CarDetail vin={props.carDetailVin} />
+                    <CarDetail vin={props.carDetailVin} controlledCarVin={props.controlledCarVin} setControlledCarVin={props.setControlledCarVin}/>
                 </>
             }
         </div>
