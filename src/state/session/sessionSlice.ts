@@ -24,7 +24,7 @@ const sessionSlice = createSlice({
             state.sessions = action.payload;
             localStorage.setItem("sessions", JSON.stringify(action.payload));
         },
-        newSession(state, action: PayloadAction<SessionState>) {
+        addSession(state, action: PayloadAction<SessionState>) {
             state.sessions.push(action.payload);
             localStorage.setItem("sessions", JSON.stringify(state.sessions));
         },
@@ -33,4 +33,4 @@ const sessionSlice = createSlice({
 
 
 export default sessionSlice.reducer;
-export const {sessionList, newSession,} = sessionSlice.actions;
+export const {sessionList, addSession,} = sessionSlice.actions;

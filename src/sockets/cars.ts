@@ -1,26 +1,22 @@
-import {carConnected, carDisconnected, carList, CarState} from "state/car/carSlice";
+import {carList, CarState} from "state/car/carSlice";
 import {store} from "state/store";
-import {manager} from "./sockets";
+import {Message} from "./sockets";
+import {convertObjAttributes} from "../utils";
 
-export default function carsNamespace() {
-    manager.socket("/cars")
-        .on("connect", () => {
-            console.log("connected");
-            manager.socket("/cars").emit("get_cars");
-        })
-        .on("car_connected", (car: CarState) => {
-            console.log("car_connected", car);
-            store.dispatch(carConnected(car));
-        })
-        .on("car_disconnected", (vin: string) => {
-            console.log("car_disconnected", vin);
-            store.dispatch(carDisconnected(vin));
-        })
-        .on("disconnect", () => {
-            console.log("disconnected");
-        })
-        .on("cars", (cars: CarState[]) => {
-            console.log("cars", cars);
-            store.dispatch(carList(cars));
-        });
+export default function carsNamespace(data: Message) {
+    switch (data.endpoint) {
+        case "list": listCars(data.body); break;
+        default:
+            console.log("car: unknown endpoint", data.endpoint);
+    }
+}
+
+function listCars(body: Record<string, any>) {
+    let cars: CarState[] = body.map((i: object) => {
+        let obj = convertObjAttributes(i);
+        obj.connected = true;
+        return obj;
+    }) as CarState[];
+    console.log("cars", cars);
+    store.dispatch(carList(cars));
 }
