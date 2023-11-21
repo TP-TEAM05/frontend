@@ -4,15 +4,14 @@ import {createSession} from "sockets/sessions";
 import { useNavigate } from "react-router-dom";
 
 function NewSession() {
-    const navigate = useNavigate();
+    let navigate = useNavigate();
 
     const [sessionName, setSessionName] = useState('');
     const [selectedCars, setSelectedCars] = useState([] as string[]);
 
     function create() {
         let session = { name: sessionName, cars: selectedCars } as { name: string, cars: string[] };
-        createSession(session);
-        navigate('/');
+        createSession(session, navigate);
     }
 
     return (

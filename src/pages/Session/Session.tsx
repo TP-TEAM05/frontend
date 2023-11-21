@@ -41,7 +41,8 @@ export default function Session() {
                         </svg>
                     </button>
                     {session.cars.map((car, i) =>
-                        <div className={"w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " + (i === session.cars.length-1 ? "border-r border-r-neutral-300" : "")}>
+                        <div key={car.vin}
+                             className={"w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " + (i === session.cars.length-1 ? "border-r border-r-neutral-300" : "")}>
                             <CarDetail vin={car.vin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
                         </div>
                     )}
