@@ -13,7 +13,7 @@ export default function CarSidePanel(props: { session: SessionState, carDetailVi
                     <div>
                         {session.cars.map((car, i) => <div key={car.vin} className="cursor-pointer"
                                                            onClick={() => props.setCarDetailVin(car.vin)}>
-                                <AvailableCar vin={car.vin} showCheckBox={false}/>
+                                <AvailableCar car={car} showCheckBox={false}/>
                             </div>
                         )}
                     </div>

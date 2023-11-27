@@ -1,7 +1,7 @@
 import React from "react";
 import {CarState} from "state/car/carSlice";
 
-function AvailableCar(props: { car: CarState, selectedCars?: string[], setSelectedCars?: (selectedCars: string[]) => void, toggleCarSelection?: (vin: string) => void, showCheckBox: boolean }) {
+export default function AvailableCar(props: { car: CarState, selectedCars?: CarState[], setSelectedCars?: (selectedCars: CarState[]) => void, toggleCarSelection?: (vin: string) => void, showCheckBox: boolean }) {
     const car = props.car;
 
     if (car === undefined) {
@@ -29,8 +29,8 @@ function AvailableCar(props: { car: CarState, selectedCars?: string[], setSelect
                 {props.showCheckBox &&
                 <div className="flex-1 flex justify-end items-center">
                     <input type="checkbox"
-                           className="form-checkbox"
-                           checked={props.selectedCars?.includes(car.vin)}
+                           className="form-checkbox focus:shadow-none focus:ring-0 focus:ring-offset-0 focus:ring-transparent rounded"
+                           checked={props.selectedCars?.map((c) => c.vin).includes(car.vin)}
                            onChange={() => props.toggleCarSelection ? props.toggleCarSelection(car.vin) : () => {}}
                            name={'session-' + car.vin} id={'session-' + car.vin}/>
                     <label className="text-xs ms-1" htmlFor={'session-' + car.vin}>Add to session</label>
@@ -39,5 +39,3 @@ function AvailableCar(props: { car: CarState, selectedCars?: string[], setSelect
         </div>
     );
 }
-
-export default AvailableCar;

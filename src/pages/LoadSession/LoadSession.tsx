@@ -4,7 +4,7 @@ import {RootState} from "state/store";
 import AvailableSession from "components/AvailableSession/AvailableSession";
 import {useNavigate} from "react-router-dom";
 
-function LoadSession() {
+    export default function LoadSession() {
     const sessions = useSelector((state: RootState) => state.sessions.sessions);
     const [selectedSessionId, setSelectedSessionId] = useState(-1);
     const navigate = useNavigate();
@@ -24,5 +24,3 @@ function LoadSession() {
         </div>
     );
 }
-
-export default LoadSession;

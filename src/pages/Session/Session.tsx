@@ -26,7 +26,7 @@ export default function Session() {
     return (
         <div className="new-session max-w-screen">
             <div className="flex items-center justify-center py-1 border-b border-b-neutral-300">
-                <span className="block leading-tight text-neutral-500 mr-2">{formatDateTime(session.created_at).split(" ")[0]}</span>
+                <span className="block leading-tight text-neutral-500 mr-2">{formatDateTime(new Date(session.created_at)).split(" ")[0]}</span>
                 <h1 className="text-center text-stone-800">{session.name}</h1>
             </div>
 

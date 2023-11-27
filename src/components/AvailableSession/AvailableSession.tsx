@@ -22,7 +22,7 @@ function AvailableSession(props: { session: SessionState, selectedSessionId: num
                 </div>
                 <div className="flex-1 flex flex-col">
                     <span className="block italic text-xs leading-tight text-neutral-500">Created at</span>
-                    <span className="leading-tight">{formatDateTime(session.created_at)}</span>
+                    <span className="leading-tight">{formatDateTime(new Date(session.created_at))}</span>
                 </div>
             </section>
         </div>

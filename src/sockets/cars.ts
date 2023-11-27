@@ -1,7 +1,7 @@
-import {carList, CarState} from "state/car/carSlice";
+import {carList} from "state/car/carSlice";
 import {store} from "state/store";
 import {Message} from "./sockets";
-import {convertObjAttributes} from "../utils";
+import {carsValidation} from "validation/car";
 
 export default function carsNamespace(data: Message) {
     switch (data.endpoint) {
@@ -11,12 +11,8 @@ export default function carsNamespace(data: Message) {
     }
 }
 
-function listCars(body: Record<string, any>) {
-    let cars: CarState[] = body.map((i: object) => {
-        let obj = convertObjAttributes(i);
-        obj.connected = true;
-        return obj;
-    }) as CarState[];
+function listCars(body: any) {
+    let cars = carsValidation(body);
     console.log("cars", cars);
     store.dispatch(carList(cars));
 }

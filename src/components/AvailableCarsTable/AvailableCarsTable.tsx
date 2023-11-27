@@ -1,19 +1,22 @@
 import {useSelector} from "react-redux";
 import {RootState} from "state/store";
 import AvailableCar from "components/AvailableCar/AvailableCar";
+import {CarState} from "state/car/carSlice";
 
-export default function AvailableCarsTable(props: { selectedCars: string[], setSelectedCars: (selectedCars: string[]) => void }) {
+export default function AvailableCarsTable(props: { selectedCars: CarState[], setSelectedCars: (selectedCars: CarState[]) => void }) {
     const cars = useSelector((state: RootState) => state.cars.cars);
 
     function toggleCarSelection(vin: string) {
-        if (props.selectedCars.includes(vin)) {
+        if (props.selectedCars.find((car) => car.vin === vin)) {
             props.setSelectedCars(
                 props.selectedCars.filter(
-                    (carVin) => carVin !== vin
+                    (car) => car.vin !== vin
                 )
             );
         } else {
-            props.setSelectedCars([...props.selectedCars, vin]);
+            let car = cars.find((car) => car.vin === vin);
+            console.log([...props.selectedCars, car!])
+            props.setSelectedCars([...props.selectedCars, car!]);
         }
     }
 
