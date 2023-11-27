@@ -1,11 +1,8 @@
 import React from "react";
-import {useSelector} from "react-redux";
-import {RootState} from "state/store";
+import {CarState} from "state/car/carSlice";
 
-function AvailableCar(props: { vin: string, selectedCars?: string[], setSelectedCars?: (selectedCars: string[]) => void, toggleCarSelection?: (vin: string) => void, showCheckBox: boolean }) {
-    const car = useSelector((state: RootState) => {
-        return state.cars.cars.find((car) => car.vin === props.vin)
-    });
+function AvailableCar(props: { car: CarState, selectedCars?: string[], setSelectedCars?: (selectedCars: string[]) => void, toggleCarSelection?: (vin: string) => void, showCheckBox: boolean }) {
+    const car = props.car;
 
     if (car === undefined) {
         return <div/>;

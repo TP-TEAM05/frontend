@@ -15,7 +15,7 @@ function LoadSession() {
             <div>
                 {sessions.length === 0 && <p className="text-center py-8">No sessions available</p>}
                 {sessions.map((session) =>
-                    <AvailableSession key={session.id} id={session.id} selectedSessionId={selectedSessionId} setSelectedSessionId={setSelectedSessionId}/>
+                    <AvailableSession key={session.id} session={session} selectedSessionId={selectedSessionId} setSelectedSessionId={setSelectedSessionId}/>
                 )}
             </div>
             <div className="flex justify-center pt-8 pb-16">
