@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import CarDetail from "components/CarDetail/CarDetail";
 import MapView from "components/MapView/MapView";
 import CarSidePanel from "components/CarSidePanel/CarSidePanel";
+import {formatDateTime} from "utils";
 
 export default function Session() {
     const {id} = useParams();
@@ -24,7 +25,8 @@ export default function Session() {
 
     return (
         <div className="new-session max-w-screen">
-            <div className="flex justify-center py-1 border-b border-b-neutral-300">
+            <div className="flex items-center justify-center py-1 border-b border-b-neutral-300">
+                <span className="block leading-tight text-neutral-500 mr-2">{formatDateTime(session.created_at).split(" ")[0]}</span>
                 <h1 className="text-center text-stone-800">{session.name}</h1>
             </div>
 
