@@ -3,7 +3,7 @@ import {useSelector} from "react-redux";
 import {RootState} from "state/store";
 import {ReactComponent as RacingCar} from "assets/racing_car.svg";
 
-function CarDetail(props: { vin: string, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
+export default function CarDetail(props: { vin: string, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
     const car = useSelector((state: RootState) => {
         return state.cars.cars.find((car) => car.vin === props.vin)
     });
@@ -72,5 +72,3 @@ function CarDetail(props: { vin: string, controlledCarVin: string, setControlled
         </div>
     );
 }
-
-export default CarDetail;

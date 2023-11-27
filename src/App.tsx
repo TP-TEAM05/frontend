@@ -6,7 +6,7 @@ import LoadSession from "pages/LoadSession/LoadSession";
 import Home from "pages/Home/Home";
 import Session from "pages/Session/Session";
 
-function App() {
+export default function App() {
     const location = useLocation();
 
     return (
@@ -25,5 +25,3 @@ function App() {
         </div>
     );
 }
-
-export default App;

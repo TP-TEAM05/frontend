@@ -1,7 +1,8 @@
 import {store} from "state/store";
 import {addSession, sessionList, SessionState} from "state/session/sessionSlice";
 import {manager, Message} from "./sockets";
-import {convertObjAttributes} from "../utils";
+import sessionValidation, {sessionsValidation} from "validation/session";
+import {CarState} from "state/car/carSlice";
 
 let navigate: Function|null = null;
 
@@ -16,7 +17,7 @@ export default function sessionsNamespace(data: Message) {
 
 function listSessions(body: any) {
     if (!body) return;
-    let sessions: SessionState[] = body.map((i: object) => convertObjAttributes(i)) as SessionState[];
+    let sessions: SessionState[] = sessionsValidation(body);
     console.log("sessions", sessions);
     store.dispatch(sessionList(sessions));
 }
@@ -25,8 +26,10 @@ export function getSession() {
 
 }
 
-export function createSession(session: { name: string, cars: string[] }, nf: Function) {
+export function createSession(name: string, cars: CarState[], nf: Function) {
     navigate = nf;
+    let session: any = sessionValidation({ name: name, cars: [] });
+    session.cars = cars.map((i: CarState) => i.vin);
     manager.send(JSON.stringify({
         namespace: "session",
         endpoint: "create",
@@ -36,7 +39,7 @@ export function createSession(session: { name: string, cars: string[] }, nf: Fun
 
 function newSession(body: any) {
     if (!body) return;
-    let session: SessionState = convertObjAttributes(body) as SessionState;
+    let session: SessionState = sessionValidation(body);
     console.log("new_session", session);
     store.dispatch(addSession(session));
     if (!navigate) return;
