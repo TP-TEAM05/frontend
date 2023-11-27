@@ -9,7 +9,7 @@ export interface SessionState {
     id: number;
     name: string;
     cars: CarState[];
-    created_at: Date;
+    created_at: string;
 }
 
 const initialState: SessionsState = {
