@@ -28,7 +28,7 @@ export function getSession() {
 
 export function createSession(name: string, cars: CarState[], nf: Function) {
     navigate = nf;
-    let session: any = sessionValidation({ name: name, cars: [] });
+    let session: any = sessionValidation({ name: name, cars: cars });
     session.cars = cars.map((i: CarState) => i.vin);
     manager.send(JSON.stringify({
         namespace: "session",

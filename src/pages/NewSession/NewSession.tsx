@@ -16,6 +16,7 @@ export default function NewSession() {
 
     function create() {
         try {
+            console.log(selectedCars);
             createSession(sessionName, selectedCars, navigate);
         } catch (e) {
             if (e instanceof ZodError) {
