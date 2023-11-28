@@ -7,7 +7,7 @@ import CarDetail from "components/CarDetail/CarDetail";
 import MapView from "components/MapView/MapView";
 import CarSidePanel from "components/CarSidePanel/CarSidePanel";
 import {formatDateTime} from "utils";
-import {CarState} from "../../state/car/carSlice";
+import {CarState} from "state/car/carSlice";
 
 export default function Session() {
     const {id} = useParams();

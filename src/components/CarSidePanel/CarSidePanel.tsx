@@ -2,7 +2,7 @@ import React from "react";
 import {SessionState} from "state/session/sessionSlice";
 import CarDetail from "components/CarDetail/CarDetail";
 import AvailableCar from "components/AvailableCar/AvailableCar";
-import {CarState} from "../../state/car/carSlice";
+import {CarState} from "state/car/carSlice";
 
 export default function CarSidePanel(props: { session: SessionState, detailedCar: CarState|null, setDetailedCar: React.Dispatch<React.SetStateAction<CarState|null>>, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
     const session = props.session;
