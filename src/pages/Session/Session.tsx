@@ -7,12 +7,13 @@ import CarDetail from "components/CarDetail/CarDetail";
 import MapView from "components/MapView/MapView";
 import CarSidePanel from "components/CarSidePanel/CarSidePanel";
 import {formatDateTime} from "utils";
+import {CarState} from "state/car/carSlice";
 
 export default function Session() {
     const {id} = useParams();
 
     let [viewMode, setViewMode] = useState('map');
-    let [carDetailVin, setCarDetailVin] = useState('');
+    let [detailedCar, setDetailedCar] = useState(null as CarState|null);
     let [controlledCarVin, setControlledCarVin] = useState('');
 
     const session = useSelector((state: RootState) => {
@@ -33,7 +34,7 @@ export default function Session() {
             {viewMode === 'map' ?
                 <div className="flex">
                     <MapView session={session} setViewMode={setViewMode} />
-                    <CarSidePanel session={session} carDetailVin={carDetailVin} setCarDetailVin={setCarDetailVin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
+                    <CarSidePanel session={session} detailedCar={detailedCar} setDetailedCar={setDetailedCar} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
                 </div> :
                 <div className="flex justify-center relative">
                     <button className="text-stone-800 absolute top-2 right-2" onClick={() => setViewMode('map')}>
@@ -45,7 +46,7 @@ export default function Session() {
                     {session.cars.map((car, i) =>
                         <div key={car.vin}
                              className={"w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " + (i === session.cars.length-1 ? "border-r border-r-neutral-300" : "")}>
-                            <CarDetail vin={car.vin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
+                            <CarDetail car={car} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
                         </div>
                     )}
                 </div>
