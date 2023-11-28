@@ -1,53 +1,89 @@
-import React, {useState} from "react";
-import {Navigate, useParams} from "react-router-dom";
-import {useSelector} from "react-redux";
-import {RootState} from "state/store";
-import 'leaflet/dist/leaflet.css';
+import React, { useState } from "react";
+import { Navigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "state/store";
+import "leaflet/dist/leaflet.css";
 import CarDetail from "components/CarDetail/CarDetail";
 import MapView from "components/MapView/MapView";
 import CarSidePanel from "components/CarSidePanel/CarSidePanel";
 
 export default function Session() {
-    const {id} = useParams();
+  const { id } = useParams();
 
-    let [viewMode, setViewMode] = useState('map');
-    let [carDetailVin, setCarDetailVin] = useState('');
-    let [controlledCarVin, setControlledCarVin] = useState('');
+  let [viewMode, setViewMode] = useState("map");
+  let [carDetailVin, setCarDetailVin] = useState("");
+  let [controlledCarVin, setControlledCarVin] = useState("");
 
-    const session = useSelector((state: RootState) => {
-        return state.sessions.sessions.find((session) => session.id.toString() === id)
-    });
-
-    if (session === undefined) {
-        return <Navigate to="/" />;
-    }
-
-    return (
-        <div className="new-session max-w-screen">
-            <div className="flex justify-center py-1 border-b border-b-neutral-300">
-                <h1 className="text-center text-stone-800">{session.name}</h1>
-            </div>
-
-            {viewMode === 'map' ?
-                <div className="flex">
-                    <MapView session={session} setViewMode={setViewMode} />
-                    <CarSidePanel session={session} carDetailVin={carDetailVin} setCarDetailVin={setCarDetailVin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
-                </div> :
-                <div className="flex justify-center relative">
-                    <button className="text-stone-800 absolute top-2 right-2" onClick={() => setViewMode('map')}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-chevron-double-right" viewBox="0 0 16 16">
-                            <path fillRule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"/>
-                            <path fillRule="evenodd" d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"/>
-                        </svg>
-                    </button>
-                    {session.cars.map((car, i) =>
-                        <div key={car.vin}
-                             className={"w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " + (i === session.cars.length-1 ? "border-r border-r-neutral-300" : "")}>
-                            <CarDetail vin={car.vin} controlledCarVin={controlledCarVin} setControlledCarVin={setControlledCarVin}/>
-                        </div>
-                    )}
-                </div>
-            }
-        </div>
+  const session = useSelector((state: RootState) => {
+    return state.sessions.sessions.find(
+      (session) => session.id?.toString() === id
     );
+  });
+
+  if (session === undefined) {
+    return <Navigate to="/" />;
+  }
+
+  return (
+    <div className="new-session max-w-screen">
+      <div className="flex justify-center py-1 border-b border-b-neutral-300">
+        <h1 className="text-center text-stone-800">{session.name}</h1>
+      </div>
+
+      {viewMode === "map" ? (
+        <div className="flex">
+          <MapView session={session} setViewMode={setViewMode} />
+          <CarSidePanel
+            session={session}
+            carDetailVin={carDetailVin}
+            setCarDetailVin={setCarDetailVin}
+            controlledCarVin={controlledCarVin}
+            setControlledCarVin={setControlledCarVin}
+          />
+        </div>
+      ) : (
+        <div className="flex justify-center relative">
+          <button
+            className="text-stone-800 absolute top-2 right-2"
+            onClick={() => setViewMode("map")}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              className="bi bi-chevron-double-right"
+              viewBox="0 0 16 16"
+            >
+              <path
+                fillRule="evenodd"
+                d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"
+              />
+              <path
+                fillRule="evenodd"
+                d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"
+              />
+            </svg>
+          </button>
+          {session.cars.map((car, i) => (
+            <div
+              key={car.vin}
+              className={
+                "w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " +
+                (i === session.cars.length - 1
+                  ? "border-r border-r-neutral-300"
+                  : "")
+              }
+            >
+              <CarDetail
+                vin={car.vin}
+                controlledCarVin={controlledCarVin}
+                setControlledCarVin={setControlledCarVin}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
