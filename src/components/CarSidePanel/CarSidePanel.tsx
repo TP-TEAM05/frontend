@@ -2,17 +2,18 @@ import React from "react";
 import {SessionState} from "state/session/sessionSlice";
 import CarDetail from "components/CarDetail/CarDetail";
 import AvailableCar from "components/AvailableCar/AvailableCar";
+import {CarState} from "../../state/car/carSlice";
 
-export default function CarSidePanel(props: { session: SessionState, carDetailVin: string, setCarDetailVin: React.Dispatch<React.SetStateAction<string>>, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
+export default function CarSidePanel(props: { session: SessionState, detailedCar: CarState|null, setDetailedCar: React.Dispatch<React.SetStateAction<CarState|null>>, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
     const session = props.session;
 
     return (
         <div className="w-80 relative flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300">
-            {props.carDetailVin === '' ?
+            {props.detailedCar === null ?
                 <>
                     <div>
                         {session.cars.map((car, i) => <div key={car.vin} className="cursor-pointer"
-                                                           onClick={() => props.setCarDetailVin(car.vin)}>
+                                                           onClick={() => props.setDetailedCar(car)}>
                                 <AvailableCar car={car} showCheckBox={false}/>
                             </div>
                         )}
@@ -28,13 +29,13 @@ export default function CarSidePanel(props: { session: SessionState, carDetailVi
                     </button>
                 </> :
                 <>
-                    <button className="text-stone-800 absolute top-2 right-2" onClick={() => props.setCarDetailVin('')}>
+                    <button className="text-stone-800 absolute top-2 right-2" onClick={() => props.setDetailedCar(null)}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-chevron-double-right" viewBox="0 0 16 16">
                             <path fillRule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"/>
                             <path fillRule="evenodd" d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"/>
                         </svg>
                     </button>
-                    <CarDetail vin={props.carDetailVin} controlledCarVin={props.controlledCarVin} setControlledCarVin={props.setControlledCarVin}/>
+                    <CarDetail car={props.detailedCar} controlledCarVin={props.controlledCarVin} setControlledCarVin={props.setControlledCarVin}/>
                 </>
             }
         </div>
