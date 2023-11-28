@@ -24,7 +24,7 @@ export default function AvailableCarsTable(props: { selectedCars: CarState[], se
         <div>
             {cars.length === 0 && <p className="text-center py-8">No cars available</p>}
             {cars.map((car) =>
-                <AvailableCar key={car.vin} car={car} selectedCars={props.selectedCars} setSelectedCars={props.setSelectedCars} toggleCarSelection={toggleCarSelection} showCheckBox={true}/>
+                <AvailableCar key={car.vin} car={car} selectedCars={props.selectedCars} setSelectedCars={props.setSelectedCars} toggleCarSelection={toggleCarSelection}/>
             )}
 
         </div>
