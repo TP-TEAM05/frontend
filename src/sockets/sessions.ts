@@ -1,67 +1,85 @@
-import { store } from "state/store";
 import {
   addSession,
   sessionList,
   SessionState,
 } from "state/session/sessionSlice";
-import { manager, Message } from "./sockets";
+import { Message, useSendData } from "./sockets";
 import { useCallback } from "react";
 import { useValidateSession } from "validation/session";
 import { useSessionOutputMapping } from "pages/NewSession/useOutputMapping";
 import { convertObjAttributes } from "validation/utils";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 
-let navigate: Function | null = null;
+const useHandleList = () => {
+  const dispatch = useDispatch();
+  return useCallback(
+    (body: any) => {
+      if (!body) return;
+      let sessions: SessionState[] = body.map((s: any) =>
+        convertObjAttributes(s)
+      );
+      dispatch(sessionList(sessions));
+    },
+    [dispatch]
+  );
+};
 
-export default function sessionsNamespace(data: Message) {
-  switch (data.endpoint) {
-    case "list":
-      listSessions(data.body);
-      break;
-    case "create":
-      newSession(data.body);
-      break;
-    default:
-      console.log("session: unknown endpoint", data.endpoint);
-  }
-}
+const useHandleCreate = () => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  return useCallback(
+    (body: any) => {
+      if (!body) return;
+      const session = convertObjAttributes(body) as SessionState;
+      console.log("new_session", session);
+      dispatch(addSession(session));
 
-function listSessions(body: any) {
-  if (!body) return;
-  let sessions: SessionState[] = body.map((s: any) => convertObjAttributes(s));
-  store.dispatch(sessionList(sessions));
-}
+      navigate(`/session/${session.id}`);
+    },
+    [dispatch, navigate]
+  );
+};
+
+export const useGetSessionNamespace = () => {
+  const list = useHandleList();
+  const create = useHandleCreate();
+  return useCallback(
+    (m: Message) => {
+      switch (m.endpoint) {
+        case "list":
+          list(m.body);
+          break;
+        case "create":
+          create(m.body);
+          break;
+        default:
+          console.error("Session: unknown endpoint: ", m.endpoint);
+      }
+    },
+    [create, list]
+  );
+};
 
 export function getSession() {}
 
 export const useCreateSession = () => {
   const validate = useValidateSession();
   const outputMapping = useSessionOutputMapping();
+  const send = useSendData();
 
   return useCallback(
     (session: Partial<SessionState>) => {
-      const err = validate(session);
+      const data = validate(session);
 
-      console.log("err", err);
+      const outputData = outputMapping(data);
 
-      const outputData = outputMapping(session);
-
-      manager.send(
-        JSON.stringify({
-          namespace: "session",
-          endpoint: "create",
-          body: outputData,
-        })
-      );
+      send({
+        namespace: "session",
+        endpoint: "create",
+        body: outputData,
+      });
     },
-    [outputMapping, validate]
+    [outputMapping, send, validate]
   );
 };
-
-function newSession(body: any) {
-  if (!body) return;
-  let session: SessionState = body;
-  console.log("new_session", session);
-  store.dispatch(addSession(session));
-  if (!navigate) return;
-  navigate(`/session/${session.id}`);
-}

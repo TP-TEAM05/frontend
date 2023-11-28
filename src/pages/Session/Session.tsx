@@ -72,7 +72,7 @@ export default function Session() {
               key={car.vin}
               className={
                 "w-80 flex-grow-0 flex-shrink-0 flex-auto p-4 border-l border-l-neutral-300 " +
-                (i === session.cars.length - 1
+                (i === session.cars?.length - 1
                   ? "border-r border-r-neutral-300"
                   : "")
               }
