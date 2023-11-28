@@ -1,12 +1,9 @@
 import React from "react";
-import {useSelector} from "react-redux";
-import {RootState} from "state/store";
 import {ReactComponent as RacingCar} from "assets/racing_car.svg";
+import {CarState} from "state/car/carSlice";
 
-export default function CarDetail(props: { vin: string, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
-    const car = useSelector((state: RootState) => {
-        return state.cars.cars.find((car) => car.vin === props.vin)
-    });
+export default function CarDetail(props: { car: CarState, controlledCarVin: string, setControlledCarVin: (vin: string) => void }) {
+    const car = props.car;
 
     if (car === undefined) {
         return <div/>;
