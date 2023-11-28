@@ -32,7 +32,6 @@ const useHandleCreate = () => {
     (body: any) => {
       if (!body) return;
       const session = convertObjAttributes(body) as SessionState;
-      console.log("new_session", session);
       dispatch(addSession(session));
 
       navigate(`/session/${session.id}`);
