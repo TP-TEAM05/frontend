@@ -1,8 +1,8 @@
 import React from 'react';
 import { SessionState } from 'state/session/sessionSlice';
 import CarDetail from 'components/CarDetail/CarDetail';
-import AvailableCar from 'components/AvailableCar/AvailableCar';
 import { CarState } from 'state/car/carSlice';
+import SessionCar from 'components/SessionCar/SessionCar';
 
 export default function CarSidePanel(props: {
 	session: SessionState;
@@ -18,12 +18,12 @@ export default function CarSidePanel(props: {
 			{props.detailedCar === null ? (
 				<>
 					<div>
-						{session.cars.map((car, i) => (
+						{session.cars.map((car) => (
 							<div
 								key={car.vin}
 								className="cursor-pointer"
 								onClick={() => props.setDetailedCar(car)}>
-								<AvailableCar car={car} showCheckBox={false} />
+								<SessionCar car={car} />
 							</div>
 						))}
 					</div>

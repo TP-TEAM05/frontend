@@ -9,7 +9,7 @@ const useHandleList = () => {
 	return useCallback(
 		(body: any) => {
 			if (!body) return;
-			let cars = carsValidation(body);
+			const cars = carsValidation(body);
 			dispatch(carList(cars));
 		},
 		[dispatch]

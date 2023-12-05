@@ -14,7 +14,7 @@ export default function NewSession() {
 		cars: []
 	});
 
-	const [error, setError] = useState(null as ZodError | null);
+	const [error] = useState(null as ZodError | null);
 
 	const errors = useMemo(() => {
 		const carsErr = getErrors(error, 'cars');
