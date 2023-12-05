@@ -33,7 +33,6 @@ export default function AvailableCarsTable(props: {
           selectedCars={props.selectedCars}
           setSelectedCars={props.setSelectedCars}
           toggleCarSelection={toggleCarSelection}
-          showCheckBox={true}
         />
       ))}
     </div>
