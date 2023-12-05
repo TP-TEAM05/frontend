@@ -1,18 +1,33 @@
-import {carList} from "state/car/carSlice";
-import {store} from "state/store";
-import {Message} from "./sockets";
-import {carsValidation} from "validation/car";
+import { carList } from "state/car/carSlice";
+import { Message } from "./sockets";
+import { carsValidation } from "validation/car";
+import { useCallback } from "react";
+import { useDispatch } from "react-redux";
 
-export default function carsNamespace(data: Message) {
-    switch (data.endpoint) {
-        case "list": listCars(data.body); break;
+const useHandleList = () => {
+  const dispatch = useDispatch();
+  return useCallback(
+    (body: any) => {
+      if (!body) return;
+      let cars = carsValidation(body);
+      dispatch(carList(cars));
+    },
+    [dispatch]
+  );
+};
+
+export const useGetCarNamespace = () => {
+  const list = useHandleList();
+  return useCallback(
+    (m: Message) => {
+      switch (m.endpoint) {
+        case "list":
+          list(m.body);
+          break;
         default:
-            console.log("car: unknown endpoint", data.endpoint);
-    }
-}
-
-function listCars(body: any) {
-    let cars = carsValidation(body);
-    console.log("cars", cars);
-    store.dispatch(carList(cars));
-}
+          console.error("[Car] unknown endpoint: ", m.endpoint);
+      }
+    },
+    [list]
+  );
+};
