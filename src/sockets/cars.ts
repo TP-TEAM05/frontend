@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 const useHandleList = () => {
 	const dispatch = useDispatch();
 	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
 			const cars = carsValidation(body);

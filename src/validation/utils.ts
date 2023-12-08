@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export function convertObjAttributes(obj: Record<string, any>) {
 	const snakeCaseObject: Record<string, any> = {};
 	for (const key in obj) {
@@ -5,7 +6,7 @@ export function convertObjAttributes(obj: Record<string, any>) {
 			snakeCaseObject['id'] = obj[key];
 			continue;
 		}
-		if (obj.hasOwnProperty(key)) {
+		if (obj[key]) {
 			const snakeCaseKey = key.replace(/[A-Z]/g, (match) => `_${match.toLowerCase()}`);
 			const formattedKey = snakeCaseKey.startsWith('_') ? snakeCaseKey.slice(1) : snakeCaseKey;
 

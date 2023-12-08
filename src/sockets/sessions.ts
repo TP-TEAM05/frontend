@@ -10,8 +10,10 @@ import { useDispatch } from 'react-redux';
 const useHandleList = () => {
 	const dispatch = useDispatch();
 	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const sessions: SessionState[] = body.map((s: any) => convertObjAttributes(s));
 			dispatch(sessionList(sessions));
 		},
@@ -23,6 +25,7 @@ const useHandleCreate = () => {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();
 	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
 			const session = convertObjAttributes(body) as SessionState;
