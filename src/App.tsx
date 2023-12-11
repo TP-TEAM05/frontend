@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { ReactComponent as Logo } from 'assets/recofiit_logo.svg';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import NewSession from 'pages/NewSession/NewSession';
@@ -6,6 +6,10 @@ import LoadSession from 'pages/LoadSession/LoadSession';
 import Home from 'pages/Home/Home';
 import Session from 'pages/Session/Session';
 import { useSockets } from 'sockets/sockets';
+import { Menu, Transition } from '@headlessui/react';
+import Cars from 'pages/Configuration/Cars/Cars';
+import Controllers from 'pages/Configuration/Controllers/Controllers';
+import Sensors from 'pages/Configuration/Sensors/Sensors';
 
 export default function App() {
 	useSockets();
@@ -17,19 +21,68 @@ export default function App() {
 				<Link to={'/'}>
 					<Logo />
 				</Link>
-				{location.pathname !== '/new-session' && !location.pathname.startsWith('/session') && (
-					<Link
-						to="/new-session"
-						className="font-semibold text-primary hover:text-primary-hover hidden sm:block">
-						New Session
-					</Link>
-				)}
+				<div className="flex">
+					{!location.pathname.startsWith('/session') && (
+						<Menu as="div" className="relative hidden sm:inline-block text-left mr-12">
+							<div>
+								<Menu.Button className="inline-flex w-full justify-center font-semibold text-primary hover:text-primary-hover px-2">
+									Configuration
+								</Menu.Button>
+							</div>
+
+							<Transition
+								as={Fragment}
+								enter="transition ease-out duration-100"
+								enterFrom="transform opacity-0 scale-95"
+								enterTo="transform opacity-100 scale-100"
+								leave="transition ease-in duration-75"
+								leaveFrom="transform opacity-100 scale-100"
+								leaveTo="transform opacity-0 scale-95">
+								<Menu.Items className="absolute top-8 right-0 z-10 w-40 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+									<div className="py-2">
+										<Menu.Item>
+											<Link
+												to="/configuration/cars"
+												className="hover:text-primary-hover hidden sm:block px-4 py-0.5">
+												Cars
+											</Link>
+										</Menu.Item>
+										<Menu.Item>
+											<Link
+												to="/configuration/controllers"
+												className="hover:text-primary-hover hidden sm:block px-4 py-0.5">
+												Controllers
+											</Link>
+										</Menu.Item>
+										<Menu.Item>
+											<Link
+												to="/configuration/sensors"
+												className="hover:text-primary-hover hidden sm:block px-4 py-0.5">
+												Sensors
+											</Link>
+										</Menu.Item>
+									</div>
+								</Menu.Items>
+							</Transition>
+						</Menu>
+					)}
+					{location.pathname !== '/new-session' && !location.pathname.startsWith('/session') && (
+						<Link
+							to="/new-session"
+							className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2">
+							New Session
+						</Link>
+					)}
+				</div>
 			</header>
 			<Routes>
 				<Route path="/" Component={Home}></Route>
 				<Route path="/new-session" Component={NewSession} />
 				<Route path="/load-session" Component={LoadSession} />
 				<Route path="/session/:id" Component={Session} />
+				<Route path="/configuration/cars" Component={Cars} />
+				<Route path="/configuration/controllers" Component={Controllers} />
+				<Route path="/configuration/sensors" Component={Sensors} />
 			</Routes>
 		</div>
 	);
