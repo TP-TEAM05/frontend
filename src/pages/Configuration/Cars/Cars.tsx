@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
-import CarConfig from 'components/Configuration/CarConfig/CarConfig';
+import CarConfig from 'components/Configuration/Car/CarConfig/CarConfig';
 
 export default function Cars() {
 	const cars = useSelector((state: RootState) => state.cars.cars);
