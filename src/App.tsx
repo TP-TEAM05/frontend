@@ -24,7 +24,7 @@ export default function App() {
 				</Link>
 				<div className="flex">
 					{!location.pathname.startsWith('/session') && (
-						<Menu as="div" className="relative hidden sm:inline-block text-left mr-12">
+						<Menu as="div" className="relative hidden sm:inline-block text-left">
 							<div>
 								<Menu.Button className="inline-flex w-full justify-center font-semibold text-primary hover:text-primary-hover px-2">
 									Configuration
@@ -70,7 +70,7 @@ export default function App() {
 					{location.pathname !== '/new-session' && !location.pathname.startsWith('/session') && (
 						<Link
 							to="/new-session"
-							className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2">
+							className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
 							New Session
 						</Link>
 					)}
