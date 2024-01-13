@@ -1,31 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import CarConfig from 'components/Configuration/CarConfig/CarConfig';
+import Input from 'components/forms/Input/Input';
+import Modal from 'components/Modal/Modal';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import PlusButton from 'components/PlusButton/PlusButton';
 
 export default function Cars() {
 	const cars = useSelector((state: RootState) => state.cars.cars);
+	const [modalOpen, setModalOpen] = useState(false);
+
+	type Inputs = {
+		name: string;
+		vin: string;
+		color: string;
+	};
+
+	const {
+		register,
+		handleSubmit,
+		// watch,
+		formState: { errors }
+	} = useForm<Inputs>();
+	const onSubmit: SubmitHandler<Inputs> = (data) => console.log('submit', data);
 
 	return (
 		<div className="configuration-cars max-w-xl px-2 mx-auto">
 			<h1 className="text-primary text-2xl font-semibold text-center pt-8 pb-6">Cars</h1>
 			<div className="flex justify-end mb-4">
-				<button
-					type="button"
-					className="primary-button p-0 aspect-square h-8 flex justify-center items-center">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						fill="currentColor"
-						className="bi bi-plus-lg"
-						viewBox="0 0 16 16">
-						<path
-							fillRule="evenodd"
-							d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"
-						/>
-					</svg>
-				</button>
+				<PlusButton action={() => setModalOpen(true)} />
 			</div>
 			<div>
 				{cars?.length === 0 && <p className="text-center py-8">No cars available</p>}
@@ -33,6 +37,40 @@ export default function Cars() {
 					<CarConfig key={car.vin} car={car} />
 				))}
 			</div>
+
+			<Modal modalOpen={modalOpen} setModalOpen={setModalOpen} title="Add Car">
+				<form onSubmit={handleSubmit(onSubmit)}>
+					<Input<Inputs>
+						name="name"
+						label="Name"
+						required={true}
+						minLength={3}
+						register={register}
+						error={errors.name}
+					/>
+					<Input<Inputs>
+						name="vin"
+						label="VIN"
+						required={true}
+						minLength={17}
+						maxLength={17}
+						register={register}
+						error={errors.name}
+					/>
+					<Input<Inputs>
+						type="color"
+						name="color"
+						label="Color"
+						register={register}
+						error={errors.color}
+					/>
+					<div className="flex justify-end pt-12">
+						<button type="submit" className="w-36 button primary-button">
+							Save
+						</button>
+					</div>
+				</form>
+			</Modal>
 		</div>
 	);
 }

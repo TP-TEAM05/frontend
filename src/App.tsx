@@ -9,7 +9,6 @@ import { useSockets } from 'sockets/sockets';
 import { Menu, Transition } from '@headlessui/react';
 import Cars from 'pages/Configuration/Cars/Cars';
 import Controllers from 'pages/Configuration/Controllers/Controllers';
-import Sensors from 'pages/Configuration/Sensors/Sensors';
 import CarConfigDetail from 'pages/CarConfigDetail/CarConfigDetail';
 
 export default function App() {
@@ -55,13 +54,6 @@ export default function App() {
 												Controllers
 											</Link>
 										</Menu.Item>
-										<Menu.Item>
-											<Link
-												to="/configuration/sensors"
-												className="hover:text-primary-hover hidden sm:block px-4 py-0.5">
-												Sensors
-											</Link>
-										</Menu.Item>
 									</div>
 								</Menu.Items>
 							</Transition>
@@ -83,7 +75,6 @@ export default function App() {
 				<Route path="/session/:id" Component={Session} />
 				<Route path="/configuration/cars" Component={Cars} />
 				<Route path="/configuration/controllers" Component={Controllers} />
-				<Route path="/configuration/sensors" Component={Sensors} />
 				<Route path="/car/:vin" Component={CarConfigDetail} />
 			</Routes>
 		</div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function ControllerConfig(props: { controller: unknown }) {
 	const controller = props.controller;
@@ -9,9 +10,13 @@ export default function ControllerConfig(props: { controller: unknown }) {
 
 	return (
 		<div className="ControllerConfig">
-			<section
-				// key={controller.id}
-				className="flex justify-between p-4 bg-white columns-12 mb-4 rounded-lg  shadow-[0_0_6px_0_rgba(0,0,0,0.15)] flex-wrap"></section>
+			<Link to={'/controller/'}>
+				<section
+					// key={controller.id}
+					className="flex justify-between p-4 bg-white columns-12 mb-4 rounded-lg  shadow-[0_0_6px_0_rgba(0,0,0,0.15)] flex-wrap">
+					<h3 className="text-primary font-semibold text-base leading-tight">Controller 1</h3>
+				</section>
+			</Link>
 		</div>
 	);
 }
