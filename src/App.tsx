@@ -10,6 +10,7 @@ import { Menu, Transition } from '@headlessui/react';
 import Cars from 'pages/Configuration/Cars/Cars';
 import Controllers from 'pages/Configuration/Controllers/Controllers';
 import CarConfigDetail from 'pages/CarConfigDetail/CarConfigDetail';
+import ControllerConfigDetail from 'pages/ControllerConfigDetail/ControllerConfigDetail';
 
 export default function App() {
 	useSockets();
@@ -76,6 +77,7 @@ export default function App() {
 				<Route path="/configuration/cars" Component={Cars} />
 				<Route path="/configuration/controllers" Component={Controllers} />
 				<Route path="/car/:vin" Component={CarConfigDetail} />
+				<Route path="/controller/:id" Component={ControllerConfigDetail} />
 			</Routes>
 		</div>
 	);

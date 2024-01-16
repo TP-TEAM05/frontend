@@ -6,7 +6,6 @@ export default function Controllers() {
 	// const controllers TODO
 
 	// type Inputs = {
-	// 	carVin: string;
 	// 	name: string;
 	// 	type: string;
 	// 	description: string;
