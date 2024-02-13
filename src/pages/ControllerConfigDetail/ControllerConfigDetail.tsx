@@ -85,6 +85,15 @@ export default function ControllerConfigDetail() {
 						error={errors.name}
 					/>
 					<Input<Inputs>
+						name="type"
+						label="Type"
+						required={true}
+						minLength={3}
+						register={register}
+						// defaultValue={controller.name} TODO
+						error={errors.type}
+					/>
+					<Input<Inputs>
 						type="description"
 						name="description"
 						label="Description"
