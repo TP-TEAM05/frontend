@@ -71,14 +71,29 @@ const useHandleDelete = () => {
 	);
 };
 
+const useHandleLive = () => {
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any, session_id: number) => {
+			if (!body) return;
+			console.log(session_id, body);
+			// const session = convertObjAttributes(body) as SessionState;
+			// dispatch(removeSession(session.id));
+		},
+		[dispatch]
+	);
+};
+
 export const useGetSessionNamespace = () => {
 	const list = useHandleList();
 	const create = useHandleCreate();
 	const update = useHandleUpdate();
 	const del = useHandleDelete();
+	const live = useHandleLive();
 	return useCallback(
 		(m: Message) => {
-			switch (m.endpoint) {
+			switch (m.endpoint.split('/')[0]) {
 				case 'list':
 					list(m.body);
 					break;
@@ -90,6 +105,9 @@ export const useGetSessionNamespace = () => {
 					break;
 				case 'delete':
 					del(m.body);
+					break;
+				case 'live':
+					live(m.body, parseInt(m.endpoint.split('/')[1]));
 					break;
 				default:
 					console.error('[Session] unknown endpoint: ', m.endpoint);
