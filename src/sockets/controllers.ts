@@ -1,6 +1,6 @@
 import {
-	controllerList,
 	addController,
+	controllerList,
 	ControllerState,
 	removeController
 } from 'state/controller/controllerSlice';

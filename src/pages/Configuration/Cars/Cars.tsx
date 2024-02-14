@@ -6,10 +6,12 @@ import Input from 'components/forms/Input/Input';
 import Modal from 'components/Modal/Modal';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import PlusButton from 'components/PlusButton/PlusButton';
+import { useCreateCar } from 'sockets/cars';
 
 export default function Cars() {
 	const cars = useSelector((state: RootState) => state.cars.cars);
 	const [modalOpen, setModalOpen] = useState(false);
+	const createCar = useCreateCar();
 
 	type Inputs = {
 		name: string;
@@ -23,7 +25,13 @@ export default function Cars() {
 		// watch,
 		formState: { errors }
 	} = useForm<Inputs>();
-	const onSubmit: SubmitHandler<Inputs> = (data) => console.log('submit', data);
+	const onSubmit: SubmitHandler<Inputs> = (data) => {
+		console.log(data.color);
+		const ret = createCar({ name: data.name, vin: data.vin, color: data.color });
+		if (ret === undefined) setModalOpen(false);
+
+		return ret;
+	};
 
 	return (
 		<div className="configuration-cars max-w-xl px-2 mx-auto">

@@ -1,4 +1,4 @@
-import { carList, addCar, CarState, removeCar } from 'state/car/carSlice';
+import { addCar, carList, CarState, removeCar } from 'state/car/carSlice';
 import { Message, useSendData } from './sockets';
 import { useValidateCar, useValidateCars } from 'validation/car';
 import { useCallback } from 'react';
@@ -134,6 +134,7 @@ export const useDeleteCar = () => {
 		(car: Partial<CarState>) => {
 			const data = validate(car);
 
+			console.log(data.vin);
 			send({
 				namespace: 'car',
 				endpoint: 'delete',

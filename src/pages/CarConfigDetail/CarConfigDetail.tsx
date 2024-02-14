@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { RootState } from 'state/store';
 import Input from 'components/forms/Input/Input';
 import { useSelector } from 'react-redux';
@@ -10,6 +10,7 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import ControllerConfig from 'components/Configuration/ControllerConfig/ControllerConfig';
 import PlusButton from 'components/PlusButton/PlusButton';
 import BackButton from 'components/BackButton/BackButton';
+import { useDeleteCar, useUpdateCar } from 'sockets/cars';
 
 export default function CarConfigDetail() {
 	const { vin } = useParams();
@@ -17,6 +18,11 @@ export default function CarConfigDetail() {
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
+
+	const updateCar = useUpdateCar();
+	const deleteCar = useDeleteCar();
+
+	const navigate = useNavigate();
 
 	type Inputs = {
 		name: string;
@@ -29,7 +35,22 @@ export default function CarConfigDetail() {
 		// watch,
 		formState: { errors }
 	} = useForm<Inputs>();
-	const onSubmit: SubmitHandler<Inputs> = (data) => console.log('submit', data);
+	const onSubmit: SubmitHandler<Inputs> = (data) => {
+		const ret = updateCar({ name: data.name, color: data.color, vin: car?.vin });
+		if (ret === undefined) setEditModalOpen(false);
+
+		return ret;
+	};
+
+	const onDelete = () => {
+		const ret = car !== undefined ? deleteCar(car) : null;
+		if (ret === undefined) {
+			setDeleteModalOpen(false);
+			navigate('/configuration/cars');
+		}
+
+		return ret;
+	};
 
 	if (car === undefined) {
 		return <div />;
@@ -106,10 +127,7 @@ export default function CarConfigDetail() {
 			<Modal modalOpen={deleteModalOpen} setModalOpen={setDeleteModalOpen} title="Delete Car">
 				<p>Are you sure you want to delete {car.name}?</p>
 				<div className="flex flex-row-reverse pt-6">
-					<button
-						type="button"
-						className="w-36 button danger-button"
-						onClick={() => setDeleteModalOpen(false)}>
+					<button type="button" className="w-36 button danger-button" onClick={() => onDelete()}>
 						Delete
 					</button>
 					<button

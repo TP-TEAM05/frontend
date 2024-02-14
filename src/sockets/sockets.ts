@@ -12,7 +12,7 @@ export interface Message {
 
 export const useSendData = () => {
 	if (manager.readyState !== manager.OPEN) {
-		console.error('Socket not ready');
+		console.warn('Socket not ready');
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		return (_: Message) => {
 			return undefined;
