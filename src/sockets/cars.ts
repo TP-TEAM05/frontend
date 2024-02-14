@@ -1,17 +1,62 @@
-import { carList } from 'state/car/carSlice';
-import { Message } from './sockets';
-import { carsValidation } from 'validation/car';
+import { carList, addCar, CarState, removeCar } from 'state/car/carSlice';
+import { Message, useSendData } from './sockets';
+import { useValidateCar, useValidateCars } from 'validation/car';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
+import { convertObjAttributes } from 'validation/utils';
 
 const useHandleList = () => {
+	const dispatch = useDispatch();
+	const validate = useValidateCars();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const cars = validate(body);
+			dispatch(carList(cars));
+		},
+		[dispatch, validate]
+	);
+};
+
+const useHandleCreate = () => {
+	// const navigate = useNavigate();
 	const dispatch = useDispatch();
 	return useCallback(
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const cars = carsValidation(body);
-			dispatch(carList(cars));
+			const car = convertObjAttributes(body) as CarState;
+			dispatch(addCar(car));
+		},
+		[dispatch]
+	);
+};
+
+const useHandleUpdate = () => {
+	// const navigate = useNavigate();
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const car = convertObjAttributes(body) as CarState;
+			dispatch(removeCar(car.vin));
+			dispatch(addCar(car));
+		},
+		[dispatch]
+	);
+};
+
+const useHandleDelete = () => {
+	// const navigate = useNavigate();
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const car = convertObjAttributes(body) as CarState;
+			dispatch(removeCar(car.vin));
 		},
 		[dispatch]
 	);
@@ -19,16 +64,82 @@ const useHandleList = () => {
 
 export const useGetCarNamespace = () => {
 	const list = useHandleList();
+	const create = useHandleCreate();
+	const update = useHandleUpdate();
+	const del = useHandleDelete();
 	return useCallback(
 		(m: Message) => {
 			switch (m.endpoint) {
 				case 'list':
 					list(m.body);
 					break;
+				case 'create':
+					create(m.body);
+					break;
+				case 'update':
+					update(m.body);
+					break;
+				case 'delete':
+					del(m.body);
+					break;
 				default:
 					console.error('[Car] unknown endpoint: ', m.endpoint);
 			}
 		},
-		[list]
+		[list, create]
+	);
+};
+
+export const useCreateCar = () => {
+	const validate = useValidateCar();
+	const send = useSendData();
+
+	return useCallback(
+		(car: Partial<CarState>) => {
+			const data = validate(car);
+
+			send({
+				namespace: 'car',
+				endpoint: 'create',
+				body: data
+			});
+		},
+		[send, validate]
+	);
+};
+
+export const useUpdateCar = () => {
+	const validate = useValidateCar();
+	const send = useSendData();
+
+	return useCallback(
+		(car: Partial<CarState>) => {
+			const data = validate(car);
+
+			send({
+				namespace: 'car',
+				endpoint: 'update',
+				body: data
+			});
+		},
+		[send, validate]
+	);
+};
+
+export const useDeleteCar = () => {
+	const validate = useValidateCar();
+	const send = useSendData();
+
+	return useCallback(
+		(car: Partial<CarState>) => {
+			const data = validate(car);
+
+			send({
+				namespace: 'car',
+				endpoint: 'delete',
+				body: data
+			});
+		},
+		[send, validate]
 	);
 };

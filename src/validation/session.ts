@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { SessionState } from 'state/session/sessionSlice';
-import { carSchema } from './car';
+import { useCarSchema } from './car';
 import { convertObjAttributes } from './utils';
 import { useCallback, useMemo } from 'react';
 
-export const useSessionSchema = () =>
-	useMemo(
+export const useSessionSchema = () => {
+	const carSchema = useCarSchema();
+	return useMemo(
 		() =>
 			z.object({
 				id: z.number().default(0),
@@ -19,8 +20,9 @@ export const useSessionSchema = () =>
 					.datetime()
 					.default(() => new Date().toISOString())
 			}),
-		[]
+		[carSchema]
 	);
+};
 
 export const useValidateSession = () => {
 	const schema = useSessionSchema();

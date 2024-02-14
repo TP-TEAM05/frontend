@@ -1,8 +1,13 @@
-import { addSession, sessionList, SessionState } from 'state/session/sessionSlice';
+import {
+	addSession,
+	removeSession,
+	sessionList,
+	SessionState,
+	useSessionOutputMapping
+} from 'state/session/sessionSlice';
 import { Message, useSendData } from './sockets';
 import { useCallback } from 'react';
 import { useValidateSession } from 'validation/session';
-import { useSessionOutputMapping } from 'pages/NewSession/useOutputMapping';
 import { convertObjAttributes } from 'validation/utils';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -37,9 +42,40 @@ const useHandleCreate = () => {
 	);
 };
 
+const useHandleUpdate = () => {
+	// const navigate = useNavigate();
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const session = convertObjAttributes(body) as SessionState;
+			dispatch(removeSession(session.id));
+			dispatch(addSession(session));
+		},
+		[dispatch]
+	);
+};
+
+const useHandleDelete = () => {
+	// const navigate = useNavigate();
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const session = convertObjAttributes(body) as SessionState;
+			dispatch(removeSession(session.id));
+		},
+		[dispatch]
+	);
+};
+
 export const useGetSessionNamespace = () => {
 	const list = useHandleList();
 	const create = useHandleCreate();
+	const update = useHandleUpdate();
+	const del = useHandleDelete();
 	return useCallback(
 		(m: Message) => {
 			switch (m.endpoint) {
@@ -49,15 +85,19 @@ export const useGetSessionNamespace = () => {
 				case 'create':
 					create(m.body);
 					break;
+				case 'update':
+					update(m.body);
+					break;
+				case 'delete':
+					del(m.body);
+					break;
 				default:
-					console.error('Session: unknown endpoint: ', m.endpoint);
+					console.error('[Session] unknown endpoint: ', m.endpoint);
 			}
 		},
 		[create, list]
 	);
 };
-
-export function getSession() {}
 
 export const useCreateSession = () => {
 	const validate = useValidateSession();
@@ -77,5 +117,47 @@ export const useCreateSession = () => {
 			});
 		},
 		[outputMapping, send, validate]
+	);
+};
+
+export const useUpdateSession = () => {
+	const validate = useValidateSession();
+	const outputMapping = useSessionOutputMapping();
+	const send = useSendData();
+
+	return useCallback(
+		(session: Partial<SessionState>) => {
+			const data = validate(session);
+
+			const outputData = outputMapping(data);
+
+			send({
+				namespace: 'session',
+				endpoint: 'update',
+				body: outputData
+			});
+		},
+		[send, validate]
+	);
+};
+
+export const useDeleteSession = () => {
+	const validate = useValidateSession();
+	const outputMapping = useSessionOutputMapping();
+	const send = useSendData();
+
+	return useCallback(
+		(session: Partial<SessionState>) => {
+			const data = validate(session);
+
+			const outputData = outputMapping(data);
+
+			send({
+				namespace: 'session',
+				endpoint: 'delete',
+				body: outputData
+			});
+		},
+		[send, validate]
 	);
 };

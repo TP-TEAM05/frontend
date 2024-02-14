@@ -19,7 +19,7 @@ const carSlice = createSlice({
 	name: 'car',
 	initialState,
 	reducers: {
-		carConnected(state, action: PayloadAction<CarState>) {
+		addCar(state, action: PayloadAction<CarState>) {
 			const car = state.cars.find((car) => car.vin === action.payload.vin);
 			if (car !== undefined) {
 				car.connected = true;
@@ -27,13 +27,8 @@ const carSlice = createSlice({
 				state.cars.push(action.payload);
 			}
 		},
-		carDisconnected(state, action: PayloadAction<string>) {
-			state.cars = state.cars.map((car) => {
-				if (car.vin === action.payload) {
-					car.connected = false;
-				}
-				return car;
-			});
+		removeCar(state, action: PayloadAction<string>) {
+			state.cars = state.cars.filter((car) => car.vin !== action.payload);
 		},
 		carList(state, action: PayloadAction<CarState[]>) {
 			state.cars = action.payload;
@@ -42,4 +37,4 @@ const carSlice = createSlice({
 });
 
 export default carSlice.reducer;
-export const { carConnected, carDisconnected, carList } = carSlice.actions;
+export const { addCar, removeCar, carList } = carSlice.actions;
