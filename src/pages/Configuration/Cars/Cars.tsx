@@ -26,7 +26,6 @@ export default function Cars() {
 		formState: { errors }
 	} = useForm<Inputs>();
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
-		console.log(data.color);
 		const ret = createCar({ name: data.name, vin: data.vin, color: data.color });
 		if (ret === undefined) setModalOpen(false);
 
@@ -34,10 +33,12 @@ export default function Cars() {
 	};
 
 	return (
-		<div className="configuration-cars max-w-xl px-2 mx-auto">
-			<h1 className="text-primary text-2xl font-semibold text-center pt-8 pb-6">Cars</h1>
-			<div className="flex justify-end mb-4">
-				<PlusButton action={() => setModalOpen(true)} />
+		<div className="configuration-cars max-w-xl mx-auto">
+			<div className="flex justify-between items-center pt-8 pb-6">
+				<h1 className="text-primary text-xl font-semibold">Cars</h1>
+				<div className="flex justify-end">
+					<PlusButton action={() => setModalOpen(true)} />
+				</div>
 			</div>
 			<div>
 				{cars?.length === 0 && <p className="text-center py-8">No cars available</p>}

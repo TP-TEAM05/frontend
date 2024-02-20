@@ -1,4 +1,4 @@
-import { sensorList, addSensor, SensorState, removeSensor } from 'state/sensor/sensorSlice';
+import { addSensor, removeSensor, sensorList, SensorState } from 'state/sensor/sensorSlice';
 import { Message, useSendData } from './sockets';
 import { useValidateSensor, useValidateSensors } from 'validation/sensor';
 import { useCallback } from 'react';

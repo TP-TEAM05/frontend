@@ -43,6 +43,20 @@ export const useSockets = () => {
 					body: {}
 				})
 			);
+			manager.send(
+				JSON.stringify({
+					namespace: 'controller',
+					endpoint: 'list',
+					body: {}
+				})
+			);
+			manager.send(
+				JSON.stringify({
+					namespace: 'sensor',
+					endpoint: 'list',
+					body: {}
+				})
+			);
 		};
 
 		manager.onmessage = (message) => {
