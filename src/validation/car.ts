@@ -36,6 +36,7 @@ export const useValidateCars = () => {
 	const schema = useCarSchema();
 	return useCallback(
 		(cars: Partial<CarState>[]) => {
+			console.log(cars);
 			return cars.map((car) => schema.parse(convertObjAttributes(car)));
 		},
 		[schema]

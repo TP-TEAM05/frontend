@@ -18,9 +18,11 @@ const useHandleList = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			const sessions: SessionState[] = body.map((s: any) => convertObjAttributes(s));
-			dispatch(sessionList(sessions));
+			if (body.length > 0) {
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				const sessions: SessionState[] = body.map((s: any) => convertObjAttributes(s));
+				dispatch(sessionList(sessions));
+			}
 		},
 		[dispatch]
 	);

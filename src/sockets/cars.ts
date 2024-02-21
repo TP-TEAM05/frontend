@@ -12,8 +12,10 @@ const useHandleList = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const cars = validate(body);
-			dispatch(carList(cars));
+			if (body.length > 0) {
+				const cars = validate(body);
+				dispatch(carList(cars));
+			}
 		},
 		[dispatch, validate]
 	);
