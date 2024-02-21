@@ -4,16 +4,15 @@ import ControllerConfig from 'components/Configuration/ControllerConfig/Controll
 import Input from 'components/forms/Input/Input';
 import Modal from 'components/Modal/Modal';
 import { SubmitHandler, useForm } from 'react-hook-form';
+import { useCreateController, useListController } from 'sockets/controllers';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
-import { useCreateController } from 'sockets/controllers';
 
-export default function Controllers(props: { carId?: number | undefined | string }) {
-	// TODO LSE display only controllers for the particular car
-	const controllers =
-		props.carId === undefined
-			? useSelector((state: RootState) => state.controllers.controllers)
-			: null;
+export default function Controllers(props: { carVin?: string | null }) {
+	const listController = useListController();
+	listController(props.carVin ?? null);
+
+	const controllers = useSelector((state: RootState) => state.controllers.controllers);
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const createController = useCreateController();
@@ -22,6 +21,8 @@ export default function Controllers(props: { carId?: number | undefined | string
 		name: string;
 		type: string;
 		description: string;
+		firmware_id: number;
+		vin: string;
 	};
 
 	const {
@@ -34,7 +35,9 @@ export default function Controllers(props: { carId?: number | undefined | string
 		const ret = createController({
 			name: data.name,
 			type: data.type,
-			description: data.description
+			description: data.description,
+			firmware_id: data.firmware_id,
+			vin: data.vin
 		});
 		if (ret === undefined) setModalOpen(false);
 

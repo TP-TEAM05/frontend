@@ -95,6 +95,26 @@ export const useGetControllerNamespace = () => {
 	);
 };
 
+export const useListController = () => {
+	const send = useSendData();
+
+	return useCallback(
+		(carVin: string | null) => {
+			let data = {};
+			if (carVin !== null) {
+				data = { car_vin: carVin };
+			}
+
+			send({
+				namespace: 'controller',
+				endpoint: 'list',
+				body: data
+			});
+		},
+		[send]
+	);
+};
+
 export const useCreateController = () => {
 	const validate = useValidateController();
 	const send = useSendData();

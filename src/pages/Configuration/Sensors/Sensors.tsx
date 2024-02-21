@@ -9,7 +9,6 @@ import { useCreateSensor } from 'sockets/sensors';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
 
 export default function Sensors(props: { controllerId: number | null }) {
-	// TODO LSE display only sensors for the particular controller
 	const sensors =
 		props.controllerId === null ? useSelector((state: RootState) => state.sensors.sensors) : null;
 

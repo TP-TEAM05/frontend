@@ -22,6 +22,7 @@ export const useSensorSchema = () =>
 					'GPS_DIRECTION',
 					'MAGNETOMETER_DIRECTION'
 				]),
+				controller_id: z.number().nonnegative(),
 				created_at: z
 					.string()
 					.datetime()

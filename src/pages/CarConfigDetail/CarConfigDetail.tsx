@@ -89,7 +89,7 @@ export default function CarConfigDetail() {
 					</div>
 				</div>
 
-				<Controllers carId={car?.vin} />
+				<Controllers carVin={car?.vin} />
 
 				{/*<div>*/}
 				{/*	<ControllerConfig controller={null} />*/}

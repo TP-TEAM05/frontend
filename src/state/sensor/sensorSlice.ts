@@ -8,6 +8,7 @@ export interface SensorState {
 	id: number;
 	name: string;
 	sensor_type: string;
+	controller_id: number;
 }
 
 const initialState: SensorsState = {

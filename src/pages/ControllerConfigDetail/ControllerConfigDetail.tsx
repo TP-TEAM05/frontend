@@ -17,7 +17,7 @@ export default function ControllerConfigDetail() {
 		(c) => c.id.toString() === id
 	);
 	// TODO only for the particular controller
-	const sensors = useSelector((state: RootState) => state.sensors.sensors);
+	// const sensors = useSelector((state: RootState) => state.sensors.sensors);
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
@@ -31,6 +31,8 @@ export default function ControllerConfigDetail() {
 		name: string;
 		type: string;
 		description: string;
+		firmware_id: number;
+		vin: string;
 	};
 
 	const {
@@ -44,7 +46,9 @@ export default function ControllerConfigDetail() {
 		const ret = updateController({
 			name: data.name,
 			type: data.type,
-			description: data.description
+			description: data.description,
+			firmware_id: data.firmware_id,
+			vin: data.vin
 		});
 		if (ret === undefined) setEditModalOpen(false);
 
