@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { VehicleState } from '../session/sessionSlice';
 
 interface CarsState {
 	cars: CarState[];
@@ -9,6 +10,7 @@ export interface CarState {
 	name: string;
 	color: string;
 	connected: boolean;
+	vehicleState?: VehicleState;
 }
 
 const initialState: CarsState = {

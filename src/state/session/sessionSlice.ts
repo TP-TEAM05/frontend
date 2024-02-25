@@ -13,6 +13,27 @@ export interface SessionState {
 	created_at: string;
 }
 
+export interface VehicleState {
+	vin: string;
+	distance_lidar: number;
+	distance_ultrasonic: number;
+	latitude: number;
+	longitude: number;
+	speed_front_left: number;
+	speed_front_right: number;
+	speed_rear_left: number;
+	speed_rear_right: number;
+	speed?: number;
+	timestamp?: string;
+}
+
+export interface UpdateVehicleState {
+	index: number;
+	timestamp: string;
+	type: string;
+	vehicle: VehicleState;
+}
+
 const initialState: SessionsState = {
 	sessions: localStorage.getItem('sessions') ? JSON.parse(localStorage.getItem('sessions')!) : []
 };
@@ -32,12 +53,37 @@ const sessionSlice = createSlice({
 		sessionList(state, action: PayloadAction<SessionState[]>) {
 			state.sessions = action.payload;
 			localStorage.setItem('sessions', JSON.stringify(action.payload));
+		},
+		saveMeasurement(
+			state,
+			action: PayloadAction<{ update: UpdateVehicleState; session_id: number }>
+		) {
+			const session_id = action.payload.session_id == 0 ? 1 : action.payload.session_id;
+			const session = state.sessions.find((s) => s.id === session_id);
+			if (session) {
+				let vin = action.payload.update.vehicle.vin;
+				if (vin === 'car1') vin = 'C4RF117S7U0000001';
+				if (vin === 'car2') vin = 'C4RF117S7U0000002';
+				const carIndex = session.cars.findIndex((c) => c.vin === vin);
+				if (carIndex === -1) return;
+				const cars = [...session.cars];
+				const vehicle = action.payload.update.vehicle;
+				vehicle.speed =
+					(vehicle.speed_front_left +
+						vehicle.speed_front_right +
+						vehicle.speed_rear_left +
+						vehicle.speed_rear_right) /
+					4;
+				vehicle.timestamp = action.payload.update.timestamp;
+				cars[carIndex].vehicleState = action.payload.update.vehicle;
+				session.cars = [...cars];
+			}
 		}
 	}
 });
 
 export default sessionSlice.reducer;
-export const { sessionList, removeSession, addSession } = sessionSlice.actions;
+export const { sessionList, removeSession, addSession, saveMeasurement } = sessionSlice.actions;
 
 export const useSessionOutputMapping = () => {
 	return useCallback((session: Partial<SessionState>) => {

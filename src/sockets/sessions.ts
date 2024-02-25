@@ -1,8 +1,10 @@
 import {
 	addSession,
 	removeSession,
+	saveMeasurement,
 	sessionList,
 	SessionState,
+	UpdateVehicleState,
 	useSessionOutputMapping
 } from 'state/session/sessionSlice';
 import { Message, useSendData } from './sockets';
@@ -79,9 +81,8 @@ const useHandleLive = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any, session_id: number) => {
 			if (!body) return;
-			console.log(session_id, body);
-			// const session = convertObjAttributes(body) as SessionState;
-			// dispatch(removeSession(session.id));
+			const update = convertObjAttributes(body) as UpdateVehicleState;
+			dispatch(saveMeasurement({ update, session_id }));
 		},
 		[dispatch]
 	);
