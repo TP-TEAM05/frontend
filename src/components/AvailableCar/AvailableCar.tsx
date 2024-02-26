@@ -13,6 +13,17 @@ export default function AvailableCar(props: {
 		return <div />;
 	}
 
+	function isConnected(car: CarState) {
+		const t = new Date();
+		t.setSeconds(t.getSeconds() - 2);
+
+		const tc = car.vehicleState?.timestamp;
+		if (tc === undefined) {
+			return false;
+		}
+		return new Date(tc).getTime() > t.getTime();
+	}
+
 	return (
 		<div className="AvailableCar">
 			<section
@@ -29,9 +40,9 @@ export default function AvailableCar(props: {
 						<div
 							className={
 								'italic text-xs leading-tight ' +
-								(car.connected ? 'text-green-600' : 'text-neutral-500')
+								(isConnected(car) ? 'text-green-600' : 'text-neutral-500')
 							}>
-							{car.connected ? 'Available' : 'Offline'}
+							{isConnected(car) ? 'Available' : 'Offline'}
 						</div>
 					</div>
 				</div>
