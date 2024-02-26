@@ -10,6 +10,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import { useDeleteController, useUpdateController } from 'sockets/controllers';
+import Select from 'components/forms/Select/Select';
 
 export default function ControllerConfigDetail() {
 	const { id } = useParams();
@@ -18,6 +19,20 @@ export default function ControllerConfigDetail() {
 	);
 	// TODO only for the particular controller
 	// const sensors = useSelector((state: RootState) => state.sensors.sensors);
+
+	const cars = useSelector((state: RootState) => state.cars.cars);
+	const carOptions: { optionValue: string; optionLabel: string }[] = cars.map((car) => ({
+		optionValue: car.vin,
+		optionLabel: car.name
+	}));
+
+	const firmwares = useSelector((state: RootState) => state.firmwares.firmwares);
+	const firmwareOptions: { optionValue: number; optionLabel: string }[] = firmwares.map(
+		(firmware) => ({
+			optionValue: firmware.id,
+			optionLabel: firmware.version
+		})
+	);
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
@@ -127,6 +142,23 @@ export default function ControllerConfigDetail() {
 							register={register}
 							defaultValue={controller.description}
 							error={errors.description}
+						/>
+						<Select<Inputs>
+							name="firmware_id"
+							label="Firmware version"
+							required={true}
+							options={firmwareOptions}
+							defaultValue={controller.firmware_id}
+							register={register}
+							error={errors.firmware_id}
+						/>
+						<Select<Inputs>
+							name="vin"
+							label="Car"
+							options={carOptions}
+							defaultValue={controller.vin !== null ? controller.vin : undefined}
+							register={register}
+							error={errors.vin}
 						/>
 						<div className="flex justify-end pt-12">
 							<button type="submit" className="w-36 button primary-button">

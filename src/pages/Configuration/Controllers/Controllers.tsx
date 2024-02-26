@@ -7,12 +7,26 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { useCreateController, useListController } from 'sockets/controllers';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
+import Select from 'components/forms/Select/Select';
 
 export default function Controllers(props: { carVin?: string | null }) {
 	const listController = useListController();
 	listController(props.carVin ?? null);
 
 	const controllers = useSelector((state: RootState) => state.controllers.controllers);
+	const cars = useSelector((state: RootState) => state.cars.cars);
+	const carOptions: { optionValue: string; optionLabel: string }[] = cars.map((car) => ({
+		optionValue: car.vin,
+		optionLabel: car.name
+	}));
+
+	const firmwares = useSelector((state: RootState) => state.firmwares.firmwares);
+	const firmwareOptions: { optionValue: number; optionLabel: string }[] = firmwares.map(
+		(firmware) => ({
+			optionValue: firmware.id,
+			optionLabel: firmware.version
+		})
+	);
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const createController = useCreateController();
@@ -37,7 +51,7 @@ export default function Controllers(props: { carVin?: string | null }) {
 			type: data.type,
 			description: data.description,
 			firmware_id: data.firmware_id,
-			vin: data.vin
+			vin: props.carVin ?? data.vin
 		});
 		if (ret === undefined) setModalOpen(false);
 
@@ -87,6 +101,23 @@ export default function Controllers(props: { carVin?: string | null }) {
 						register={register}
 						error={errors.description}
 					/>
+					<Select<Inputs>
+						name="firmware_id"
+						label="Firmware version"
+						required={true}
+						options={firmwareOptions}
+						register={register}
+						error={errors.firmware_id}
+					/>
+					{!props.carVin && (
+						<Select<Inputs>
+							name="vin"
+							label="Car"
+							options={carOptions}
+							register={register}
+							error={errors.vin}
+						/>
+					)}
 					<div className="flex justify-end pt-12">
 						<button type="submit" className="w-36 button primary-button">
 							Save
