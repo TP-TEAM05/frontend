@@ -92,6 +92,26 @@ export const useGetSensorNamespace = () => {
 	);
 };
 
+export const useListSensor = () => {
+	const send = useSendData();
+
+	return useCallback(
+		(controllerInstanceId: number | null) => {
+			let data = {};
+			if (controllerInstanceId !== null) {
+				data = { controller_instance_id: controllerInstanceId };
+			}
+
+			send({
+				namespace: 'sensor',
+				endpoint: 'list',
+				body: data
+			});
+		},
+		[send]
+	);
+};
+
 export const useCreateSensor = () => {
 	const validate = useValidateSensor();
 	const send = useSendData();

@@ -6,8 +6,12 @@ import { useDeleteSensor, useUpdateSensor } from 'sockets/sensors';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import Modal from 'components/Modal/Modal';
 import Input from 'components/forms/Input/Input';
+import Select from 'components/forms/Select/Select';
 
-export default function SensorConfig(props: { sensor: SensorState }) {
+export default function SensorConfig(props: {
+	sensor: SensorState;
+	sensorTypeOptions: { optionValue: string; optionLabel: string }[];
+}) {
 	const sensor = props.sensor;
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -85,13 +89,12 @@ export default function SensorConfig(props: { sensor: SensorState }) {
 						defaultValue={sensor.name}
 						error={errors.name}
 					/>
-					<Input<Inputs>
-						name="type"
-						label="Type"
+					<Select<Inputs>
+						name="sensor_type"
+						label="Sensor type"
 						required={true}
-						minLength={3}
+						options={props.sensorTypeOptions}
 						register={register}
-						defaultValue={sensor.sensor_type}
 						error={errors.sensor_type}
 					/>
 					<div className="flex justify-end pt-12">

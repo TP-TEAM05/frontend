@@ -9,8 +9,10 @@ export interface ControllerState {
 	name: string;
 	type: string;
 	description: string;
-	vin: string | null;
-	firmware_id: number;
+	vin?: string;
+	firmwareId?: number | null;
+	firmware_version?: string;
+	firmware_description?: string;
 }
 
 const initialState: ControllersState = {

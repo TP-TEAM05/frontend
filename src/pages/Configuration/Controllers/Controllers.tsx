@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PlusButton from 'components/PlusButton/PlusButton';
 import ControllerConfig from 'components/Configuration/ControllerConfig/ControllerConfig';
 import Input from 'components/forms/Input/Input';
@@ -8,10 +8,13 @@ import { useCreateController, useListController } from 'sockets/controllers';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import Select from 'components/forms/Select/Select';
+import FirmwareSelect from 'components/forms/FirmwareSelect/FirmwareSelect';
 
 export default function Controllers(props: { carVin?: string | null }) {
 	const listController = useListController();
-	listController(props.carVin ?? null);
+	useEffect(function () {
+		listController(props.carVin ?? null);
+	}, []);
 
 	const controllers = useSelector((state: RootState) => state.controllers.controllers);
 	const cars = useSelector((state: RootState) => state.cars.cars);
@@ -20,14 +23,6 @@ export default function Controllers(props: { carVin?: string | null }) {
 		optionLabel: car.name
 	}));
 
-	const firmwares = useSelector((state: RootState) => state.firmwares.firmwares);
-	const firmwareOptions: { optionValue: number; optionLabel: string }[] = firmwares.map(
-		(firmware) => ({
-			optionValue: firmware.id,
-			optionLabel: firmware.version
-		})
-	);
-
 	const [modalOpen, setModalOpen] = useState(false);
 	const createController = useCreateController();
 
@@ -35,7 +30,9 @@ export default function Controllers(props: { carVin?: string | null }) {
 		name: string;
 		type: string;
 		description: string;
-		firmware_id: number;
+		firmwareId: string;
+		firmware_version: string;
+		firmware_description: string;
 		vin: string;
 	};
 
@@ -46,11 +43,14 @@ export default function Controllers(props: { carVin?: string | null }) {
 		formState: { errors }
 	} = useForm<Inputs>();
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
+		console.log(data.firmwareId, typeof data.firmwareId);
 		const ret = createController({
 			name: data.name,
 			type: data.type,
 			description: data.description,
-			firmware_id: data.firmware_id,
+			firmwareId: parseInt(data.firmwareId),
+			firmware_version: data.firmware_version,
+			firmware_description: data.firmware_description,
 			vin: props.carVin ?? data.vin
 		});
 		if (ret === undefined) setModalOpen(false);
@@ -101,13 +101,12 @@ export default function Controllers(props: { carVin?: string | null }) {
 						register={register}
 						error={errors.description}
 					/>
-					<Select<Inputs>
-						name="firmware_id"
-						label="Firmware version"
+					<FirmwareSelect<Inputs>
+						name="firmwareId"
+						label="Firmware"
 						required={true}
-						options={firmwareOptions}
 						register={register}
-						error={errors.firmware_id}
+						error={errors.firmwareId}
 					/>
 					{!props.carVin && (
 						<Select<Inputs>

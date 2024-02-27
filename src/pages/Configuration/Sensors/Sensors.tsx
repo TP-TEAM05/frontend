@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import { useCreateSensor } from 'sockets/sensors';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
+import Select from 'components/forms/Select/Select';
 
 export default function Sensors(props: { controllerId: number | null }) {
 	const sensors =
@@ -14,6 +15,24 @@ export default function Sensors(props: { controllerId: number | null }) {
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const createSensor = useCreateSensor();
+
+	const sensorTypes = [
+		'FRONT_LIDAR',
+		'FRONT_ULTRASONIC',
+		'REAR_ULTRASONIC',
+		'WHEEL_SPEED',
+		'GPS_LOCATION',
+		'GPS_SPEED',
+		'GPS_DIRECTION',
+		'MAGNETOMETER_DIRECTION'
+	];
+
+	const sensorTypeOptions: { optionValue: string; optionLabel: string }[] = sensorTypes.map(
+		(sensorType) => ({
+			optionValue: sensorType,
+			optionLabel: sensorType
+		})
+	);
 
 	type Inputs = {
 		name: string;
@@ -50,7 +69,9 @@ export default function Sensors(props: { controllerId: number | null }) {
 			</div>
 			<div>
 				{sensors?.length === 0 && <p className="text-center py-8">No sensors available</p>}
-				{sensors?.map((sensor) => <SensorConfig key={sensor.id} sensor={sensor} />)}
+				{sensors?.map((sensor) => (
+					<SensorConfig key={sensor.id} sensor={sensor} sensorTypeOptions={sensorTypeOptions} />
+				))}
 			</div>
 
 			<Modal modalOpen={modalOpen} setModalOpen={setModalOpen} title="New Sensor">
@@ -63,11 +84,11 @@ export default function Sensors(props: { controllerId: number | null }) {
 						register={register}
 						error={errors.name}
 					/>
-					<Input<Inputs>
+					<Select<Inputs>
 						name="sensor_type"
-						label="Sensor Type"
+						label="Sensor type"
 						required={true}
-						minLength={3}
+						options={sensorTypeOptions}
 						register={register}
 						error={errors.sensor_type}
 					/>

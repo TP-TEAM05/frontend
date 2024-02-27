@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Input from 'components/forms/Input/Input';
 import { ReactComponent as EditIcon } from 'assets/icons/edit.svg';
 import { ReactComponent as TrashIcon } from 'assets/icons/trash.svg';
@@ -11,28 +11,25 @@ import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import { useDeleteController, useUpdateController } from 'sockets/controllers';
 import Select from 'components/forms/Select/Select';
+import FirmwareSelect from 'components/forms/FirmwareSelect/FirmwareSelect';
+import { useListSensor } from 'sockets/sensors';
 
 export default function ControllerConfigDetail() {
 	const { id } = useParams();
 	const controller = useSelector((state: RootState) => state.controllers.controllers).find(
 		(c) => c.id.toString() === id
 	);
-	// TODO only for the particular controller
-	// const sensors = useSelector((state: RootState) => state.sensors.sensors);
+
+	const listSensor = useListSensor();
+	useEffect(function () {
+		listSensor(controller !== undefined ? controller.id : null);
+	}, []);
 
 	const cars = useSelector((state: RootState) => state.cars.cars);
 	const carOptions: { optionValue: string; optionLabel: string }[] = cars.map((car) => ({
 		optionValue: car.vin,
 		optionLabel: car.name
 	}));
-
-	const firmwares = useSelector((state: RootState) => state.firmwares.firmwares);
-	const firmwareOptions: { optionValue: number; optionLabel: string }[] = firmwares.map(
-		(firmware) => ({
-			optionValue: firmware.id,
-			optionLabel: firmware.version
-		})
-	);
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
@@ -46,7 +43,9 @@ export default function ControllerConfigDetail() {
 		name: string;
 		type: string;
 		description: string;
-		firmware_id: number;
+		firmwareId: string;
+		firmware_version: string;
+		firmware_description: string;
 		vin: string;
 	};
 
@@ -62,7 +61,9 @@ export default function ControllerConfigDetail() {
 			name: data.name,
 			type: data.type,
 			description: data.description,
-			firmware_id: data.firmware_id,
+			firmwareId: parseInt(data.firmwareId),
+			firmware_version: data.firmware_version,
+			firmware_description: data.firmware_description,
 			vin: data.vin
 		});
 		if (ret === undefined) setEditModalOpen(false);
@@ -143,14 +144,13 @@ export default function ControllerConfigDetail() {
 							defaultValue={controller.description}
 							error={errors.description}
 						/>
-						<Select<Inputs>
-							name="firmware_id"
-							label="Firmware version"
+						<FirmwareSelect<Inputs>
+							name="firmwareId"
+							label="Firmware"
 							required={true}
-							options={firmwareOptions}
-							defaultValue={controller.firmware_id}
+							defaultValue={controller.firmwareId}
 							register={register}
-							error={errors.firmware_id}
+							error={errors.firmwareId}
 						/>
 						<Select<Inputs>
 							name="vin"

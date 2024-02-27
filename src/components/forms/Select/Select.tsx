@@ -35,13 +35,9 @@ export default function Select<T extends FieldValues>(props: {
 						pattern: props.pattern
 					})}
 					id={inputId}
-					defaultValue={props.defaultValue}
+					defaultValue={props.defaultValue ?? ''}
 					className="block w-full border-0 p-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6">
-					{!props.required && (
-						<option className="py-2 px-4" value="" selected={props.defaultValue === undefined}>
-							None
-						</option>
-					)}
+					{!props.required && <option value="">None</option>}
 					{props.options.map((o) => (
 						<option className="py-2 px-4" key={o.optionValue} value={o.optionValue}>
 							{o.optionLabel}

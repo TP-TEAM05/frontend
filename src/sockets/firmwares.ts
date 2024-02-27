@@ -1,6 +1,6 @@
 import {
-	firmwareList,
 	addFirmware,
+	firmwareList,
 	FirmwareState,
 	removeFirmware
 } from 'state/firmware/firmwareSlice';

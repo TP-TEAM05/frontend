@@ -121,6 +121,7 @@ export const useCreateController = () => {
 
 	return useCallback(
 		(controller: Partial<ControllerState>) => {
+			console.log('validujem', controller);
 			const data = validate(controller);
 
 			send({
