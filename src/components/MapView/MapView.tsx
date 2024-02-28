@@ -67,7 +67,7 @@ export default function MapView(props: {
 				car.vehicleState?.latitude === undefined ? null : (
 					<Marker
 						key={car.vin}
-						position={[car.vehicleState?.latitude, 17.071246]}
+						position={[car.vehicleState?.latitude, car.vehicleState?.longitude]}
 						icon={
 							new DivIcon({
 								className: 'marker',
