@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RootState } from 'state/store';
-import Input from 'components/forms/Input/Input';
 import { useSelector } from 'react-redux';
 import { ReactComponent as EditIcon } from 'assets/icons/edit.svg';
 import { ReactComponent as TrashIcon } from 'assets/icons/trash.svg';
 import Modal from 'components/Modal/Modal';
-import { SubmitHandler, useForm } from 'react-hook-form';
 import BackButton from 'components/BackButton/BackButton';
-import { useDeleteCar, useUpdateCar } from 'sockets/cars';
 import Controllers from 'pages/Configuration/Controllers/Controllers';
+import CarConfigForm from 'components/forms/CarConfigForm/CarConfigForm';
+import { useDeleteCar } from 'sockets/cars';
 
 export default function CarConfigDetail() {
 	const { vin } = useParams();
@@ -18,29 +17,9 @@ export default function CarConfigDetail() {
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
 
-	const updateCar = useUpdateCar();
 	const deleteCar = useDeleteCar();
 
 	const navigate = useNavigate();
-
-	type Inputs = {
-		name: string;
-		color: string;
-	};
-
-	const {
-		register,
-		handleSubmit,
-		// watch,
-		formState: { errors }
-	} = useForm<Inputs>();
-
-	const onSubmit: SubmitHandler<Inputs> = (data) => {
-		const ret = updateCar({ name: data.name, color: data.color, vin: car?.vin });
-		if (ret === undefined) setEditModalOpen(false);
-
-		return ret;
-	};
 
 	const onDelete = () => {
 		const ret = car !== undefined ? deleteCar(car) : null;
@@ -91,36 +70,10 @@ export default function CarConfigDetail() {
 
 				<Controllers carVin={car?.vin} />
 
-				{/*<div>*/}
-				{/*	<ControllerConfig controller={null} />*/}
-				{/*</div>*/}
-
-				<Modal modalOpen={editModalOpen} setModalOpen={setEditModalOpen} title="Edit Car">
-					<form onSubmit={handleSubmit(onSubmit)}>
-						<Input<Inputs>
-							name="name"
-							label="Name"
-							required={true}
-							minLength={3}
-							register={register}
-							defaultValue={car?.name}
-							error={errors.name}
-						/>
-						<Input<Inputs>
-							type="color"
-							name="color"
-							label="Color"
-							register={register}
-							defaultValue={car?.color}
-							error={errors.color}
-						/>
-						<div className="flex justify-end pt-12">
-							<button type="submit" className="w-36 button primary-button">
-								Save
-							</button>
-						</div>
-					</form>
-				</Modal>
+				<CarConfigForm
+					modalOpen={editModalOpen}
+					setModalOpen={setEditModalOpen}
+					car={car}></CarConfigForm>
 
 				<Modal modalOpen={deleteModalOpen} setModalOpen={setDeleteModalOpen} title="Delete Car">
 					<p>Are you sure you want to delete {car.name}?</p>
