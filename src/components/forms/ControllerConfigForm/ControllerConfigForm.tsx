@@ -25,7 +25,7 @@ export default function ControllerConfigForm(props: {
 		name: string;
 		type: string;
 		description: string;
-		firmwareId: string;
+		firmware_id: string;
 		firmware_version: string;
 		firmware_description: string;
 		vin: string;
@@ -42,11 +42,13 @@ export default function ControllerConfigForm(props: {
 	const createController = useCreateController();
 
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
+		console.log(data.firmware_id);
 		const submitData = {
+			id: props.controller?.id,
 			name: data.name,
 			type: data.type,
 			description: data.description,
-			firmwareId: parseInt(data.firmwareId),
+			firmware_id: data.firmware_id ? parseInt(data.firmware_id) : null,
 			firmware_version: data.firmware_version,
 			firmware_description: data.firmware_description,
 			vin: props.carVin ?? data.vin
@@ -101,7 +103,7 @@ export default function ControllerConfigForm(props: {
 					required={true}
 					defaultValue={props.controller?.firmwareId}
 					register={register}
-					error={errors.firmwareId}
+					error={errors.firmware_id}
 				/>
 				{!props.carVin && (
 					<Select<Inputs>

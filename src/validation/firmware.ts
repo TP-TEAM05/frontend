@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { FirmwareState } from 'state/firmware/firmwareSlice';
-import { convertObjAttributes } from './utils';
 import { useCallback, useMemo } from 'react';
 
 export const useFirmwareSchema = () =>
@@ -25,7 +24,7 @@ export const useValidateFirmware = () => {
 	const schema = useFirmwareSchema();
 	return useCallback(
 		(firmware: Partial<FirmwareState>) => {
-			return schema.parse(convertObjAttributes(firmware));
+			return schema.parse(firmware);
 		},
 		[schema]
 	);
@@ -35,7 +34,7 @@ export const useValidateFirmwares = () => {
 	const schema = useFirmwareSchema();
 	return useCallback(
 		(firmwares: Partial<FirmwareState>[]) => {
-			return firmwares.map((firmware) => schema.parse(convertObjAttributes(firmware)));
+			return firmwares.map((firmware) => schema.parse(firmware));
 		},
 		[schema]
 	);

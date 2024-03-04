@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { ControllerState } from 'state/controller/controllerSlice';
-import { convertObjAttributes } from './utils';
 import { useCallback, useMemo } from 'react';
 
 export const useControllerSchema = () =>
@@ -33,7 +32,7 @@ export const useValidateController = () => {
 	const schema = useControllerSchema();
 	return useCallback(
 		(controller: Partial<ControllerState>) => {
-			return schema.parse(convertObjAttributes(controller));
+			return schema.parse(controller);
 		},
 		[schema]
 	);
@@ -43,7 +42,7 @@ export const useValidateControllers = () => {
 	const schema = useControllerSchema();
 	return useCallback(
 		(controllers: Partial<ControllerState>[]) => {
-			return controllers.map((controller) => schema.parse(convertObjAttributes(controller)));
+			return controllers.map((controller) => schema.parse(controller));
 		},
 		[schema]
 	);

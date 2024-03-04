@@ -3,7 +3,6 @@ import { Message, useSendData } from './sockets';
 import { useValidateCar, useValidateCars } from 'validation/car';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { convertObjAttributes } from 'validation/utils';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();
@@ -28,7 +27,7 @@ const useHandleCreate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const car = convertObjAttributes(body) as CarState;
+			const car = body as CarState;
 			dispatch(addCar(car));
 		},
 		[dispatch]
@@ -42,7 +41,7 @@ const useHandleUpdate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const car = convertObjAttributes(body) as CarState;
+			const car = body as CarState;
 			dispatch(removeCar(car.vin));
 			dispatch(addCar(car));
 		},
@@ -57,7 +56,7 @@ const useHandleDelete = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const car = convertObjAttributes(body) as CarState;
+			const car = body as CarState;
 			dispatch(removeCar(car.vin));
 		},
 		[dispatch]

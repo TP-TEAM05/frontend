@@ -8,7 +8,6 @@ import { Message, useSendData } from './sockets';
 import { useValidateController, useValidateControllers } from 'validation/controller';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { convertObjAttributes } from 'validation/utils';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();
@@ -31,7 +30,7 @@ const useHandleCreate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const controller = convertObjAttributes(body) as ControllerState;
+			const controller = body as ControllerState;
 			dispatch(addController(controller));
 		},
 		[dispatch]
@@ -45,7 +44,7 @@ const useHandleUpdate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const controller = convertObjAttributes(body) as ControllerState;
+			const controller = body as ControllerState;
 			dispatch(removeController(controller.id));
 			dispatch(addController(controller));
 		},
@@ -60,7 +59,7 @@ const useHandleDelete = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const controller = convertObjAttributes(body) as ControllerState;
+			const controller = body as ControllerState;
 			dispatch(removeController(controller.id));
 		},
 		[dispatch]

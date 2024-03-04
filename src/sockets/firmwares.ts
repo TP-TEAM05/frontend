@@ -8,7 +8,6 @@ import { Message, useSendData } from './sockets';
 import { useValidateFirmware, useValidateFirmwares } from 'validation/firmware';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { convertObjAttributes } from 'validation/utils';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();
@@ -31,7 +30,7 @@ const useHandleCreate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const firmware = convertObjAttributes(body) as FirmwareState;
+			const firmware = body as FirmwareState;
 			dispatch(addFirmware(firmware));
 		},
 		[dispatch]
@@ -45,7 +44,7 @@ const useHandleUpdate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const firmware = convertObjAttributes(body) as FirmwareState;
+			const firmware = body as FirmwareState;
 			dispatch(removeFirmware(firmware.id));
 			dispatch(addFirmware(firmware));
 		},
@@ -60,7 +59,7 @@ const useHandleDelete = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const firmware = convertObjAttributes(body) as FirmwareState;
+			const firmware = body as FirmwareState;
 			dispatch(removeFirmware(firmware.id));
 		},
 		[dispatch]

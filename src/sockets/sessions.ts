@@ -10,7 +10,6 @@ import {
 import { Message, useSendData } from './sockets';
 import { useCallback } from 'react';
 import { useValidateSession } from 'validation/session';
-import { convertObjAttributes } from 'validation/utils';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
@@ -21,8 +20,7 @@ const useHandleList = () => {
 		(body: any) => {
 			if (!body) return;
 			if (body.length > 0) {
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-				const sessions: SessionState[] = body.map((s: any) => convertObjAttributes(s));
+				const sessions: SessionState[] = body;
 				dispatch(sessionList(sessions));
 			}
 		},
@@ -37,7 +35,7 @@ const useHandleCreate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const session = convertObjAttributes(body) as SessionState;
+			const session = body as SessionState;
 			dispatch(addSession(session));
 
 			navigate(`/session/${session.id}`);
@@ -53,7 +51,7 @@ const useHandleUpdate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const session = convertObjAttributes(body) as SessionState;
+			const session = body as SessionState;
 			dispatch(removeSession(session.id));
 			dispatch(addSession(session));
 		},
@@ -68,7 +66,7 @@ const useHandleDelete = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const session = convertObjAttributes(body) as SessionState;
+			const session = body as SessionState;
 			dispatch(removeSession(session.id));
 		},
 		[dispatch]
@@ -81,7 +79,7 @@ const useHandleLive = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any, session_id: number) => {
 			if (!body) return;
-			const update = convertObjAttributes(body) as UpdateVehicleState;
+			const update = body as UpdateVehicleState;
 			dispatch(saveMeasurement({ update, session_id }));
 		},
 		[dispatch]

@@ -3,7 +3,6 @@ import { Message, useSendData } from './sockets';
 import { useValidateSensor, useValidateSensors } from 'validation/sensor';
 import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
-import { convertObjAttributes } from 'validation/utils';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();
@@ -28,7 +27,7 @@ const useHandleCreate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const sensor = convertObjAttributes(body) as SensorState;
+			const sensor = body as SensorState;
 			dispatch(addSensor(sensor));
 		},
 		[dispatch]
@@ -42,7 +41,7 @@ const useHandleUpdate = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const sensor = convertObjAttributes(body) as SensorState;
+			const sensor = body as SensorState;
 			dispatch(removeSensor(sensor.id));
 			dispatch(addSensor(sensor));
 		},
@@ -57,7 +56,7 @@ const useHandleDelete = () => {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		(body: any) => {
 			if (!body) return;
-			const sensor = convertObjAttributes(body) as SensorState;
+			const sensor = body as SensorState;
 			dispatch(removeSensor(sensor.id));
 		},
 		[dispatch]
@@ -96,10 +95,10 @@ export const useListSensor = () => {
 	const send = useSendData();
 
 	return useCallback(
-		(controllerInstanceId: number | null) => {
+		(controllerId: number | null) => {
 			let data = {};
-			if (controllerInstanceId !== null) {
-				data = { controller_instance_id: controllerInstanceId };
+			if (controllerId !== null) {
+				data = { controller_id: controllerId };
 			}
 
 			send({

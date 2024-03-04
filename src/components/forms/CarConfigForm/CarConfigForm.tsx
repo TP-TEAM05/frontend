@@ -54,6 +54,7 @@ export default function CarConfigForm(props: {
 					label="Name"
 					required={true}
 					minLength={3}
+					defaultValue={props.car ? props.car.name : undefined}
 					register={register}
 					error={errors.name}
 				/>
@@ -72,6 +73,7 @@ export default function CarConfigForm(props: {
 					type="color"
 					name="color"
 					label="Color"
+					defaultValue={props.car ? props.car.color : undefined}
 					register={register}
 					error={errors.color}
 				/>

@@ -8,24 +8,14 @@ import { RootState } from 'state/store';
 import { useCreateSensor } from 'sockets/sensors';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
 import Select from 'components/forms/Select/Select';
+import { sensorTypeOptions as sensorTypes } from 'validation/sensor';
 
 export default function Sensors(props: { controllerId: number | null }) {
 	const sensors =
-		props.controllerId === null ? useSelector((state: RootState) => state.sensors.sensors) : null;
+		props.controllerId !== null ? useSelector((state: RootState) => state.sensors.sensors) : null;
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const createSensor = useCreateSensor();
-
-	const sensorTypes = [
-		'FRONT_LIDAR',
-		'FRONT_ULTRASONIC',
-		'REAR_ULTRASONIC',
-		'WHEEL_SPEED',
-		'GPS_LOCATION',
-		'GPS_SPEED',
-		'GPS_DIRECTION',
-		'MAGNETOMETER_DIRECTION'
-	];
 
 	const sensorTypeOptions: { optionValue: string; optionLabel: string }[] = sensorTypes.map(
 		(sensorType) => ({
@@ -37,6 +27,7 @@ export default function Sensors(props: { controllerId: number | null }) {
 	type Inputs = {
 		name: string;
 		sensor_type: string;
+		controller_id: number;
 	};
 
 	const {
@@ -48,7 +39,8 @@ export default function Sensors(props: { controllerId: number | null }) {
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
 		const ret = createSensor({
 			name: data.name,
-			sensor_type: data.sensor_type
+			sensor_type: data.sensor_type,
+			controller_id: props.controllerId!
 		});
 		if (ret === undefined) setModalOpen(false);
 

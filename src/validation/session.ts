@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { SessionState } from 'state/session/sessionSlice';
 import { useCarSchema } from './car';
-import { convertObjAttributes } from './utils';
 import { useCallback, useMemo } from 'react';
 
 export const useSessionSchema = () => {
@@ -28,7 +27,7 @@ export const useValidateSession = () => {
 	const schema = useSessionSchema();
 	return useCallback(
 		(session: Partial<SessionState>) => {
-			return schema.parse(convertObjAttributes(session));
+			return schema.parse(session);
 		},
 		[schema]
 	);

@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { CarState } from 'state/car/carSlice';
-import { convertObjAttributes } from './utils';
 import { useCallback, useMemo } from 'react';
 
 export const useCarSchema = () =>
@@ -26,7 +25,7 @@ export const useValidateCar = () => {
 	const schema = useCarSchema();
 	return useCallback(
 		(car: Partial<CarState>) => {
-			return schema.parse(convertObjAttributes(car));
+			return schema.parse(car);
 		},
 		[schema]
 	);
@@ -36,8 +35,7 @@ export const useValidateCars = () => {
 	const schema = useCarSchema();
 	return useCallback(
 		(cars: Partial<CarState>[]) => {
-			console.log(cars);
-			return cars.map((car) => schema.parse(convertObjAttributes(car)));
+			return cars.map((car) => schema.parse(car));
 		},
 		[schema]
 	);
