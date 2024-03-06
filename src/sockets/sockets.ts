@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useNamespacesMapping } from './useNamespacesMapping';
+import { useDispatch } from 'react-redux';
+import { setOpen } from 'state/socketOpen/socketOpenSlice';
 
 export const manager = new WebSocket(process.env.REACT_APP_WS_SERVER_GO as string);
 
@@ -25,6 +27,7 @@ export const useSendData = () => {
 
 export const useSockets = () => {
 	const mapping = useNamespacesMapping();
+	const dispatch = useDispatch();
 
 	return useEffect(() => {
 		manager.onopen = () => {
@@ -57,6 +60,7 @@ export const useSockets = () => {
 					body: {}
 				})
 			);
+			dispatch(setOpen(true));
 		};
 
 		manager.onmessage = (message) => {

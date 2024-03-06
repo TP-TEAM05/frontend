@@ -1,11 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import CarConfig from 'components/Configuration/CarConfig/CarConfig';
 import PlusButton from 'components/PlusButton/PlusButton';
 import CarConfigForm from 'components/forms/CarConfigForm/CarConfigForm';
+import { useListCar } from 'sockets/cars';
+import Spinner from 'components/Spinner/Spinner';
 
 export default function Cars() {
+	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
+
+	const listCar = useListCar();
+	useEffect(
+		function () {
+			listCar();
+		},
+		[socketOpen]
+	);
+
+	const loading = useSelector((state: RootState) => state.cars.loading);
 	const cars = useSelector((state: RootState) => state.cars.cars);
 	const [modalOpen, setModalOpen] = useState(false);
 
@@ -18,7 +31,8 @@ export default function Cars() {
 				</div>
 			</div>
 			<div>
-				{cars?.length === 0 && <p className="text-center py-8">No cars available</p>}
+				{cars?.length === 0 && !loading && <p className="text-center py-8">No cars available</p>}
+				{cars?.length === 0 && loading && <Spinner />}
 				{cars.map((car) => (
 					<CarConfig key={car.vin} car={car} />
 				))}

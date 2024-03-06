@@ -7,7 +7,8 @@ import {
 import { Message, useSendData } from './sockets';
 import { useValidateController, useValidateControllers } from 'validation/controller';
 import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../state/store';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();
@@ -18,6 +19,20 @@ const useHandleList = () => {
 			if (!body) return;
 			const controllers = validate(body);
 			dispatch(controllerList(controllers));
+		},
+		[dispatch, validate]
+	);
+};
+
+const useHandleGet = () => {
+	const dispatch = useDispatch();
+	const validate = useValidateControllers();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const controller = body as ControllerState;
+			dispatch(addController(controller));
 		},
 		[dispatch, validate]
 	);
@@ -71,6 +86,7 @@ export const useGetControllerNamespace = () => {
 	const create = useHandleCreate();
 	const update = useHandleUpdate();
 	const del = useHandleDelete();
+	const get = useHandleGet();
 	return useCallback(
 		(m: Message) => {
 			switch (m.endpoint) {
@@ -85,6 +101,9 @@ export const useGetControllerNamespace = () => {
 					break;
 				case 'delete':
 					del(m.body);
+					break;
+				case 'get':
+					get(m.body);
 					break;
 				default:
 					console.error('[Controller] unknown endpoint: ', m.endpoint);
@@ -111,6 +130,28 @@ export const useListController = () => {
 			});
 		},
 		[send]
+	);
+};
+
+export const useGetController = () => {
+	const send = useSendData();
+	const selector = useSelector((state: RootState) => state.controllers.controllers);
+
+	return useCallback(
+		(id: number) => {
+			const controller = selector.find((c) => c.id === id);
+			if (controller !== undefined) {
+				return;
+			}
+			const data = { id };
+
+			send({
+				namespace: 'controller',
+				endpoint: 'get',
+				body: data
+			});
+		},
+		[send, selector]
 	);
 };
 

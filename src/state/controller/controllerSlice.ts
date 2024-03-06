@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface ControllersState {
 	controllers: ControllerState[];
+	loading: boolean;
 }
 
 export interface ControllerState {
@@ -16,7 +17,8 @@ export interface ControllerState {
 }
 
 const initialState: ControllersState = {
-	controllers: []
+	controllers: [],
+	loading: true
 };
 
 const controllerSlice = createSlice({
@@ -25,12 +27,14 @@ const controllerSlice = createSlice({
 	reducers: {
 		addController(state, action: PayloadAction<ControllerState>) {
 			state.controllers.push(action.payload);
+			state.loading = false;
 		},
 		removeController(state, action: PayloadAction<number>) {
 			state.controllers = state.controllers.filter((c) => c.id !== action.payload);
 		},
 		controllerList(state, action: PayloadAction<ControllerState[]>) {
 			state.controllers = action.payload;
+			state.loading = false;
 		}
 	}
 });

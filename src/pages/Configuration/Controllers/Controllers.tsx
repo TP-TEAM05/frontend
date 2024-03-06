@@ -5,14 +5,21 @@ import { useListController } from 'sockets/controllers';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import ControllerConfigForm from 'components/forms/ControllerConfigForm/ControllerConfigForm';
+import Spinner from 'components/Spinner/Spinner';
 
 export default function Controllers(props: { carVin?: string | null }) {
+	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
+
 	const listController = useListController();
-	useEffect(function () {
-		listController(props.carVin ?? null);
-	}, []);
+	useEffect(
+		function () {
+			listController(props.carVin ?? null);
+		},
+		[socketOpen]
+	);
 
 	const controllers = useSelector((state: RootState) => state.controllers.controllers);
+	const loading = useSelector((state: RootState) => state.controllers.loading);
 	const [modalOpen, setModalOpen] = useState(false);
 
 	return (
@@ -28,7 +35,10 @@ export default function Controllers(props: { carVin?: string | null }) {
 				</div>
 			</div>
 			<div>
-				{controllers?.length === 0 && <p className="text-center py-8">No controllers available</p>}
+				{controllers?.length === 0 && !loading && (
+					<p className="text-center py-8">No controllers available</p>
+				)}
+				{controllers?.length === 0 && loading && <Spinner />}
 				{controllers?.map((controller) => (
 					<ControllerConfig key={controller.id} controller={controller} />
 				))}

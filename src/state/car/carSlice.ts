@@ -3,6 +3,7 @@ import { VehicleState } from '../session/sessionSlice';
 
 interface CarsState {
 	cars: CarState[];
+	loading: boolean;
 }
 
 export interface CarState {
@@ -14,7 +15,8 @@ export interface CarState {
 }
 
 const initialState: CarsState = {
-	cars: []
+	cars: [],
+	loading: true
 };
 
 const carSlice = createSlice({
@@ -27,6 +29,7 @@ const carSlice = createSlice({
 				car.connected = true;
 			} else {
 				state.cars.push(action.payload);
+				state.loading = false;
 			}
 		},
 		removeCar(state, action: PayloadAction<string>) {
@@ -34,6 +37,7 @@ const carSlice = createSlice({
 		},
 		carList(state, action: PayloadAction<CarState[]>) {
 			state.cars = action.payload;
+			state.loading = false;
 		}
 	}
 });

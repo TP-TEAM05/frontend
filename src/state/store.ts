@@ -4,6 +4,7 @@ import sessionReducer from 'state/session/sessionSlice';
 import firmwareReducer from 'state/firmware/firmwareSlice';
 import controllerReducer from 'state/controller/controllerSlice';
 import sensorReducer from 'state/sensor/sensorSlice';
+import socketOpenReducer from 'state/socketOpen/socketOpenSlice';
 
 export const store = configureStore({
 	reducer: {
@@ -11,7 +12,8 @@ export const store = configureStore({
 		sessions: sessionReducer,
 		firmwares: firmwareReducer,
 		controllers: controllerReducer,
-		sensors: sensorReducer
+		sensors: sensorReducer,
+		socketOpen: socketOpenReducer
 	}
 });
 

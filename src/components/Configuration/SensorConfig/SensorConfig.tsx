@@ -34,6 +34,7 @@ export default function SensorConfig(props: {
 
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
 		const ret = updateSensor({
+			id: sensor.id,
 			name: data.name,
 			sensor_type: data.sensor_type
 		});
