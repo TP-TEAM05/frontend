@@ -95,11 +95,8 @@ export const useListSensor = () => {
 	const send = useSendData();
 
 	return useCallback(
-		(controllerId: number | null) => {
-			let data = {};
-			if (controllerId !== null) {
-				data = { controller_id: controllerId };
-			}
+		(controllerId: number) => {
+			const data = { controller_id: controllerId };
 
 			send({
 				namespace: 'sensor',

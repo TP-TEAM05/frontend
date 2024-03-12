@@ -1,14 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PlusButton from 'components/PlusButton/PlusButton';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
 import SensorConfigForm from 'components/forms/SensorConfigForm/SensorConfigForm';
+import { useListSensor } from 'sockets/sensors';
 
-export default function Sensors(props: { controllerId: number | null }) {
-	const sensors =
-		props.controllerId !== null ? useSelector((state: RootState) => state.sensors.sensors) : null;
+export default function Sensors(props: { controllerId: number }) {
+	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
 
+	const listSensor = useListSensor();
+	useEffect(
+		function () {
+			listSensor(props.controllerId);
+		},
+		[socketOpen]
+	);
+
+	const sensors = useSelector((state: RootState) => state.sensors.sensors);
 	const [modalOpen, setModalOpen] = useState(false);
 
 	return (
@@ -31,7 +40,7 @@ export default function Sensors(props: { controllerId: number | null }) {
 			<SensorConfigForm
 				modalOpen={modalOpen}
 				setModalOpen={setModalOpen}
-				controller_id={props.controllerId!}
+				controller_id={props.controllerId}
 			/>
 		</div>
 	);
