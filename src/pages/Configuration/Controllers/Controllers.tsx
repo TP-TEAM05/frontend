@@ -6,6 +6,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import ControllerConfigForm from 'components/forms/ControllerConfigForm/ControllerConfigForm';
 import Spinner from 'components/Spinner/Spinner';
+import { createSelector } from '@reduxjs/toolkit';
+import { ControllerState } from 'state/controller/controllerSlice';
 
 export default function Controllers(props: { carVin?: string | null }) {
 	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
@@ -18,7 +20,19 @@ export default function Controllers(props: { carVin?: string | null }) {
 		[socketOpen]
 	);
 
-	const controllers = useSelector((state: RootState) => state.controllers.controllers);
+	const filteredControllersSelector = createSelector(
+		(state: RootState) => state.controllers.controllers,
+		(_: RootState, carVin: string | null) => carVin,
+		(controllers: ControllerState[], carVin: string | null) => {
+			if (carVin === null) return controllers;
+			return controllers.filter((c: ControllerState) => c.vin === carVin);
+		}
+	);
+
+	const controllers = useSelector((state: RootState) =>
+		filteredControllersSelector(state, props.carVin ?? null)
+	);
+
 	const loading = useSelector((state: RootState) => state.controllers.loading);
 	const [modalOpen, setModalOpen] = useState(false);
 

@@ -14,7 +14,6 @@ export const sensorTypeOptions = [
 	'FRONT_LIDAR',
 	'FRONT_ULTRASONIC',
 	'REAR_ULTASONIC',
-	'WHEEL_SPEED',
 	'GPS_LOCATION',
 	'GPS_SPEED',
 	'GPS_DIRECTION',

@@ -5,6 +5,8 @@ import { RootState } from 'state/store';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
 import SensorConfigForm from 'components/forms/SensorConfigForm/SensorConfigForm';
 import { useListSensor } from 'sockets/sensors';
+import { createSelector } from '@reduxjs/toolkit';
+import { SensorState } from 'state/sensor/sensorSlice';
 
 export default function Sensors(props: { controllerId: number }) {
 	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
@@ -17,7 +19,18 @@ export default function Sensors(props: { controllerId: number }) {
 		[socketOpen]
 	);
 
-	const sensors = useSelector((state: RootState) => state.sensors.sensors);
+	const filteredSensorsSelector = createSelector(
+		(state: RootState) => state.sensors.sensors,
+		(_: RootState, controllerId: number) => controllerId,
+		(sensors: SensorState[], controllerId: number) => {
+			return sensors.filter((s: SensorState) => s.controller_id === controllerId);
+		}
+	);
+
+	const sensors = useSelector((state: RootState) =>
+		filteredSensorsSelector(state, props.controllerId)
+	);
+
 	const [modalOpen, setModalOpen] = useState(false);
 
 	return (

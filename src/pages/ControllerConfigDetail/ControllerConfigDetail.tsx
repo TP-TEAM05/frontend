@@ -24,16 +24,18 @@ export default function ControllerConfigDetail() {
 		[socketOpen]
 	);
 
+	const controller = useSelector((state: RootState) => state.controllers.controllers).find(
+		(c) => c.id === parseInt(id!)
+	);
+
 	const listSensor = useListSensor();
 	useEffect(
 		function () {
-			listSensor(controller !== undefined ? controller.id : null);
+			if (controller !== undefined) {
+				listSensor(controller.id);
+			}
 		},
-		[socketOpen]
-	);
-
-	const controller = useSelector((state: RootState) => state.controllers.controllers).find(
-		(c) => c.id === parseInt(id!)
+		[socketOpen, controller]
 	);
 
 	const loading = useSelector((state: RootState) => state.controllers.loading);
