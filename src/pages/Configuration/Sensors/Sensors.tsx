@@ -1,51 +1,15 @@
 import React, { useState } from 'react';
 import PlusButton from 'components/PlusButton/PlusButton';
-import Input from 'components/forms/Input/Input';
-import Modal from 'components/Modal/Modal';
-import { SubmitHandler, useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
-import { useCreateSensor } from 'sockets/sensors';
 import SensorConfig from 'components/Configuration/SensorConfig/SensorConfig';
-import Select from 'components/forms/Select/Select';
-import { sensorTypeOptions as sensorTypes } from 'validation/sensor';
+import SensorConfigForm from 'components/forms/SensorConfigForm/SensorConfigForm';
 
 export default function Sensors(props: { controllerId: number | null }) {
 	const sensors =
 		props.controllerId !== null ? useSelector((state: RootState) => state.sensors.sensors) : null;
 
 	const [modalOpen, setModalOpen] = useState(false);
-	const createSensor = useCreateSensor();
-
-	const sensorTypeOptions: { optionValue: string; optionLabel: string }[] = sensorTypes.map(
-		(sensorType) => ({
-			optionValue: sensorType,
-			optionLabel: sensorType
-		})
-	);
-
-	type Inputs = {
-		name: string;
-		sensor_type: string;
-		controller_id: number;
-	};
-
-	const {
-		register,
-		handleSubmit,
-		// watch,
-		formState: { errors }
-	} = useForm<Inputs>();
-	const onSubmit: SubmitHandler<Inputs> = (data) => {
-		const ret = createSensor({
-			name: data.name,
-			sensor_type: data.sensor_type,
-			controller_id: props.controllerId!
-		});
-		if (ret === undefined) setModalOpen(false);
-
-		return ret;
-	};
 
 	return (
 		<div className="configuration-sensors max-w-xl mx-auto">
@@ -61,36 +25,14 @@ export default function Sensors(props: { controllerId: number | null }) {
 			</div>
 			<div>
 				{sensors?.length === 0 && <p className="text-center py-8">No sensors available</p>}
-				{sensors?.map((sensor) => (
-					<SensorConfig key={sensor.id} sensor={sensor} sensorTypeOptions={sensorTypeOptions} />
-				))}
+				{sensors?.map((sensor) => <SensorConfig key={sensor.id} sensor={sensor} />)}
 			</div>
 
-			<Modal modalOpen={modalOpen} setModalOpen={setModalOpen} title="New Sensor">
-				<form onSubmit={handleSubmit(onSubmit)}>
-					<Input<Inputs>
-						name="name"
-						label="Name"
-						required={true}
-						minLength={3}
-						register={register}
-						error={errors.name}
-					/>
-					<Select<Inputs>
-						name="sensor_type"
-						label="Sensor type"
-						required={true}
-						options={sensorTypeOptions}
-						register={register}
-						error={errors.sensor_type}
-					/>
-					<div className="flex justify-end pt-12">
-						<button type="submit" className="w-36 button primary-button">
-							Save
-						</button>
-					</div>
-				</form>
-			</Modal>
+			<SensorConfigForm
+				modalOpen={modalOpen}
+				setModalOpen={setModalOpen}
+				controller_id={props.controllerId!}
+			/>
 		</div>
 	);
 }

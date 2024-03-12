@@ -2,46 +2,17 @@ import React, { useState } from 'react';
 import { SensorState } from 'state/sensor/sensorSlice';
 import { ReactComponent as EditIcon } from 'assets/icons/edit.svg';
 import { ReactComponent as TrashIcon } from 'assets/icons/trash.svg';
-import { useDeleteSensor, useUpdateSensor } from 'sockets/sensors';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { useDeleteSensor } from 'sockets/sensors';
 import Modal from 'components/Modal/Modal';
-import Input from 'components/forms/Input/Input';
-import Select from 'components/forms/Select/Select';
+import SensorConfigForm from 'components/forms/SensorConfigForm/SensorConfigForm';
 
-export default function SensorConfig(props: {
-	sensor: SensorState;
-	sensorTypeOptions: { optionValue: string; optionLabel: string }[];
-}) {
+export default function SensorConfig(props: { sensor: SensorState }) {
 	const sensor = props.sensor;
 
 	const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 	const [editModalOpen, setEditModalOpen] = useState(false);
 
-	const updateSensor = useUpdateSensor();
 	const deleteSensor = useDeleteSensor();
-
-	type Inputs = {
-		name: string;
-		sensor_type: string;
-	};
-
-	const {
-		register,
-		handleSubmit,
-		// watch,
-		formState: { errors }
-	} = useForm<Inputs>();
-
-	const onSubmit: SubmitHandler<Inputs> = (data) => {
-		const ret = updateSensor({
-			id: sensor.id,
-			name: data.name,
-			sensor_type: data.sensor_type
-		});
-		if (ret === undefined) setEditModalOpen(false);
-
-		return ret;
-	};
 
 	const onDelete = () => {
 		const ret = sensor !== undefined ? deleteSensor(sensor) : null;
@@ -60,7 +31,7 @@ export default function SensorConfig(props: {
 		<div className="SensorConfig">
 			<div className="flex justify-between p-4 bg-white columns-12 mb-4 rounded-lg  shadow-[0_0_6px_0_rgba(0,0,0,0.15)]">
 				<div>
-					<h1 className="text-primary text-2xl font-semibold text-left">{sensor.name}</h1>
+					<h3 className="text-primary font-semibold text-base leading-tight">{sensor.name}</h3>
 					<div className="text-stone-500">{sensor.sensor_type}</div>
 				</div>
 				<div className="flex justify-end items-end">
@@ -79,32 +50,12 @@ export default function SensorConfig(props: {
 				</div>
 			</div>
 
-			<Modal modalOpen={editModalOpen} setModalOpen={setEditModalOpen} title="Edit Controller">
-				<form onSubmit={handleSubmit(onSubmit)}>
-					<Input<Inputs>
-						name="name"
-						label="Name"
-						required={true}
-						minLength={3}
-						register={register}
-						defaultValue={sensor.name}
-						error={errors.name}
-					/>
-					<Select<Inputs>
-						name="sensor_type"
-						label="Sensor type"
-						required={true}
-						options={props.sensorTypeOptions}
-						register={register}
-						error={errors.sensor_type}
-					/>
-					<div className="flex justify-end pt-12">
-						<button type="submit" className="w-36 button primary-button">
-							Save
-						</button>
-					</div>
-				</form>
-			</Modal>
+			<SensorConfigForm
+				sensor={props.sensor}
+				modalOpen={editModalOpen}
+				setModalOpen={setEditModalOpen}
+				controller_id={props.sensor.controller_id}
+			/>
 
 			<Modal
 				modalOpen={deleteModalOpen}
