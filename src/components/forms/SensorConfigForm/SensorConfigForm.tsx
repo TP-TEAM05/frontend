@@ -55,7 +55,10 @@ export default function SensorConfigForm(props: {
 	};
 
 	return (
-		<Modal modalOpen={props.modalOpen} setModalOpen={props.setModalOpen} title="Edit Controller">
+		<Modal
+			modalOpen={props.modalOpen}
+			setModalOpen={props.setModalOpen}
+			title={props.sensor ? 'Edit Sensor' : 'New Sensor'}>
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<Input<Inputs>
 					name="name"
