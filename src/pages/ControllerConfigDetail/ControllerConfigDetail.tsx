@@ -7,7 +7,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import { useDeleteController, useGetController } from 'sockets/controllers';
-import { useListSensor } from 'sockets/sensors';
+// import { useListSensor } from 'sockets/sensors';
 import Modal from 'components/Modal/Modal';
 import ControllerConfigForm from 'components/forms/ControllerConfigForm/ControllerConfigForm';
 import Spinner from 'components/Spinner/Spinner';
@@ -26,16 +26,6 @@ export default function ControllerConfigDetail() {
 
 	const controller = useSelector((state: RootState) => state.controllers.controllers).find(
 		(c) => c.id === parseInt(id!)
-	);
-
-	const listSensor = useListSensor();
-	useEffect(
-		function () {
-			if (controller !== undefined) {
-				listSensor(controller.id);
-			}
-		},
-		[socketOpen, controller]
 	);
 
 	const loading = useSelector((state: RootState) => state.controllers.loading);

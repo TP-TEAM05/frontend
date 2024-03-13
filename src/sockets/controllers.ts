@@ -120,7 +120,7 @@ export const useListController = () => {
 		(carVin: string | null) => {
 			let data = {};
 			if (carVin !== null) {
-				data = { car_vin: carVin };
+				data = { vin: carVin };
 			}
 
 			send({
