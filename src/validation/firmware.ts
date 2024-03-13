@@ -9,7 +9,7 @@ export const useFirmwareSchema = () =>
 				id: z.number().default(0),
 				version: z
 					.string()
-					.min(3, 'Version must be at least 3 characters long.')
+					.min(1, 'Version must be at least 1 character long.')
 					.max(255, 'Version must be less than 255 characters long.'),
 				description: z.string().default(''),
 				created_at: z

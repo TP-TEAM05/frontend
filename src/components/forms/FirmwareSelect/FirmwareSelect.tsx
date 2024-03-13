@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FieldError, FieldValues, Path, UseFormRegister } from 'react-hook-form';
 import { ValidationRule } from 'react-hook-form/dist/types/validator';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
+import { useListFirmware } from 'sockets/firmwares';
 
 export default function FirmwareSelect<T extends FieldValues>(props: {
 	inputId?: string;
@@ -17,6 +18,15 @@ export default function FirmwareSelect<T extends FieldValues>(props: {
 	patternDescription?: string;
 }) {
 	const inputId = props.inputId ?? props.name;
+	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
+
+	const listFirmware = useListFirmware();
+	useEffect(
+		function () {
+			listFirmware();
+		},
+		[socketOpen]
+	);
 
 	const firmwares = useSelector((state: RootState) => state.firmwares.firmwares);
 

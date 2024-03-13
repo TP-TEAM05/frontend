@@ -94,6 +94,18 @@ export const useGetFirmwareNamespace = () => {
 	);
 };
 
+export const useListFirmware = () => {
+	const send = useSendData();
+
+	return useCallback(() => {
+		send({
+			namespace: 'firmware',
+			endpoint: 'list',
+			body: {}
+		});
+	}, [send]);
+};
+
 export const useCreateFirmware = () => {
 	const validate = useValidateFirmware();
 	const send = useSendData();

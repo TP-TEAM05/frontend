@@ -42,7 +42,6 @@ export default function ControllerConfigForm(props: {
 	const createController = useCreateController();
 
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
-		console.log(data.firmware_id);
 		const submitData = {
 			id: props.controller?.id,
 			name: data.name,
@@ -98,10 +97,10 @@ export default function ControllerConfigForm(props: {
 					error={errors.description}
 				/>
 				<FirmwareSelect<Inputs>
-					name="firmwareId"
+					name="firmware_id"
 					label="Firmware"
 					required={true}
-					defaultValue={props.controller?.firmwareId}
+					defaultValue={props.controller?.firmware_id}
 					register={register}
 					error={errors.firmware_id}
 				/>

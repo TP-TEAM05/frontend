@@ -11,7 +11,7 @@ export interface ControllerState {
 	type: string;
 	description: string;
 	vin?: string | null;
-	firmwareId?: number | null;
+	firmware_id?: number | null;
 	firmware_version?: string;
 	firmware_description?: string;
 }

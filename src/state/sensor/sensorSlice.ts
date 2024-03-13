@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+// import { useListFirmware } from 'sockets/firmwares';
 
 interface SensorsState {
 	sensors: SensorState[];

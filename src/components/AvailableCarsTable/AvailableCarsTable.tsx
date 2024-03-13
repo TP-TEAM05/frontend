@@ -15,7 +15,6 @@ export default function AvailableCarsTable(props: {
 			props.setSelectedCars(props.selectedCars.filter((car) => car.vin !== vin));
 		} else {
 			const car = cars.find((car) => car.vin === vin);
-			console.log([...props.selectedCars, car!]);
 			props.setSelectedCars([...props.selectedCars, car!]);
 		}
 	}
