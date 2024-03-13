@@ -46,6 +46,13 @@ export const useSockets = () => {
 					body: {}
 				})
 			);
+			manager.send(
+				JSON.stringify({
+					namespace: 'firmware',
+					endpoint: 'list',
+					body: {}
+				})
+			);
 			dispatch(setOpen(true));
 		};
 
