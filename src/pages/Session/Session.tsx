@@ -7,6 +7,7 @@ import CarDetail from 'components/CarDetail/CarDetail';
 import MapView from 'components/MapView/MapView';
 import CarSidePanel from 'components/CarSidePanel/CarSidePanel';
 import { CarState } from 'state/car/carSlice';
+import SessionData from 'components/SessionData/SessionData';
 
 export default function Session() {
 	const { id } = useParams();
@@ -26,11 +27,33 @@ export default function Session() {
 
 	return (
 		<div className="new-session max-w-screen">
-			<div className="flex justify-center py-1 border-b border-b-neutral-300">
+			<div className="flex justify-center py-1 border-b border-b-neutral-300 relative">
 				<h1 className="text-center text-stone-800">{session.name}</h1>
+				{viewMode === 'session-data' && (
+					<button
+						className="text-stone-800 absolute top-0 right-2 justify-end h-8"
+						onClick={() => setViewMode('map')}>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							fill="currentColor"
+							className="bi bi-chevron-double-right"
+							viewBox="0 0 16 16">
+							<path
+								fillRule="evenodd"
+								d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"
+							/>
+							<path
+								fillRule="evenodd"
+								d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"
+							/>
+						</svg>
+					</button>
+				)}
 			</div>
 
-			{viewMode === 'map' ? (
+			{viewMode === 'map' && (
 				<div className="flex">
 					<MapView session={session} setViewMode={setViewMode} />
 					<CarSidePanel
@@ -41,7 +64,8 @@ export default function Session() {
 						setControlledCarVin={setControlledCarVin}
 					/>
 				</div>
-			) : (
+			)}
+			{viewMode === 'all-cars' && (
 				<div className="flex justify-center relative">
 					<button
 						className="text-stone-800 absolute top-2 right-2"
@@ -79,6 +103,7 @@ export default function Session() {
 					))}
 				</div>
 			)}
+			{viewMode === 'session-data' && <SessionData />}
 		</div>
 	);
 }
