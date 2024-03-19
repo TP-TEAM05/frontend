@@ -15,10 +15,12 @@ export interface SessionState {
 
 export interface VehicleState {
 	vin: string;
-	distance_lidar: number;
-	distance_ultrasonic: number;
 	latitude: number;
 	longitude: number;
+	gps_direction: number;
+	front_ultrasonic: number;
+	rear_ultrasonic: number;
+	front_lidar: number;
 	speed_front_left: number;
 	speed_front_right: number;
 	speed_rear_left: number;
