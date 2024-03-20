@@ -1,7 +1,9 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { VehicleState } from '../session/sessionSlice';
 
 interface CarsState {
 	cars: CarState[];
+	loading: boolean;
 }
 
 export interface CarState {
@@ -9,37 +11,36 @@ export interface CarState {
 	name: string;
 	color: string;
 	connected: boolean;
+	vehicleState?: VehicleState;
 }
 
 const initialState: CarsState = {
-	cars: []
+	cars: [],
+	loading: true
 };
 
 const carSlice = createSlice({
 	name: 'car',
 	initialState,
 	reducers: {
-		carConnected(state, action: PayloadAction<CarState>) {
+		addCar(state, action: PayloadAction<CarState>) {
 			const car = state.cars.find((car) => car.vin === action.payload.vin);
 			if (car !== undefined) {
 				car.connected = true;
 			} else {
 				state.cars.push(action.payload);
+				state.loading = false;
 			}
 		},
-		carDisconnected(state, action: PayloadAction<string>) {
-			state.cars = state.cars.map((car) => {
-				if (car.vin === action.payload) {
-					car.connected = false;
-				}
-				return car;
-			});
+		removeCar(state, action: PayloadAction<string>) {
+			state.cars = state.cars.filter((car) => car.vin !== action.payload);
 		},
 		carList(state, action: PayloadAction<CarState[]>) {
 			state.cars = action.payload;
+			state.loading = false;
 		}
 	}
 });
 
 export default carSlice.reducer;
-export const { carConnected, carDisconnected, carList } = carSlice.actions;
+export const { addCar, removeCar, carList } = carSlice.actions;

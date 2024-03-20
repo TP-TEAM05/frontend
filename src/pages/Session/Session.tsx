@@ -6,7 +6,6 @@ import 'leaflet/dist/leaflet.css';
 import CarDetail from 'components/CarDetail/CarDetail';
 import MapView from 'components/MapView/MapView';
 import CarSidePanel from 'components/CarSidePanel/CarSidePanel';
-import { CarState } from 'state/car/carSlice';
 
 export default function Session() {
 	const { id } = useParams();
@@ -14,7 +13,7 @@ export default function Session() {
 	const [viewMode, setViewMode] = useState('map');
 	const [controlledCarVin, setControlledCarVin] = useState('');
 
-	const [detailedCar, setDetailedCar] = useState<CarState | null>(null);
+	const [detailedCarVin, setDetailedCarVin] = useState<string | null>(null);
 
 	const session = useSelector((state: RootState) => {
 		return state.sessions.sessions.find((session) => session.id?.toString() === id);
@@ -35,8 +34,8 @@ export default function Session() {
 					<MapView session={session} setViewMode={setViewMode} />
 					<CarSidePanel
 						session={session}
-						detailedCar={detailedCar}
-						setDetailedCar={setDetailedCar}
+						detailedCar={session.cars.find((car) => car.vin === detailedCarVin) || null}
+						setDetailedCarVin={setDetailedCarVin}
 						controlledCarVin={controlledCarVin}
 						setControlledCarVin={setControlledCarVin}
 					/>

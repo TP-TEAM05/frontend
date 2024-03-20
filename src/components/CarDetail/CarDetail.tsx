@@ -13,6 +13,17 @@ export default function CarDetail(props: {
 		return <div />;
 	}
 
+	function isConnected(car: CarState) {
+		const t = new Date();
+		t.setSeconds(t.getSeconds() - 2);
+
+		const tc = car.vehicleState?.timestamp;
+		if (tc === undefined) {
+			return false;
+		}
+		return new Date(tc).getTime() > t.getTime();
+	}
+
 	return (
 		<div className="CarDetail">
 			<div className="flex items-center">
@@ -27,7 +38,7 @@ export default function CarDetail(props: {
 					</h2>
 					<span className="block italic text-xs leading-tight text-neutral-500">{car.vin}</span>
 				</div>
-				{props.controlledCarVin === car.vin && car.connected && (
+				{props.controlledCarVin === car.vin && isConnected(car) && (
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -41,8 +52,12 @@ export default function CarDetail(props: {
 				)}
 			</div>
 			<div className="my-8 flex flex-col items-center justify-center">
-				<div className="text-center text-stone-800 text-sm">48.154015, 17.071135</div>
-				<span className="text-xs text-stone-800 mt-6 mb-1">0°</span>
+				<div className="text-center text-stone-800 text-sm">
+					{car.vehicleState?.latitude ?? '0.00'}, {car.vehicleState?.longitude ?? '0.00'}
+				</div>
+				<span className="text-xs text-stone-800 mt-6 mb-1">
+					{car.vehicleState?.gps_direction.toFixed(0) ?? '0'}°
+				</span>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="27"
@@ -53,16 +68,19 @@ export default function CarDetail(props: {
 					<path d="M14 0L17.4641 13.5H10.5359L14 0Z" fill="#C33434" />
 					<path d="M14 27L17.4641 13.5H10.5359L14 27Z" fill="#CACACA" />
 				</svg>
-				<span className="mt-6">1.00 m</span>
+				<span className="mt-6">Lidar: {car.vehicleState?.front_lidar.toFixed(2) ?? '0.00'} m</span>
+				<span className="mt-1">
+					US: {car.vehicleState?.front_ultrasonic.toFixed(2) ?? '0.00'} m
+				</span>
 				<div className="w-px h-5 bg-stone-800 mb-1"></div>
 				<div className="relative">
 					<RacingCar
 						fill={car.color}
 						width="128"
 						height="128"
-						opacity={!car.connected ? '0.2' : '1'}
+						opacity={!isConnected(car) ? '0.2' : '1'}
 					/>
-					{!car.connected ? (
+					{!isConnected(car) ? (
 						<span className="absolute text-stone-800 italic text-xl -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
 							Offline
 						</span>
@@ -71,8 +89,10 @@ export default function CarDetail(props: {
 					)}
 				</div>
 				<div className="w-px h-5 bg-stone-800 mt-1"></div>
-				<span>1.00 m</span>
-				<span className="text-4xl text-primary mt-7">0.0</span>
+				<span>US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} m</span>
+				<span className="text-4xl text-primary mt-7">
+					{car.vehicleState?.speed?.toFixed(2) ?? '0.00'}
+				</span>
 				<span className="text-sm">km/h</span>
 			</div>
 			<div className="flex flex-col justify-center items-center">
@@ -91,7 +111,7 @@ export default function CarDetail(props: {
 					</svg>
 					Camera View
 				</button>
-				{props.controlledCarVin === car.vin && car.connected ? (
+				{props.controlledCarVin === car.vin && isConnected(car) ? (
 					<button
 						className="flex items-center mt-1 font-semibold text-stone-500"
 						onClick={() => props.setControlledCarVin('')}>
@@ -110,7 +130,7 @@ export default function CarDetail(props: {
 					<button
 						className="mt-1 font-semibold text-primary"
 						onClick={() => props.setControlledCarVin(car.vin)}
-						disabled={!car.connected}>
+						disabled={!isConnected(car)}>
 						Take control
 					</button>
 				)}

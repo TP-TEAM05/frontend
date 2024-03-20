@@ -1,13 +1,13 @@
 import React from 'react';
 import { SessionState } from 'state/session/sessionSlice';
 import CarDetail from 'components/CarDetail/CarDetail';
-import { CarState } from 'state/car/carSlice';
 import SessionCar from 'components/SessionCar/SessionCar';
+import { CarState } from '../../state/car/carSlice';
 
 export default function CarSidePanel(props: {
 	session: SessionState;
 	detailedCar: CarState | null;
-	setDetailedCar: React.Dispatch<React.SetStateAction<CarState | null>>;
+	setDetailedCarVin: React.Dispatch<React.SetStateAction<string | null>>;
 	controlledCarVin: string;
 	setControlledCarVin: (vin: string) => void;
 }) {
@@ -22,7 +22,7 @@ export default function CarSidePanel(props: {
 							<div
 								key={car.vin}
 								className="cursor-pointer"
-								onClick={() => props.setDetailedCar(car)}>
+								onClick={() => props.setDetailedCarVin(car.vin)}>
 								<SessionCar car={car} />
 							</div>
 						))}
@@ -44,7 +44,7 @@ export default function CarSidePanel(props: {
 				<>
 					<button
 						className="text-stone-800 absolute top-2 right-2"
-						onClick={() => props.setDetailedCar(null)}>
+						onClick={() => props.setDetailedCarVin(null)}>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="16"
