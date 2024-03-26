@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useNamespacesMapping } from './useNamespacesMapping';
+import { useDispatch } from 'react-redux';
+import { setOpen } from 'state/socketOpen/socketOpenSlice';
 
 export const manager = new WebSocket(process.env.REACT_APP_WS_SERVER_GO as string);
 
@@ -12,7 +14,7 @@ export interface Message {
 
 export const useSendData = () => {
 	if (manager.readyState !== manager.OPEN) {
-		console.error('Socket not ready');
+		console.warn('Socket not ready');
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		return (_: Message) => {
 			return undefined;
@@ -25,6 +27,7 @@ export const useSendData = () => {
 
 export const useSockets = () => {
 	const mapping = useNamespacesMapping();
+	const dispatch = useDispatch();
 
 	return useEffect(() => {
 		manager.onopen = () => {
@@ -43,6 +46,14 @@ export const useSockets = () => {
 					body: {}
 				})
 			);
+			manager.send(
+				JSON.stringify({
+					namespace: 'firmware',
+					endpoint: 'list',
+					body: {}
+				})
+			);
+			dispatch(setOpen(true));
 		};
 
 		manager.onmessage = (message) => {

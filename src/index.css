@@ -70,6 +70,15 @@ button:disabled {
     border-color: rgba(var(--color-primary-hover));
 }
 
+.danger-button {
+    background-color: #dc2626;
+    color: white;
+}
+
+.danger-button:hover {
+    background-color: #b91c1c;
+}
+
 /************ LEAFLET ************/
 .leaflet-container {
     height: calc(100vh - 89px);

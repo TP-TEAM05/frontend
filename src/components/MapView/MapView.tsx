@@ -63,32 +63,34 @@ export default function MapView(props: {
 				</LayersControl.BaseLayer>
 			</LayersControl>
 
-			{session.cars.map((car, i) => (
-				<Marker
-					key={car.vin}
-					position={[48.15414 + i * 0.0001, 17.071246]}
-					icon={
-						new DivIcon({
-							className: 'marker',
-							html: ReactDOMServer.renderToString(
-								<div className="marker">
-									<RacingCar
-										fill={car.color}
-										transform={'rotate(' + Util.formatNum(rotation, 0) + ')'}
-									/>
-								</div>
-							),
-							iconSize: [50, 50],
-							iconAnchor: [25, 25]
-						})
-					}>
-					<Popup>
-						{car.name}
-						<br />
-						{car.vin}
-					</Popup>
-				</Marker>
-			))}
+			{session.cars.map((car) =>
+				car.vehicleState?.latitude === undefined ? null : (
+					<Marker
+						key={car.vin}
+						position={[car.vehicleState?.latitude, car.vehicleState?.longitude]}
+						icon={
+							new DivIcon({
+								className: 'marker',
+								html: ReactDOMServer.renderToString(
+									<div className="marker">
+										<RacingCar
+											fill={car.color}
+											transform={'rotate(' + Util.formatNum(rotation, 0) + ')'}
+										/>
+									</div>
+								),
+								iconSize: [50, 50],
+								iconAnchor: [25, 25]
+							})
+						}>
+						<Popup>
+							{car.name}
+							<br />
+							{car.vin}
+						</Popup>
+					</Marker>
+				)
+			)}
 			<button
 				className="button all-cars-data secondary-button absolute top-3 right-52 px-2 text-base shadow-sm"
 				onClick={() => props.setViewMode('session-data')}>

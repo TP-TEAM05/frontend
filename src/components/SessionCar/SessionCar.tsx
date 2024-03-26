@@ -8,6 +8,17 @@ export default function SessionCar(props: { car: CarState }) {
 		return <div />;
 	}
 
+	function isConnected(car: CarState) {
+		const t = new Date();
+		t.setSeconds(t.getSeconds() - 2);
+
+		const tc = car.vehicleState?.timestamp;
+		if (tc === undefined) {
+			return false;
+		}
+		return new Date(tc).getTime() > t.getTime();
+	}
+
 	return (
 		<div className="SessionCar">
 			<section
@@ -22,9 +33,9 @@ export default function SessionCar(props: { car: CarState }) {
 						<div
 							className={
 								'italic text-xs leading-tight ' +
-								(car.connected ? 'text-green-600' : 'text-neutral-500')
+								(isConnected(car) ? 'text-green-600' : 'text-neutral-500')
 							}>
-							{car.connected ? 'Available' : 'Offline'}
+							{isConnected(car) ? 'Available' : 'Offline'}
 						</div>
 					</div>
 					<div className="flex flex-col w-full mt-1">
