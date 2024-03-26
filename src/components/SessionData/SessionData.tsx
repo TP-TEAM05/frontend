@@ -1,8 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import BarChart from 'components/Charts/BarChart/BarChart';
 import LineChart from 'components/Charts/LineChart/LineChart';
 import ScatterPlot from 'components/Charts/ScatterPlot/ScatterPlot';
 import { BarDatum } from '@nivo/bar';
+import { useSelector } from 'react-redux';
+import { RootState } from 'state/store';
+import { useParams } from 'react-router-dom';
+import { Serie } from '@nivo/line';
+import { ScatterPlotDatum, ScatterPlotRawSerie } from '@nivo/scatterplot';
 
 export default function SessionData() {
 	const data: BarDatum[] = [
@@ -18,82 +23,65 @@ export default function SessionData() {
 		}
 	];
 
-	const scatterData = [
-		{
-			id: 'group A',
-			data: [
-				{
-					x: 81,
-					y: 48
-				},
-				{
-					x: 39,
-					y: 25
-				},
-				{
-					x: 63,
-					y: 14
-				},
-				{
-					x: 88,
-					y: 6
-				},
-				{
-					x: 90,
-					y: 69
-				},
-				{
-					x: 55,
-					y: 58
-				},
-				{
-					x: 1,
-					y: 107
-				},
-				{
-					x: 24,
-					y: 74
-				}
-			]
-		},
-		{
-			id: 'group B',
-			data: [
-				{
-					x: 87,
-					y: 0
-				},
-				{
-					x: 31,
-					y: 117
-				},
-				{
-					x: 20,
-					y: 33
-				},
-				{
-					x: 81,
-					y: 63
-				},
-				{
-					x: 9,
-					y: 108
-				},
-				{
-					x: 97,
-					y: 118
-				},
-				{
-					x: 75,
-					y: 69
-				},
-				{
-					x: 72,
-					y: 38
-				}
-			]
-		}
-	];
+	const { id } = useParams();
+
+	const session = useSelector((state: RootState) =>
+		state.sessions.sessions.find((session) => session.id?.toString() === id)
+	);
+
+	const speedData: Serie[] = useMemo(() => {
+		const data = session!.cars.map((car) => {
+			if (!car.vehicleStateHistory) {
+				return {
+					id: car.name,
+					data: []
+				} as Serie;
+			}
+			return {
+				id: car.name,
+				data: car.vehicleStateHistory?.map((state) => {
+					return { x: state.timestamp! / 1000, y: state.speed };
+				})
+			} as Serie;
+		});
+		return data;
+	}, [session]);
+
+	const frontUltrasonicData: Serie[] = useMemo(() => {
+		const data = session!.cars.map((car) => {
+			if (!car.vehicleStateHistory) {
+				return {
+					id: car.name,
+					data: []
+				} as Serie;
+			}
+			return {
+				id: car.name,
+				data: car.vehicleStateHistory?.map((state) => {
+					return { x: state.timestamp! / 1000, y: state.front_ultrasonic };
+				})
+			} as Serie;
+		});
+		return data;
+	}, [session]);
+
+	const positionData: ScatterPlotRawSerie<ScatterPlotDatum>[] = useMemo(() => {
+		const data = session!.cars.map((car) => {
+			if (!car.vehicleStateHistory) {
+				return {
+					id: car.name,
+					data: []
+				} as ScatterPlotRawSerie<ScatterPlotDatum>;
+			}
+			return {
+				id: car.name,
+				data: car.vehicleStateHistory?.map((state) => {
+					return { x: state.longitude, y: state.latitude };
+				})
+			} as ScatterPlotRawSerie<ScatterPlotDatum>;
+		});
+		return data;
+	}, [session]);
 
 	return (
 		<div id="session-data">
@@ -102,14 +90,20 @@ export default function SessionData() {
 					<BarChart data={data} keys={['sandwich', 'burger']} indexBy={'country'} title={'Števo'} />
 				</div>
 				<div className="w-1/2 h-full">
-					<LineChart data={scatterData} xLabel={'časo'} yLabel={'geschwindigkeit'} />
+					<LineChart data={speedData} xLabel={'Time'} yLabel={'Speed'} />
 				</div>
 			</div>
 			<div className="h-1/2 flex">
 				<div className="w-1/2 h-full">
-					<ScatterPlot data={scatterData} xLabel={'časo'} yLabel={'geschwindigkeit'} />
+					<LineChart
+						data={frontUltrasonicData}
+						xLabel={'Time'}
+						yLabel={'Distance Front Ultrasonic'}
+					/>
 				</div>
-				<div className="w-1/2 h-full flex justify-center items-center">Another chart?</div>
+				<div className="w-1/2 h-full">
+					<ScatterPlot data={positionData} xLabel={'Longitude'} yLabel={'Latitude'} />
+				</div>
 			</div>
 		</div>
 	);

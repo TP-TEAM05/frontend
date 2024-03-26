@@ -14,12 +14,17 @@ export default function LineChart(props: {
 			<ResponsiveLine
 				data={props.data}
 				colors={{ scheme: 'paired' }}
-				margin={{ top: 30, right: 130, bottom: 50, left: 60 }}
-				xScale={{ type: props.xScaleType ?? 'linear' }}
-				yScale={{
-					type: 'linear'
+				margin={{ top: 30, right: 130, bottom: 50, left: 80 }}
+				xScale={{
+					type: props.xScaleType ?? 'linear',
+					min: 'auto',
+					max: 'auto'
 				}}
-				yFormat=" >-.2f"
+				yScale={{
+					type: 'linear',
+					min: 'auto',
+					max: 'auto'
+				}}
 				axisTop={null}
 				axisRight={null}
 				axisBottom={{
@@ -36,7 +41,7 @@ export default function LineChart(props: {
 					tickPadding: 5,
 					tickRotation: 0,
 					legend: props.yLabel,
-					legendOffset: -40,
+					legendOffset: -60,
 					legendPosition: 'middle',
 					truncateTickAt: 0
 				}}

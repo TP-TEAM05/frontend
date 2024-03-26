@@ -13,12 +13,18 @@ export default function ScatterPlot(props: {
 			<ResponsiveScatterPlot
 				data={props.data}
 				colors={{ scheme: 'paired' }}
-				margin={{ top: 30, right: 130, bottom: 60, left: 60 }}
-				xScale={{ type: 'linear' }}
-				xFormat=">-.2f"
-				yScale={{ type: 'linear' }}
-				yFormat=">-.2f"
-				blendMode="multiply"
+				margin={{ top: 30, right: 130, bottom: 60, left: 80 }}
+				xScale={{
+					type: 'linear',
+					min: 'auto',
+					max: 'auto'
+				}}
+				yScale={{
+					type: 'linear',
+					min: 'auto',
+					max: 'auto'
+				}}
+				// blendMode="multiply"
 				axisTop={null}
 				axisRight={null}
 				axisBottom={{
@@ -35,7 +41,7 @@ export default function ScatterPlot(props: {
 					tickPadding: 5,
 					tickRotation: 0,
 					legend: props.yLabel,
-					legendOffset: -40,
+					legendOffset: -60,
 					legendPosition: 'middle',
 					truncateTickAt: 0
 				}}
