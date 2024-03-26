@@ -101,3 +101,9 @@ button:disabled {
 .CarDetail {
     height: calc(100vh - 121px);
 }
+
+/*********** SESSION DATA ***********/
+
+#session-data {
+    height: calc(100vh - 89px);
+}

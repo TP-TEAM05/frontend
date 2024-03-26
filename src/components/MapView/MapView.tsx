@@ -92,8 +92,22 @@ export default function MapView(props: {
 				)
 			)}
 			<button
+				className="button all-cars-data secondary-button absolute top-3 right-52 px-2 text-base shadow-sm"
+				onClick={() => props.setViewMode('session-data')}>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="16"
+					height="16"
+					fill="currentColor"
+					className="bi bi-bar-chart-fill mr-2"
+					viewBox="0 0 16 16">
+					<path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" />
+				</svg>
+				Session data
+			</button>
+			<button
 				className="button all-cars-data secondary-button absolute top-3 right-20 px-2 text-base shadow-sm"
-				onClick={() => props.setViewMode('all')}>
+				onClick={() => props.setViewMode('all-cars')}>
 				All cars data
 			</button>
 		</MapContainer>
