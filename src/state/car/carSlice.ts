@@ -12,6 +12,7 @@ export interface CarState {
 	color: string;
 	connected: boolean;
 	vehicleState?: VehicleState;
+	// vehicleStateHistory: ;
 }
 
 const initialState: CarsState = {
