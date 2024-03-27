@@ -1,13 +1,11 @@
 import React, { useMemo } from 'react';
-import BarChart from 'components/Charts/BarChart/BarChart';
-import LineChart from 'components/Charts/LineChart/LineChart';
-import ScatterPlot from 'components/Charts/ScatterPlot/ScatterPlot';
 import { BarDatum } from '@nivo/bar';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import { useParams } from 'react-router-dom';
 import { Serie } from '@nivo/line';
 import { ScatterPlotDatum, ScatterPlotRawSerie } from '@nivo/scatterplot';
+import ChartWrapper from 'components/Charts/ChartWrapper/ChartWrapper';
 
 export default function SessionData() {
 	const data: BarDatum[] = [
@@ -87,22 +85,34 @@ export default function SessionData() {
 		<div id="session-data">
 			<div className="h-1/2 flex">
 				<div className="w-1/2 h-full">
-					<BarChart data={data} keys={['sandwich', 'burger']} indexBy={'country'} title={'Števo'} />
+					<ChartWrapper
+						type={'bar'}
+						data={data}
+						keys={['sandwich', 'burger']}
+						indexBy={'country'}
+						title={'Števo'}
+					/>
 				</div>
 				<div className="w-1/2 h-full">
-					<LineChart data={speedData} xLabel={'Time'} yLabel={'Speed'} />
+					<ChartWrapper type={'line'} data={speedData} xLabel={'Time'} yLabel={'Speed'} />
 				</div>
 			</div>
 			<div className="h-1/2 flex">
 				<div className="w-1/2 h-full">
-					<LineChart
+					<ChartWrapper
+						type={'line'}
 						data={frontUltrasonicData}
 						xLabel={'Time'}
 						yLabel={'Distance Front Ultrasonic'}
 					/>
 				</div>
 				<div className="w-1/2 h-full">
-					<ScatterPlot data={positionData} xLabel={'Longitude'} yLabel={'Latitude'} />
+					<ChartWrapper
+						type={'scatter'}
+						data={positionData}
+						xLabel={'Longitude'}
+						yLabel={'Latitude'}
+					/>
 				</div>
 			</div>
 		</div>
