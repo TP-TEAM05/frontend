@@ -31,6 +31,49 @@ export interface VehicleState {
 	timestamp?: number;
 }
 
+export type VehicleStateTypes =
+	| 'latitude'
+	| 'longitude'
+	| 'gps_direction'
+	| 'front_ultrasonic'
+	| 'rear_ultrasonic'
+	| 'front_lidar'
+	| 'speed_front_left'
+	| 'speed_front_right'
+	| 'speed_rear_left'
+	| 'speed_rear_right'
+	| 'speed'
+	| 'timestamp';
+
+export const VEHICLE_STATE_TYPES = [
+	'timestamp',
+	'speed',
+	'speed_front_left',
+	'speed_front_right',
+	'speed_rear_left',
+	'speed_rear_right',
+	'latitude',
+	'longitude',
+	'gps_direction',
+	'front_ultrasonic',
+	'rear_ultrasonic',
+	'front_lidar'
+];
+export const VEHICLE_STATE_TYPE_NAMES = [
+	'Time',
+	'Speed',
+	'Speed Front Left',
+	'Speed Rear Left',
+	'Speed Front Right',
+	'Speed Rear Right',
+	'Latitude',
+	'Longitude',
+	'GPS Direction',
+	'Front Ultrasonic',
+	'Rear Ultrasonic',
+	'Front Lidar'
+];
+
 export interface UpdateVehicleState {
 	index: number;
 	timestamp: string;

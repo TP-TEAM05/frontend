@@ -1,19 +1,14 @@
 import React from 'react';
 import { ResponsiveLine, Serie } from '@nivo/line';
 
-export default function LineChart(props: {
-	data: Serie[];
-	xLabel?: string;
-	yLabel?: string;
-	xScaleType?: 'linear' | 'time';
-}) {
+export default function LineChart(props: { data: Serie[]; xLabel?: string; yLabel?: string }) {
 	return (
 		<ResponsiveLine
 			data={props.data}
 			colors={{ scheme: 'paired' }}
 			margin={{ top: 30, right: 130, bottom: 50, left: 80 }}
 			xScale={{
-				type: props.xScaleType ?? 'linear',
+				type: 'linear',
 				min: 'auto',
 				max: 'auto'
 			}}

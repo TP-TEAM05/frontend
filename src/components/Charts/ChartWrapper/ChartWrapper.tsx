@@ -1,43 +1,117 @@
-import React from 'react';
-import { BarDatum } from '@nivo/bar';
+import React, { useMemo, useState } from 'react';
 import { Serie } from '@nivo/line';
 import { ScatterPlotDatum, ScatterPlotRawSerie } from '@nivo/scatterplot';
-import BarChart from 'components/Charts/BarChart/BarChart';
 import LineChart from 'components/Charts/LineChart/LineChart';
 import ScatterPlot from 'components/Charts/ScatterPlot/ScatterPlot';
+import { useSelector } from 'react-redux';
+import { RootState } from 'state/store';
+import {
+	VEHICLE_STATE_TYPE_NAMES,
+	VEHICLE_STATE_TYPES,
+	VehicleStateTypes
+} from 'state/session/sessionSlice';
 
-export default function ChartWrapper(props: {
-	type: 'bar' | 'line' | 'scatter';
-	data: BarDatum[] | Serie[] | ScatterPlotRawSerie<ScatterPlotDatum>[];
-	title?: string;
-	xLabel?: string;
-	yLabel?: string;
-	xScaleType?: 'linear' | 'time';
-	indexBy?: string; // in case of BarChart
-	keys?: string[]; // in case of BarChart
-}) {
+export default function ChartWrapper(props: { sessionId: string }) {
+	const session = useSelector((state: RootState) =>
+		state.sessions.sessions.find((session) => session.id?.toString() === props.sessionId)
+	);
+
+	const [type, setType] = useState('line' as 'bar' | 'line' | 'scatter');
+
+	const [timeSlot, setTimeSlot] = useState(0);
+	const [dataColumn, setDataColumn] = useState('speed' as VehicleStateTypes);
+	const [labelColumn, setLabelColumn] = useState('timestamp' as VehicleStateTypes);
+
+	const data = useMemo(() => {
+		return session!.cars.map((car) => {
+			if (!car.vehicleStateHistory) {
+				return {
+					id: car.name,
+					data: []
+				};
+			}
+			return {
+				id: car.name,
+				data: car.vehicleStateHistory?.map((state) => {
+					if (labelColumn == 'timestamp') {
+						return { x: state.timestamp! / 1000, y: state[dataColumn] };
+					}
+					return { x: state[labelColumn], y: state[dataColumn] };
+				})
+			};
+		});
+	}, [session, type, timeSlot, dataColumn, labelColumn]);
+
+	const xLabel = useMemo(() => {
+		return VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == labelColumn)];
+	}, [labelColumn]);
+
+	const yLabel = useMemo(() => {
+		return VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == dataColumn)];
+	}, [labelColumn]);
+
+	const title = useMemo(() => {
+		return (
+			VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == dataColumn)] +
+			' / ' +
+			VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == labelColumn)]
+		);
+	}, [labelColumn]);
+
 	return (
 		<div className="flex flex-col h-full">
 			<div className="flex justify-between items-center px-8 pt-4">
-				<h2 className="text-left text-lg">{props.title ?? <span>&nbsp;</span>}</h2>
-				<div>dropdown</div>
+				<h2 className="text-left text-lg">{title ?? <span>&nbsp;</span>}</h2>
+				<div>
+					<select
+						name={'timeSlot'}
+						value={timeSlot}
+						onChange={(e) => setTimeSlot(parseInt(e.target.value))}>
+						<option value={0}>All time</option>
+						<option value={30}>Last 30 seconds</option>
+						<option value={60}>Last minute</option>
+						<option value={300}>Last 5 minutes</option>
+						<option value={600}>Last 10 minutes</option>
+					</select>
+					<select
+						name={'type'}
+						value={timeSlot}
+						onChange={(e) => setType(e.target.value as 'bar' | 'line' | 'scatter')}>
+						<option value={'line'}>Line</option>
+						<option value={'scatter'}>Scatter</option>
+						<option value={'bar'}>Bar</option>
+					</select>
+					<select
+						name={'dataColumn'}
+						value={dataColumn}
+						onChange={(e) => setDataColumn(e.target.value as VehicleStateTypes)}>
+						{VEHICLE_STATE_TYPES.map((k, i) => (
+							<option value={k} key={i}>
+								{VEHICLE_STATE_TYPE_NAMES[i]}
+							</option>
+						))}
+					</select>
+					<select
+						name={'labelColumn'}
+						value={labelColumn}
+						onChange={(e) => setLabelColumn(e.target.value as VehicleStateTypes)}>
+						{VEHICLE_STATE_TYPES.map((k, i) => (
+							<option value={k} key={i}>
+								{VEHICLE_STATE_TYPE_NAMES[i]}
+							</option>
+						))}
+					</select>
+				</div>
 			</div>
-			{props.type === 'bar' && (
-				<BarChart data={props.data as BarDatum[]} indexBy={props.indexBy!} keys={props.keys!} />
-			)}
-			{props.type === 'line' && (
-				<LineChart
-					data={props.data as Serie[]}
-					xLabel={props.xLabel}
-					yLabel={props.yLabel}
-					xScaleType={props.xScaleType}
-				/>
-			)}
-			{props.type === 'scatter' && (
+			{/*{type === 'bar' && (*/}
+			{/*	<BarChart data={data as BarDatum[]} indexBy={props.indexBy!} keys={props.keys!} />*/}
+			{/*)}*/}
+			{type === 'line' && <LineChart data={data as Serie[]} xLabel={xLabel} yLabel={yLabel} />}
+			{type === 'scatter' && (
 				<ScatterPlot
-					data={props.data as ScatterPlotRawSerie<ScatterPlotDatum>[]}
-					xLabel={props.xLabel}
-					yLabel={props.yLabel}
+					data={data as ScatterPlotRawSerie<ScatterPlotDatum>[]}
+					xLabel={xLabel}
+					yLabel={yLabel}
 				/>
 			)}
 		</div>
