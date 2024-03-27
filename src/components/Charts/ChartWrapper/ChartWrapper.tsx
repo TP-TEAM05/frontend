@@ -61,9 +61,10 @@ export default function ChartWrapper(props: { sessionId: string }) {
 	return (
 		<div className="flex flex-col h-full">
 			<div className="flex justify-between items-center px-8 pt-4">
-				<h2 className="text-left text-lg">{title ?? <span>&nbsp;</span>}</h2>
+				<h2 className="text-left text-sm">{title ?? <span>&nbsp;</span>}</h2>
 				<div>
 					<select
+						className="text-sm"
 						name={'timeSlot'}
 						value={timeSlot}
 						onChange={(e) => setTimeSlot(parseInt(e.target.value))}>
@@ -74,6 +75,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 						<option value={600}>Last 10 minutes</option>
 					</select>
 					<select
+						className="text-sm"
 						name={'type'}
 						value={timeSlot}
 						onChange={(e) => setType(e.target.value as 'bar' | 'line' | 'scatter')}>
@@ -82,6 +84,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 						<option value={'bar'}>Bar</option>
 					</select>
 					<select
+						className="text-sm"
 						name={'dataColumn'}
 						value={dataColumn}
 						onChange={(e) => setDataColumn(e.target.value as VehicleStateTypes)}>
@@ -92,6 +95,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 						))}
 					</select>
 					<select
+						className="text-sm"
 						name={'labelColumn'}
 						value={labelColumn}
 						onChange={(e) => setLabelColumn(e.target.value as VehicleStateTypes)}>
