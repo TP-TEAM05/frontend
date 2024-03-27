@@ -11,8 +11,8 @@ export interface SessionState {
 	name: string;
 	cars: CarState[];
 	created_at: string;
-	started_at?: string;
-	ended_at?: string;
+	started_at?: string | null;
+	ended_at?: string | null;
 }
 
 export interface VehicleState {

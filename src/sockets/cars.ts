@@ -3,7 +3,7 @@ import { Message, useSendData } from './sockets';
 import { useValidateCar, useValidateCars } from 'validation/car';
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../state/store';
+import { RootState } from 'state/store';
 
 const useHandleList = () => {
 	const dispatch = useDispatch();

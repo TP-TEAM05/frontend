@@ -101,7 +101,10 @@ export const useGetSessionNamespace = () => {
 				case 'create':
 					create(m.body);
 					break;
-				case 'update':
+				case 'start':
+					update(m.body);
+					break;
+				case 'end':
 					update(m.body);
 					break;
 				case 'delete':
@@ -139,24 +142,33 @@ export const useCreateSession = () => {
 	);
 };
 
-export const useUpdateSession = () => {
-	const validate = useValidateSession();
-	const outputMapping = useSessionOutputMapping();
+export const useStartSession = () => {
 	const send = useSendData();
 
 	return useCallback(
-		(session: Partial<SessionState>) => {
-			const data = validate(session);
-
-			const outputData = outputMapping(data);
-
+		(sessionId: number) => {
 			send({
 				namespace: 'session',
-				endpoint: 'update',
-				body: outputData
+				endpoint: 'start',
+				body: { id: sessionId }
 			});
 		},
-		[send, validate]
+		[send]
+	);
+};
+
+export const useEndSession = () => {
+	const send = useSendData();
+
+	return useCallback(
+		(sessionId: number) => {
+			send({
+				namespace: 'session',
+				endpoint: 'end',
+				body: { id: sessionId }
+			});
+		},
+		[send]
 	);
 };
 

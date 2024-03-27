@@ -3,20 +3,17 @@ import { SensorState } from 'state/sensor/sensorSlice';
 import { useCallback, useMemo } from 'react';
 
 export const sensorTypeOptions = [
-	'DISTANCE_LIDAR',
-	'DISTANCE_ULTRASONIC',
-	'GPS',
-	'WHEEL_SPEED',
+	'FRONT_LIDAR',
+	'FRONT_ULTRASONIC',
+	'REAR_ULTRASONIC',
 	'SPEED_FRONT_LEFT',
 	'SPEED_FRONT_RIGHT',
 	'SPEED_REAR_LEFT',
 	'SPEED_REAR_RIGHT',
-	'FRONT_LIDAR',
-	'FRONT_ULTRASONIC',
-	'REAR_ULTASONIC',
 	'GPS_LOCATION',
 	'GPS_SPEED',
 	'GPS_DIRECTION',
+	'GPS_ADDITIONAL',
 	'MAGNETOMETER_DIRECTION'
 ];
 
