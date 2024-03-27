@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { VehicleState } from '../session/sessionSlice';
+import { VehicleState } from 'state/session/sessionSlice';
 
 interface CarsState {
 	cars: CarState[];

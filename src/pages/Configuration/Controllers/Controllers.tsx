@@ -8,6 +8,7 @@ import ControllerConfigForm from 'components/forms/ControllerConfigForm/Controll
 import Spinner from 'components/Spinner/Spinner';
 import { createSelector } from '@reduxjs/toolkit';
 import { ControllerState } from 'state/controller/controllerSlice';
+import { Link } from 'react-router-dom';
 
 export default function Controllers(props: { carVin?: string | null }) {
 	const socketOpen = useSelector((state: RootState) => state.socketOpen.open);
@@ -53,9 +54,16 @@ export default function Controllers(props: { carVin?: string | null }) {
 					<p className="text-center py-8">No controllers available</p>
 				)}
 				{controllers?.length === 0 && loading && <Spinner />}
-				{controllers?.map((controller) => (
-					<ControllerConfig key={controller.id} controller={controller} />
-				))}
+				{props.carVin &&
+					controllers?.map((controller) => (
+						<ControllerConfig key={controller.id} controller={controller} inCarDetail={true} />
+					))}
+				{!props.carVin &&
+					controllers?.map((controller) => (
+						<Link key={controller.id} to={'/controller/' + controller.id}>
+							<ControllerConfig key={controller.id} controller={controller} inCarDetail={false} />
+						</Link>
+					))}
 			</div>
 
 			<ControllerConfigForm
