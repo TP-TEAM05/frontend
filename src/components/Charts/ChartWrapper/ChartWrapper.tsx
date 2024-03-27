@@ -24,6 +24,10 @@ export default function ChartWrapper(props: { sessionId: string }) {
 
 	const data = useMemo(() => {
 		return session!.cars.map((car) => {
+			const newestTimestamp = car.vehicleStateHistory?.reduce(
+				(acc, cur) => (cur.timestamp! > acc ? cur.timestamp! : acc),
+				0
+			);
 			if (!car.vehicleStateHistory) {
 				return {
 					id: car.name,
@@ -32,12 +36,19 @@ export default function ChartWrapper(props: { sessionId: string }) {
 			}
 			return {
 				id: car.name,
-				data: car.vehicleStateHistory?.map((state) => {
-					if (labelColumn == 'timestamp') {
-						return { x: state.timestamp! / 1000, y: state[dataColumn] };
-					}
-					return { x: state[labelColumn], y: state[dataColumn] };
-				})
+				data: car.vehicleStateHistory
+					?.filter((state) => {
+						if (timeSlot == 0) {
+							return true;
+						}
+						return newestTimestamp! - state.timestamp! < timeSlot;
+					})
+					.map((state) => {
+						if (labelColumn == 'timestamp') {
+							return { x: state.timestamp!, y: state[dataColumn] };
+						}
+						return { x: state[labelColumn], y: state[dataColumn] };
+					})
 			};
 		});
 	}, [session, type, timeSlot, dataColumn, labelColumn]);
@@ -56,7 +67,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 			' / ' +
 			VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == labelColumn)]
 		);
-	}, [labelColumn]);
+	}, [labelColumn, dataColumn]);
 
 	return (
 		<div className="flex flex-col h-full">

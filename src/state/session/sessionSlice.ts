@@ -132,7 +132,7 @@ const sessionSlice = createSlice({
 							if (cars[carIndex].vehicleStateHistory === undefined) {
 								cars[carIndex].vehicleStateHistory = [];
 							}
-							vehicle.timestamp = timeSpent;
+							vehicle.timestamp = timeSpent / 1000;
 							cars[carIndex].vehicleStateHistory!.push(vehicle);
 							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
 							carsUpdated = true;
