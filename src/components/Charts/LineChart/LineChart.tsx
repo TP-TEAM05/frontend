@@ -6,7 +6,7 @@ export default function LineChart(props: { data: Serie[]; xLabel?: string; yLabe
 		<ResponsiveLine
 			data={props.data}
 			colors={{ scheme: 'paired' }}
-			margin={{ top: 30, right: 130, bottom: 50, left: 80 }}
+			margin={{ top: 30, right: 130, bottom: 60, left: 80 }}
 			xScale={{
 				type: 'linear',
 				min: 'auto',

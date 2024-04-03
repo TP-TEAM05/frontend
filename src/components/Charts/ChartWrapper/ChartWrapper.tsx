@@ -18,7 +18,8 @@ export default function ChartWrapper(props: { sessionId: string }) {
 		state.sessions.sessions.find((session) => session.id?.toString() === props.sessionId)
 	);
 
-	const [type, setType] = useState('line' as 'bar' | 'line' | 'scatter');
+	type ChartType = 'bar' | 'line' | 'scatter';
+	const [type, setType] = useState('line' as ChartType);
 
 	const [timeSlot, setTimeSlot] = useState(0);
 	const [dataColumn, setDataColumn] = useState('speed' as VehicleStateTypes);
@@ -117,7 +118,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 												name={'type'}
 												className="w-52 py-1 rounded-md ring-1 ring-inset ring-gray-300 bg-white focus:ring-1 focus:ring-primary"
 												value={type}
-												onChange={(e) => setType(e.target.value as 'bar' | 'line' | 'scatter')}>
+												onChange={(e) => setType(e.target.value as ChartType)}>
 												<option value={'line'}>Line</option>
 												<option value={'scatter'}>Scatter</option>
 												{/*<option value={'bar'}>Bar</option>*/}

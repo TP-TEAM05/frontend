@@ -7,7 +7,7 @@ export default function BarChart(props: { data: BarDatum[]; indexBy: string; key
 			data={props.data}
 			keys={props.keys}
 			indexBy={props.indexBy}
-			margin={{ top: 30, right: 130, bottom: 50, left: 60 }}
+			margin={{ top: 30, right: 130, bottom: 60, left: 60 }}
 			padding={0.3}
 			valueScale={{ type: 'linear' }}
 			colors={{ scheme: 'paired' }}
@@ -31,12 +31,6 @@ export default function BarChart(props: { data: BarDatum[]; indexBy: string; key
 				legendOffset: -40,
 				truncateTickAt: 0
 			}}
-			// labelSkipWidth={12}
-			// labelSkipHeight={48}
-			// labelTextColor={{
-			// 	from: 'color',
-			// 	modifiers: [['darker', 1.6]]
-			// }}
 			legends={[
 				{
 					dataFrom: 'keys',
