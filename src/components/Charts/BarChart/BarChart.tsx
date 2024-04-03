@@ -1,80 +1,35 @@
 import React from 'react';
 import { BarDatum, ResponsiveBar } from '@nivo/bar';
 
-export default function BarChart(props: { data: BarDatum[] }) {
+export default function BarChart(props: { data: BarDatum[]; indexBy: string; keys: string[] }) {
 	return (
 		<ResponsiveBar
 			data={props.data}
-			keys={['hot dog', 'burger', 'sandwich', 'kebab', 'fries', 'donut']}
-			indexBy="country"
-			margin={{ top: 50, right: 130, bottom: 50, left: 60 }}
+			keys={props.keys}
+			indexBy={props.indexBy}
+			margin={{ top: 30, right: 130, bottom: 60, left: 60 }}
 			padding={0.3}
 			valueScale={{ type: 'linear' }}
-			indexScale={{ type: 'band', round: true }}
-			colors={{ scheme: 'nivo' }}
-			defs={[
-				{
-					id: 'dots',
-					type: 'patternDots',
-					background: 'inherit',
-					color: '#38bcb2',
-					size: 4,
-					padding: 1,
-					stagger: true
-				},
-				{
-					id: 'lines',
-					type: 'patternLines',
-					background: 'inherit',
-					color: '#eed312',
-					rotation: -45,
-					lineWidth: 6,
-					spacing: 10
-				}
-			]}
-			fill={[
-				{
-					match: {
-						id: 'fries'
-					},
-					id: 'dots'
-				},
-				{
-					match: {
-						id: 'sandwich'
-					},
-					id: 'lines'
-				}
-			]}
-			borderColor={{
-				from: 'color',
-				modifiers: [['darker', 1.6]]
-			}}
+			colors={{ scheme: 'paired' }}
 			axisTop={null}
 			axisRight={null}
 			axisBottom={{
 				tickSize: 5,
 				tickPadding: 5,
 				tickRotation: 0,
-				legend: 'country',
+				legend: props.indexBy,
 				legendPosition: 'middle',
-				legendOffset: 32,
+				legendOffset: 40,
 				truncateTickAt: 0
 			}}
 			axisLeft={{
 				tickSize: 5,
 				tickPadding: 5,
 				tickRotation: 0,
-				legend: 'food',
+				// legend: ,
 				legendPosition: 'middle',
 				legendOffset: -40,
 				truncateTickAt: 0
-			}}
-			labelSkipWidth={12}
-			labelSkipHeight={12}
-			labelTextColor={{
-				from: 'color',
-				modifiers: [['darker', 1.6]]
 			}}
 			legends={[
 				{
@@ -89,20 +44,12 @@ export default function BarChart(props: { data: BarDatum[] }) {
 					itemHeight: 20,
 					itemDirection: 'left-to-right',
 					itemOpacity: 0.85,
-					symbolSize: 20,
-					effects: [
-						{
-							on: 'hover',
-							style: {
-								itemOpacity: 1
-							}
-						}
-					]
+					symbolSize: 12,
+					symbolShape: 'circle',
+					symbolBorderColor: 'rgba(0, 0, 0, .5)'
 				}
 			]}
 			role="application"
-			ariaLabel="Nivo bar chart demo"
-			barAriaLabel={(e) => e.id + ': ' + e.formattedValue + ' in country: ' + e.indexValue}
 		/>
 	);
 }

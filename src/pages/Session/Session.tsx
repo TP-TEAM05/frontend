@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import CarDetail from 'components/CarDetail/CarDetail';
 import MapView from 'components/MapView/MapView';
 import CarSidePanel from 'components/CarSidePanel/CarSidePanel';
+import SessionData from 'components/SessionData/SessionData';
 
 export default function Session() {
 	const { id } = useParams();

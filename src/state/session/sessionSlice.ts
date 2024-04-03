@@ -28,8 +28,51 @@ export interface VehicleState {
 	speed_rear_left: number;
 	speed_rear_right: number;
 	speed?: number;
-	timestamp?: string;
+	timestamp?: number;
 }
+
+export type VehicleStateTypes =
+	| 'latitude'
+	| 'longitude'
+	| 'gps_direction'
+	| 'front_ultrasonic'
+	| 'rear_ultrasonic'
+	| 'front_lidar'
+	| 'speed_front_left'
+	| 'speed_front_right'
+	| 'speed_rear_left'
+	| 'speed_rear_right'
+	| 'speed'
+	| 'timestamp';
+
+export const VEHICLE_STATE_TYPES = [
+	'timestamp',
+	'speed',
+	'speed_front_left',
+	'speed_front_right',
+	'speed_rear_left',
+	'speed_rear_right',
+	'latitude',
+	'longitude',
+	'gps_direction',
+	'front_ultrasonic',
+	'rear_ultrasonic',
+	'front_lidar'
+];
+export const VEHICLE_STATE_TYPE_NAMES = [
+	'Time',
+	'Speed',
+	'Speed Front Left',
+	'Speed Rear Left',
+	'Speed Front Right',
+	'Speed Rear Right',
+	'Latitude',
+	'Longitude',
+	'GPS Direction',
+	'Front Ultrasonic',
+	'Rear Ultrasonic',
+	'Front Lidar'
+];
 
 export interface UpdateVehicleState {
 	index: number;
@@ -37,6 +80,9 @@ export interface UpdateVehicleState {
 	type: string;
 	vehicle: VehicleState;
 }
+
+const VEHICLE_MAP_UPDATE_TIME = 100;
+const VEHICLE_HISTORY_UPDATE_TIME = 1000;
 
 const initialState: SessionsState = {
 	sessions: localStorage.getItem('sessions') ? JSON.parse(localStorage.getItem('sessions')!) : []
@@ -62,10 +108,11 @@ const sessionSlice = createSlice({
 			state,
 			action: PayloadAction<{ update: UpdateVehicleState; session_id: number }>
 		) {
-			const session_id = action.payload.session_id == 0 ? 1 : action.payload.session_id;
+			const session_id = action.payload.session_id;
 			const session = state.sessions.find((s) => s.id === session_id);
 			if (session) {
 				let vin = action.payload.update.vehicle.vin;
+				// This fix is for the car-simulator demo
 				if (vin === 'car1') vin = 'C4RF117S7U0000001';
 				if (vin === 'car2') vin = 'C4RF117S7U0000002';
 				const carIndex = session.cars.findIndex((c) => c.vin === vin);
@@ -78,13 +125,54 @@ const sessionSlice = createSlice({
 						vehicle.speed_rear_left +
 						vehicle.speed_rear_right) /
 					4;
-				vehicle.timestamp = action.payload.update.timestamp;
-				cars[carIndex].vehicleState = action.payload.update.vehicle;
-				session.cars = [...cars];
+
+				if (session.started_at && !session.ended_at) {
+					let carsUpdated = false;
+					debounce(
+						(timeSpent) => {
+							if (cars[carIndex].vehicleStateHistory === undefined) {
+								cars[carIndex].vehicleStateHistory = [];
+							}
+							vehicle.timestamp = timeSpent / 1000;
+							cars[carIndex].vehicleStateHistory!.push(vehicle);
+							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
+							carsUpdated = true;
+						},
+						VEHICLE_HISTORY_UPDATE_TIME,
+						session.started_at,
+						cars[carIndex].lastVehicleStateHistoryUpdateTime!
+					);
+					debounce(
+						(timeSpent) => {
+							cars[carIndex].vehicleState = action.payload.update.vehicle;
+							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
+							carsUpdated = true;
+						},
+						VEHICLE_MAP_UPDATE_TIME,
+						session.started_at,
+						cars[carIndex].lastVehicleStateUpdateTime!
+					);
+					if (carsUpdated) {
+						session.cars = [...cars];
+					}
+				}
 			}
 		}
 	}
 });
+
+function debounce(
+	callback: (timeSpent: number) => void,
+	waitTime: number,
+	start_time: string,
+	last_update_time: number
+) {
+	let timeSpent = new Date().getTime() - new Date(start_time).getTime();
+	timeSpent = Math.floor(timeSpent / waitTime) * waitTime;
+	if (last_update_time === undefined || last_update_time + waitTime < timeSpent) {
+		callback(timeSpent);
+	}
+}
 
 export default sessionSlice.reducer;
 export const { sessionList, removeSession, addSession, saveMeasurement } = sessionSlice.actions;
