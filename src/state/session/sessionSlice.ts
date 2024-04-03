@@ -108,10 +108,11 @@ const sessionSlice = createSlice({
 			state,
 			action: PayloadAction<{ update: UpdateVehicleState; session_id: number }>
 		) {
-			const session_id = action.payload.session_id == 0 ? 1 : action.payload.session_id;
+			const session_id = action.payload.session_id;
 			const session = state.sessions.find((s) => s.id === session_id);
 			if (session) {
 				let vin = action.payload.update.vehicle.vin;
+				// This fix is for the car-simulator demo
 				if (vin === 'car1') vin = 'C4RF117S7U0000001';
 				if (vin === 'car2') vin = 'C4RF117S7U0000002';
 				const carIndex = session.cars.findIndex((c) => c.vin === vin);
