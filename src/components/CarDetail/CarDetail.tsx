@@ -18,6 +18,8 @@ export default function CarDetail(props: {
 		t.setSeconds(t.getSeconds() - 2);
 
 		const tc = car.vehicleState?.timestamp;
+		console.log(tc);
+		console.log(t.getTime());
 		if (tc === undefined) {
 			return false;
 		}
@@ -89,7 +91,7 @@ export default function CarDetail(props: {
 					)}
 				</div>
 				<div className="w-px h-5 bg-stone-800 mt-1"></div>
-				<span>US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} m</span>
+				<span>US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} cm</span>
 				<span className="text-4xl text-primary mt-7">
 					{car.vehicleState?.speed?.toFixed(2) ?? '0.00'}
 				</span>

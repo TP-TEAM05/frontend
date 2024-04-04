@@ -144,7 +144,8 @@ const sessionSlice = createSlice({
 					);
 					debounce(
 						(timeSpent) => {
-							cars[carIndex].vehicleState = action.payload.update.vehicle;
+							vehicle.timestamp = timeSpent / 1000;
+							cars[carIndex].vehicleState = vehicle;
 							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
 							carsUpdated = true;
 						},
