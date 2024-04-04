@@ -144,7 +144,7 @@ const sessionSlice = createSlice({
 					);
 					debounce(
 						(timeSpent) => {
-							vehicle.timestamp = timeSpent / 1000;
+							vehicle.timestamp = new Date().getTime();
 							cars[carIndex].vehicleState = vehicle;
 							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
 							carsUpdated = true;
