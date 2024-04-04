@@ -23,6 +23,7 @@ export default function LineChart(props: { data: Serie[]; xLabel?: string; yLabe
 				tickSize: 5,
 				tickPadding: 5,
 				tickRotation: 0,
+				tickValues: 5,
 				legend: props.xLabel,
 				legendOffset: 40,
 				legendPosition: 'middle',

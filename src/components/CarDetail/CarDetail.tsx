@@ -21,7 +21,7 @@ export default function CarDetail(props: {
 		if (tc === undefined) {
 			return false;
 		}
-		return new Date(tc).getTime() > t.getTime();
+		return tc > t.getTime() / 1000;
 	}
 
 	return (

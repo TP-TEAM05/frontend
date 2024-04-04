@@ -33,6 +33,10 @@ export default function ChartWrapper(props: { sessionId: string }) {
 				(acc, cur) => (cur.timestamp! > acc ? cur.timestamp! : acc),
 				0
 			);
+			const oldestTimeSpent = car.vehicleStateHistory?.reduce(
+				(acc, cur) => (acc === -1 || cur.time_spent! < acc ? cur.time_spent! : acc),
+				-1
+			);
 			if (!car.vehicleStateHistory) {
 				return {
 					id: car.name,
@@ -50,7 +54,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 					})
 					.map((state) => {
 						if (labelColumn == 'time_spent') {
-							return { x: state.time_spent!, y: state[dataColumn] };
+							return { x: state.time_spent! - oldestTimeSpent!, y: state[dataColumn] };
 						}
 						return { x: state[labelColumn], y: state[dataColumn] };
 					})

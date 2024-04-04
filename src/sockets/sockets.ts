@@ -63,6 +63,10 @@ export const useSockets = () => {
 			}
 			const data: Message = JSON.parse(message.data);
 
+			if (data.namespace === undefined) {
+				return;
+			}
+
 			const namespace = data.namespace as keyof typeof mapping;
 			if (!mapping[namespace]) {
 				console.error('Unknown namespace', message.data.namespace);

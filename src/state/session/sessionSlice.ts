@@ -120,12 +120,6 @@ const sessionSlice = createSlice({
 				if (carIndex === -1) return;
 				const cars = [...session.cars];
 				const vehicle = action.payload.update.vehicle;
-				vehicle.speed =
-					(vehicle.speed_front_left +
-						vehicle.speed_front_right +
-						vehicle.speed_rear_left +
-						vehicle.speed_rear_right) /
-					4;
 
 				if (session.started_at && !session.ended_at) {
 					let carsUpdated = false;
@@ -140,7 +134,7 @@ const sessionSlice = createSlice({
 							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
 							carsUpdated = true;
 						},
-						VEHICLE_HISTORY_UPDATE_TIME,
+						VEHICLE_HISTORY_UPDATE_TIME / 2,
 						session.started_at,
 						cars[carIndex].lastVehicleStateHistoryUpdateTime!
 					);
@@ -152,7 +146,7 @@ const sessionSlice = createSlice({
 							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
 							carsUpdated = true;
 						},
-						VEHICLE_MAP_UPDATE_TIME,
+						VEHICLE_MAP_UPDATE_TIME / 2,
 						session.started_at,
 						cars[carIndex].lastVehicleStateUpdateTime!
 					);
