@@ -68,9 +68,9 @@ export default function CarDetail(props: {
 					<path d="M14 0L17.4641 13.5H10.5359L14 0Z" fill="#C33434" />
 					<path d="M14 27L17.4641 13.5H10.5359L14 27Z" fill="#CACACA" />
 				</svg>
-				<span className="mt-6">Lidar: {car.vehicleState?.front_lidar.toFixed(2) ?? '0.00'} m</span>
+				<span className="mt-6">Lidar: {car.vehicleState?.front_lidar.toFixed(2) ?? '0.00'} cm</span>
 				<span className="mt-1">
-					US: {car.vehicleState?.front_ultrasonic.toFixed(2) ?? '0.00'} m
+					US: {car.vehicleState?.front_ultrasonic.toFixed(2) ?? '0.00'} cm
 				</span>
 				<div className="w-px h-5 bg-stone-800 mb-1"></div>
 				<div className="relative">
@@ -89,7 +89,7 @@ export default function CarDetail(props: {
 					)}
 				</div>
 				<div className="w-px h-5 bg-stone-800 mt-1"></div>
-				<span>US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} m</span>
+				<span>US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} cm</span>
 				<span className="text-4xl text-primary mt-7">
 					{car.vehicleState?.speed?.toFixed(2) ?? '0.00'}
 				</span>

@@ -23,7 +23,7 @@ export default function ChartWrapper(props: { sessionId: string }) {
 
 	const [timeSlot, setTimeSlot] = useState(0);
 	const [dataColumn, setDataColumn] = useState('speed' as VehicleStateTypes);
-	const [labelColumn, setLabelColumn] = useState('timestamp' as VehicleStateTypes);
+	const [labelColumn, setLabelColumn] = useState('time_spent' as VehicleStateTypes);
 
 	const [showSettings, setShowSettings] = useState(false);
 
@@ -49,8 +49,8 @@ export default function ChartWrapper(props: { sessionId: string }) {
 						return newestTimestamp! - state.timestamp! < timeSlot;
 					})
 					.map((state) => {
-						if (labelColumn == 'timestamp') {
-							return { x: state.timestamp!, y: state[dataColumn] };
+						if (labelColumn == 'time_spent') {
+							return { x: state.time_spent!, y: state[dataColumn] };
 						}
 						return { x: state[labelColumn], y: state[dataColumn] };
 					})
