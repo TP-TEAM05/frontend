@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
 import { CarState } from 'state/car/carSlice';
 
@@ -13,7 +13,7 @@ export default function CarDetail(props: {
 		return <div />;
 	}
 
-	function isConnected(car: CarState) {
+	const connected = useMemo(() => {
 		const t = new Date();
 		t.setSeconds(t.getSeconds() - 2);
 
@@ -22,7 +22,7 @@ export default function CarDetail(props: {
 			return false;
 		}
 		return tc > t.getTime() / 1000;
-	}
+	}, [car]);
 
 	return (
 		<div className="CarDetail">
@@ -38,7 +38,7 @@ export default function CarDetail(props: {
 					</h2>
 					<span className="block italic text-xs leading-tight text-neutral-500">{car.vin}</span>
 				</div>
-				{props.controlledCarVin === car.vin && isConnected(car) && (
+				{props.controlledCarVin === car.vin && connected && (
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="24"
@@ -76,13 +76,8 @@ export default function CarDetail(props: {
 				</span>
 				<div className="w-px h-5 bg-stone-800 mb-1"></div>
 				<div className="relative">
-					<RacingCar
-						fill={car.color}
-						width="128"
-						height="128"
-						opacity={!isConnected(car) ? '0.2' : '1'}
-					/>
-					{!isConnected(car) ? (
+					<RacingCar fill={car.color} width="128" height="128" opacity={!connected ? '0.2' : '1'} />
+					{!connected ? (
 						<span className="absolute text-stone-800 italic text-xl -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
 							Offline
 						</span>
@@ -115,7 +110,7 @@ export default function CarDetail(props: {
 					</svg>
 					Camera View
 				</button>
-				{props.controlledCarVin === car.vin && isConnected(car) ? (
+				{props.controlledCarVin === car.vin && connected ? (
 					<button
 						className="flex items-center mt-1 font-semibold text-stone-500"
 						onClick={() => props.setControlledCarVin('')}>
@@ -134,7 +129,7 @@ export default function CarDetail(props: {
 					<button
 						className="mt-1 font-semibold text-primary"
 						onClick={() => props.setControlledCarVin(car.vin)}
-						disabled={!isConnected(car)}>
+						disabled={!connected}>
 						Take control
 					</button>
 				)}
