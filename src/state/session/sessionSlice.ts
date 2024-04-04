@@ -134,7 +134,7 @@ const sessionSlice = createSlice({
 							if (cars[carIndex].vehicleStateHistory === undefined) {
 								cars[carIndex].vehicleStateHistory = [];
 							}
-							vehicle.timestamp = new Date().getTime();
+							vehicle.timestamp = new Date().getTime() / 1000;
 							vehicle.time_spent = timeSpent / 1000;
 							cars[carIndex].vehicleStateHistory!.push(vehicle);
 							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
@@ -146,7 +146,7 @@ const sessionSlice = createSlice({
 					);
 					debounce(
 						(timeSpent) => {
-							vehicle.timestamp = new Date().getTime();
+							vehicle.timestamp = new Date().getTime() / 1000;
 							vehicle.time_spent = timeSpent / 1000;
 							cars[carIndex].vehicleState = vehicle;
 							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
