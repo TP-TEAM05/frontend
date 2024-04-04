@@ -29,6 +29,7 @@ export interface VehicleState {
 	speed_rear_right: number;
 	speed?: number;
 	timestamp?: number;
+	time_spent?: number;
 }
 
 export type VehicleStateTypes =
@@ -43,10 +44,10 @@ export type VehicleStateTypes =
 	| 'speed_rear_left'
 	| 'speed_rear_right'
 	| 'speed'
-	| 'timestamp';
+	| 'time_spent';
 
 export const VEHICLE_STATE_TYPES = [
-	'timestamp',
+	'time_spent',
 	'speed',
 	'speed_front_left',
 	'speed_front_right',
@@ -133,7 +134,8 @@ const sessionSlice = createSlice({
 							if (cars[carIndex].vehicleStateHistory === undefined) {
 								cars[carIndex].vehicleStateHistory = [];
 							}
-							vehicle.timestamp = timeSpent / 1000;
+							vehicle.timestamp = new Date().getTime();
+							vehicle.time_spent = timeSpent / 1000;
 							cars[carIndex].vehicleStateHistory!.push(vehicle);
 							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
 							carsUpdated = true;
@@ -145,6 +147,7 @@ const sessionSlice = createSlice({
 					debounce(
 						(timeSpent) => {
 							vehicle.timestamp = new Date().getTime();
+							vehicle.time_spent = timeSpent / 1000;
 							cars[carIndex].vehicleState = vehicle;
 							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
 							carsUpdated = true;
