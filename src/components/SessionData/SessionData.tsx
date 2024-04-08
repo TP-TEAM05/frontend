@@ -14,7 +14,7 @@ export default function SessionData() {
 						<ChartWrapper
 							sessionId={id!}
 							settingsOpened={settingsOpened}
-							iSettingsThis={i}
+							settingsIndex={i}
 							setSettingsOpened={setSettingsOpened}
 						/>
 					</div>

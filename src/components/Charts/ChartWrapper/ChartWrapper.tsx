@@ -16,7 +16,7 @@ import { ReactComponent as Settings } from 'assets/icons/settings.svg';
 export default function ChartWrapper(props: {
 	sessionId: string;
 	settingsOpened: number;
-	iSettingsThis: number;
+	settingsIndex: number;
 	setSettingsOpened: (iSettings: number) => void;
 }) {
 	const session = useSelector((state: RootState) =>
@@ -87,11 +87,11 @@ export default function ChartWrapper(props: {
 				<h2 className="text-left text-lg pr-4">{title ?? <span>&nbsp;</span>}</h2>
 				<div className="relative">
 					<button
-						onClick={() => props.setSettingsOpened(props.iSettingsThis)}
+						onClick={() => props.setSettingsOpened(props.settingsIndex)}
 						className="text-primary">
 						<Settings />
 					</button>
-					{props.settingsOpened === props.iSettingsThis && (
+					{props.settingsOpened === props.settingsIndex && (
 						<div className="absolute top-0 right-0 bg-white z-10">
 							<div className="pt-10 w-full relative border-2 border-primary shadow-[0_0_6px_0_rgba(0,0,0,0.15)] p-4 rounded-md">
 								<button
