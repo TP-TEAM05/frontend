@@ -13,7 +13,12 @@ import {
 import { ReactComponent as Close } from 'assets/icons/close.svg';
 import { ReactComponent as Settings } from 'assets/icons/settings.svg';
 
-export default function ChartWrapper(props: { sessionId: string }) {
+export default function ChartWrapper(props: {
+	sessionId: string;
+	settingsOpened: number;
+	iSettingsThis: number;
+	setSettingsOpened: (iSettings: number) => void;
+}) {
 	const session = useSelector((state: RootState) =>
 		state.sessions.sessions.find((session) => session.id?.toString() === props.sessionId)
 	);
@@ -24,8 +29,6 @@ export default function ChartWrapper(props: { sessionId: string }) {
 	const [timeSlot, setTimeSlot] = useState(0);
 	const [dataColumn, setDataColumn] = useState('speed' as VehicleStateTypes);
 	const [labelColumn, setLabelColumn] = useState('time_spent' as VehicleStateTypes);
-
-	const [showSettings, setShowSettings] = useState(false);
 
 	const data = useMemo(() => {
 		return session!.cars.map((car) => {
@@ -83,14 +86,16 @@ export default function ChartWrapper(props: { sessionId: string }) {
 			<div className="flex justify-between items-center px-8 pt-4">
 				<h2 className="text-left text-lg pr-4">{title ?? <span>&nbsp;</span>}</h2>
 				<div className="relative">
-					<button onClick={() => setShowSettings(true)} className="text-primary">
+					<button
+						onClick={() => props.setSettingsOpened(props.iSettingsThis)}
+						className="text-primary">
 						<Settings />
 					</button>
-					{showSettings && (
+					{props.settingsOpened === props.iSettingsThis && (
 						<div className="absolute top-0 right-0 bg-white z-10">
 							<div className="pt-10 w-full relative border-2 border-primary shadow-[0_0_6px_0_rgba(0,0,0,0.15)] p-4 rounded-md">
 								<button
-									onClick={() => setShowSettings(false)}
+									onClick={() => props.setSettingsOpened(0)}
 									className="absolute top-1 right-1 h-8">
 									<Close />
 								</button>
