@@ -3,12 +3,10 @@ import { DivIcon, Util } from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
 import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
 import { LayersControl, MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
-import { SessionState } from 'state/session/sessionSlice';
+import { SessionState, SessionViewMode } from 'state/session/sessionSlice';
+import { useSetViewMode } from 'sockets/sessions';
 
-export default function MapView(props: {
-	session: SessionState;
-	setViewMode: React.Dispatch<React.SetStateAction<string>>;
-}) {
+export default function MapView(props: { session: SessionState }) {
 	const session = props.session;
 
 	const [rotation, setRotation] = useState(0);
@@ -20,6 +18,12 @@ export default function MapView(props: {
 			setRotation(rotation - 5);
 		}
 	};
+
+	const setViewMode = useSetViewMode();
+
+	function changeViewMode(viewMode: SessionViewMode) {
+		setViewMode(viewMode);
+	}
 
 	return (
 		<MapContainer
@@ -93,7 +97,7 @@ export default function MapView(props: {
 			)}
 			<button
 				className="button all-cars-data secondary-button absolute top-3 right-52 px-2 text-base shadow-sm"
-				onClick={() => props.setViewMode('session-data')}>
+				onClick={() => changeViewMode('session-data')}>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					width="16"
@@ -107,7 +111,7 @@ export default function MapView(props: {
 			</button>
 			<button
 				className="button all-cars-data secondary-button absolute top-3 right-20 px-2 text-base shadow-sm"
-				onClick={() => props.setViewMode('all-cars')}>
+				onClick={() => changeViewMode('all-cars')}>
 				All cars data
 			</button>
 		</MapContainer>
