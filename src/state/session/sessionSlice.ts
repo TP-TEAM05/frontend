@@ -114,7 +114,6 @@ const sessionSlice = createSlice({
 		},
 		setViewMode(state, action: PayloadAction<SessionViewMode>) {
 			state.openedView = action.payload;
-			console.log(state.openedView);
 		},
 		saveMeasurement(
 			state,
