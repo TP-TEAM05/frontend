@@ -3,7 +3,7 @@ import { SessionState } from 'state/session/sessionSlice';
 import CarDetail from 'components/CarDetail/CarDetail';
 import SessionCar from 'components/SessionCar/SessionCar';
 import { CarState } from 'state/car/carSlice';
-import { useStartSession, useEndSession } from 'sockets/sessions';
+import { useEndSession, useStartSession } from 'sockets/sessions';
 
 export default function CarSidePanel(props: {
 	session: SessionState;
@@ -19,6 +19,7 @@ export default function CarSidePanel(props: {
 	function onStartSession() {
 		startSession(session.id);
 	}
+
 	function onEndSession() {
 		endSession(session.id);
 	}
@@ -69,7 +70,7 @@ export default function CarSidePanel(props: {
 							End session
 						</button>
 					) : (
-						<div className="absolute bottom-16 w-72 text-center">Session ended</div>
+						<div className="absolute bottom-8 w-72 text-center">Session ended</div>
 					)}
 				</>
 			) : (
