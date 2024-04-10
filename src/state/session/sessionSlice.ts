@@ -2,8 +2,11 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { CarState } from 'state/car/carSlice';
 import { useCallback } from 'react';
 
+export type SessionViewMode = 'map' | 'session-data' | 'all-cars';
+
 interface SessionsState {
 	sessions: SessionState[];
+	openedView: SessionViewMode;
 }
 
 export interface SessionState {
@@ -75,6 +78,8 @@ export const VEHICLE_STATE_TYPE_NAMES = [
 	'Front Lidar'
 ];
 
+const breakpoints = [30, 60, 300, 600];
+
 export interface UpdateVehicleState {
 	index: number;
 	timestamp: string;
@@ -84,9 +89,11 @@ export interface UpdateVehicleState {
 
 const VEHICLE_MAP_UPDATE_TIME = 100;
 const VEHICLE_HISTORY_UPDATE_TIME = 1000;
+const HISTORY_MULTIPLIER = 2;
 
 const initialState: SessionsState = {
-	sessions: localStorage.getItem('sessions') ? JSON.parse(localStorage.getItem('sessions')!) : []
+	sessions: localStorage.getItem('sessions') ? JSON.parse(localStorage.getItem('sessions')!) : [],
+	openedView: 'map'
 };
 
 const sessionSlice = createSlice({
@@ -105,6 +112,9 @@ const sessionSlice = createSlice({
 			state.sessions = action.payload;
 			localStorage.setItem('sessions', JSON.stringify(action.payload));
 		},
+		setViewMode(state, action: PayloadAction<SessionViewMode>) {
+			state.openedView = action.payload;
+		},
 		saveMeasurement(
 			state,
 			action: PayloadAction<{ update: UpdateVehicleState; session_id: number }>
@@ -119,39 +129,36 @@ const sessionSlice = createSlice({
 				const carIndex = session.cars.findIndex((c) => c.vin === vin);
 				if (carIndex === -1) return;
 				const cars = [...session.cars];
-				const vehicle = action.payload.update.vehicle;
+				const vehicleState = action.payload.update.vehicle;
+				vehicleState.timestamp = new Date().getTime() / 1000;
 
 				if (session.started_at && !session.ended_at) {
-					let carsUpdated = false;
 					debounce(
 						(timeSpent) => {
-							if (cars[carIndex].vehicleStateHistory === undefined) {
-								cars[carIndex].vehicleStateHistory = [];
-							}
-							vehicle.timestamp = new Date().getTime() / 1000;
-							vehicle.time_spent = timeSpent / 1000;
-							cars[carIndex].vehicleStateHistory!.push(vehicle);
+							vehicleState.time_spent = timeSpent / 1000;
+							cars[carIndex].vehicleStateHistory = filterSavedData([
+								...(cars[carIndex].vehicleStateHistory ?? []),
+								vehicleState
+							]);
 							cars[carIndex].lastVehicleStateHistoryUpdateTime = timeSpent;
-							carsUpdated = true;
+							session.cars = [...cars];
 						},
 						VEHICLE_HISTORY_UPDATE_TIME / 2,
 						session.started_at,
 						cars[carIndex].lastVehicleStateHistoryUpdateTime!
 					);
-					debounce(
-						(timeSpent) => {
-							vehicle.timestamp = new Date().getTime() / 1000;
-							vehicle.time_spent = timeSpent / 1000;
-							cars[carIndex].vehicleState = vehicle;
-							cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
-							carsUpdated = true;
-						},
-						VEHICLE_MAP_UPDATE_TIME / 2,
-						session.started_at,
-						cars[carIndex].lastVehicleStateUpdateTime!
-					);
-					if (carsUpdated) {
-						session.cars = [...cars];
+					if (state.openedView !== 'session-data') {
+						debounce(
+							(timeSpent) => {
+								vehicleState.time_spent = timeSpent / 1000;
+								cars[carIndex].vehicleState = vehicleState;
+								cars[carIndex].lastVehicleStateUpdateTime = timeSpent;
+								session.cars = [...cars];
+							},
+							VEHICLE_MAP_UPDATE_TIME / 2,
+							session.started_at,
+							cars[carIndex].lastVehicleStateUpdateTime!
+						);
 					}
 				}
 			}
@@ -172,8 +179,30 @@ function debounce(
 	}
 }
 
+function filterSavedData(oldHistory: VehicleState[]) {
+	const history: VehicleState[] = [];
+	let last_timestamp = 0;
+	const now = new Date().getTime() / 1000;
+	for (let i = 0; i < oldHistory.length; i++) {
+		const item = oldHistory[i];
+		const gap = now - item.timestamp!;
+		let min_gap = VEHICLE_HISTORY_UPDATE_TIME / 1000;
+		breakpoints.forEach((g) => {
+			if (gap >= g) {
+				min_gap *= HISTORY_MULTIPLIER;
+			}
+		});
+		if (item.timestamp! - last_timestamp >= min_gap) {
+			history.push(item);
+			last_timestamp = item.timestamp!;
+		}
+	}
+	return history;
+}
+
 export default sessionSlice.reducer;
-export const { sessionList, removeSession, addSession, saveMeasurement } = sessionSlice.actions;
+export const { sessionList, removeSession, addSession, setViewMode, saveMeasurement } =
+	sessionSlice.actions;
 
 export const useSessionOutputMapping = () => {
 	return useCallback((session: Partial<SessionState>) => {

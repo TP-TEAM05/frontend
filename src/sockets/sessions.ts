@@ -4,6 +4,8 @@ import {
 	saveMeasurement,
 	sessionList,
 	SessionState,
+	SessionViewMode,
+	setViewMode,
 	UpdateVehicleState,
 	useSessionOutputMapping
 } from 'state/session/sessionSlice';
@@ -190,5 +192,15 @@ export const useDeleteSession = () => {
 			});
 		},
 		[send, validate]
+	);
+};
+
+export const useSetViewMode = () => {
+	const dispatch = useDispatch();
+	return useCallback(
+		(viewMode: SessionViewMode) => {
+			dispatch(setViewMode(viewMode));
+		},
+		[dispatch]
 	);
 };

@@ -7,11 +7,12 @@ import CarDetail from 'components/CarDetail/CarDetail';
 import MapView from 'components/MapView/MapView';
 import CarSidePanel from 'components/CarSidePanel/CarSidePanel';
 import SessionData from 'components/SessionData/SessionData';
+import { SessionViewMode } from 'state/session/sessionSlice';
+import { useSetViewMode } from 'sockets/sessions';
 
 export default function Session() {
 	const { id } = useParams();
 
-	const [viewMode, setViewMode] = useState('map');
 	const [controlledCarVin, setControlledCarVin] = useState('');
 
 	const [detailedCarVin, setDetailedCarVin] = useState<string | null>(null);
@@ -20,8 +21,18 @@ export default function Session() {
 		return state.sessions.sessions.find((session) => session.id?.toString() === id);
 	});
 
+	const viewMode = useSelector((state: RootState) => {
+		return state.sessions.openedView;
+	});
+
 	if (session === undefined) {
 		return <Navigate to="/" />;
+	}
+
+	const setViewMode = useSetViewMode();
+
+	function changeViewMode(viewMode: SessionViewMode) {
+		setViewMode(viewMode);
 	}
 
 	return (
@@ -31,7 +42,7 @@ export default function Session() {
 				{viewMode === 'session-data' && (
 					<button
 						className="text-stone-800 absolute top-0 right-2 justify-end h-8"
-						onClick={() => setViewMode('map')}>
+						onClick={() => changeViewMode('map')}>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="16"
@@ -54,7 +65,7 @@ export default function Session() {
 
 			{viewMode === 'map' && (
 				<div className="flex">
-					<MapView session={session} setViewMode={setViewMode} />
+					<MapView session={session} />
 					<CarSidePanel
 						session={session}
 						detailedCar={session.cars.find((car) => car.vin === detailedCarVin) || null}
@@ -68,7 +79,7 @@ export default function Session() {
 				<div className="flex justify-center relative">
 					<button
 						className="text-stone-800 absolute top-2 right-2"
-						onClick={() => setViewMode('map')}>
+						onClick={() => changeViewMode('map')}>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="16"
