@@ -13,7 +13,6 @@ import { useSetViewMode } from 'sockets/sessions';
 export default function Session() {
 	const { id } = useParams();
 
-	// const [viewMode, setViewMode] = useState('map');
 	const [controlledCarVin, setControlledCarVin] = useState('');
 
 	const [detailedCarVin, setDetailedCarVin] = useState<string | null>(null);
