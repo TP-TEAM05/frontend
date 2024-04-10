@@ -61,11 +61,18 @@ export default function App() {
 						</Menu>
 					)}
 					{location.pathname !== '/new-session' && !location.pathname.startsWith('/session') && (
-						<Link
-							to="/new-session"
-							className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
-							New Session
-						</Link>
+						<>
+							<Link
+								to="/load-session"
+								className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
+								Sessions
+							</Link>
+							<Link
+								to="/new-session"
+								className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
+								New Session
+							</Link>
+						</>
 					)}
 				</div>
 			</header>
