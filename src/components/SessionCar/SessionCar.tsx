@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { CarState } from 'state/car/carSlice';
 
 export default function SessionCar(props: { car: CarState }) {
@@ -8,7 +8,7 @@ export default function SessionCar(props: { car: CarState }) {
 		return <div />;
 	}
 
-	function isConnected(car: CarState) {
+	const connected = useMemo(() => {
 		const t = new Date();
 		t.setSeconds(t.getSeconds() - 2);
 
@@ -16,8 +16,8 @@ export default function SessionCar(props: { car: CarState }) {
 		if (tc === undefined) {
 			return false;
 		}
-		return new Date(tc).getTime() > t.getTime();
-	}
+		return tc > t.getTime() / 1000;
+	}, [car]);
 
 	return (
 		<div className="SessionCar">
@@ -33,9 +33,9 @@ export default function SessionCar(props: { car: CarState }) {
 						<div
 							className={
 								'italic text-xs leading-tight ' +
-								(isConnected(car) ? 'text-green-600' : 'text-neutral-500')
+								(connected ? 'text-green-600' : 'text-neutral-500')
 							}>
-							{isConnected(car) ? 'Available' : 'Offline'}
+							{connected ? 'Available' : 'Offline'}
 						</div>
 					</div>
 					<div className="flex flex-col w-full mt-1">
