@@ -19,7 +19,9 @@ export const useCarSchema = () =>
 				created_at: z
 					.string()
 					.datetime()
-					.default(() => new Date().toISOString())
+					.default(() => new Date().toISOString()),
+				session_id: z.number().optional(),
+				is_controlled_by_user: z.boolean()
 			}),
 		[]
 	);

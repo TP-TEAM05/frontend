@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { CarState } from 'state/car/carSlice';
+import ControllerIcon from 'components/ControllerIcon/ControllerIcon';
 
-export default function SessionCar(props: { car: CarState }) {
+export default function SessionCar(props: { car: CarState; controlledCarVin: string }) {
 	const car = props.car;
 
 	if (car === undefined) {
@@ -28,15 +29,20 @@ export default function SessionCar(props: { car: CarState }) {
 					&nbsp;
 				</div>
 				<div className="flex flex-col">
-					<div className="flex items-baseline">
-						<h2 className="text-primary font-semibold text-base leading-tight mr-2">{car.name}</h2>
-						<div
-							className={
-								'italic text-xs leading-tight ' +
-								(connected ? 'text-green-600' : 'text-neutral-500')
-							}>
-							{connected ? 'Available' : 'Offline'}
+					<div className="flex items-center">
+						<div className="flex items-baseline">
+							<h2 className="text-primary font-semibold text-base leading-tight mr-2">
+								{car.name}
+							</h2>
+							<div
+								className={
+									'italic text-xs leading-tight ' +
+									(connected ? 'text-green-600' : 'text-neutral-500')
+								}>
+								{connected ? 'Available' : 'Offline'}
+							</div>
 						</div>
+						{props.controlledCarVin === car.vin && connected && <ControllerIcon />}
 					</div>
 					<div className="flex flex-col w-full mt-1">
 						<span className="text-xs leading-tight">{car.vin}</span>

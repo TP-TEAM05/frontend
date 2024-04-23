@@ -9,17 +9,38 @@ import CarSidePanel from 'components/CarSidePanel/CarSidePanel';
 import SessionData from 'components/SessionData/SessionData';
 import { SessionViewMode } from 'state/session/sessionSlice';
 import { useSetViewMode } from 'sockets/sessions';
+import { useUpdateCar } from '../../sockets/cars';
 
 export default function Session() {
 	const { id } = useParams();
+	const updateCar = useUpdateCar();
 
-	const [controlledCarVin, setControlledCarVin] = useState('');
+	const controlledCarVin = useSelector(
+		(state: RootState) => state.cars.cars.find((car) => car.is_controlled_by_user)?.vin ?? ''
+	);
 
 	const [detailedCarVin, setDetailedCarVin] = useState<string | null>(null);
 
 	const session = useSelector((state: RootState) => {
 		return state.sessions.sessions.find((session) => session.id?.toString() === id);
 	});
+
+	const updateControlledCar = (vin: string) => {
+		if (controlledCarVin !== '') {
+			const controlledCar = { ...session!.cars.find((car) => car.vin === controlledCarVin)! };
+			controlledCar.is_controlled_by_user = false;
+			controlledCar.session_id = session!.id;
+
+			updateCar(controlledCar);
+		}
+
+		if (vin !== '') {
+			const newControlledCar = { ...session!.cars.find((car) => car.vin === vin)! };
+			newControlledCar.is_controlled_by_user = true;
+			newControlledCar.session_id = session!.id;
+			updateCar(newControlledCar);
+		}
+	};
 
 	const viewMode = useSelector((state: RootState) => {
 		return state.sessions.openedView;
@@ -71,7 +92,7 @@ export default function Session() {
 						detailedCar={session.cars.find((car) => car.vin === detailedCarVin) || null}
 						setDetailedCarVin={setDetailedCarVin}
 						controlledCarVin={controlledCarVin}
-						setControlledCarVin={setControlledCarVin}
+						setControlledCarVin={updateControlledCar}
 					/>
 				</div>
 			)}
@@ -107,7 +128,7 @@ export default function Session() {
 							<CarDetail
 								car={car}
 								controlledCarVin={controlledCarVin}
-								setControlledCarVin={setControlledCarVin}
+								setControlledCarVin={updateControlledCar}
 							/>
 						</div>
 					))}

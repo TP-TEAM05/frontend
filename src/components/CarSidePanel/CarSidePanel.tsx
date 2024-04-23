@@ -34,7 +34,7 @@ export default function CarSidePanel(props: {
 								key={car.vin}
 								className="cursor-pointer"
 								onClick={() => props.setDetailedCarVin(car.vin)}>
-								<SessionCar car={car} />
+								<SessionCar car={car} controlledCarVin={props.controlledCarVin} />
 							</div>
 						))}
 					</div>
