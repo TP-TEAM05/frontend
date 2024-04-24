@@ -5,6 +5,7 @@ import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
 import { Circle, LayersControl, MapContainer, Marker, TileLayer } from 'react-leaflet';
 import { SessionState, SessionViewMode } from 'state/session/sessionSlice';
 import { useSetViewMode } from 'sockets/sessions';
+import { ReactComponent as BarChartFillIcon } from 'assets/icons/bar_chart_fill.svg';
 
 export default function MapView(props: {
 	session: SessionState;
@@ -103,15 +104,7 @@ export default function MapView(props: {
 			<button
 				className="button all-cars-data secondary-button absolute top-3 right-52 px-2 text-base shadow-sm"
 				onClick={() => changeViewMode('session-data')}>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					fill="currentColor"
-					className="bi bi-bar-chart-fill mr-2"
-					viewBox="0 0 16 16">
-					<path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" />
-				</svg>
+				<BarChartFillIcon />
 				Session data
 			</button>
 			<button

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { CarState } from 'state/car/carSlice';
-import ControllerIcon from 'components/ControllerIcon/ControllerIcon';
+import { ReactComponent as ControllerIcon } from 'assets/icons/controller.svg';
 
 export default function SessionCar(props: { car: CarState; controlledCarVin: string }) {
 	const car = props.car;

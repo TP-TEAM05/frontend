@@ -10,8 +10,8 @@ import {
 	VEHICLE_STATE_TYPES,
 	VehicleStateTypes
 } from 'state/session/sessionSlice';
-import { ReactComponent as Close } from 'assets/icons/close.svg';
-import { ReactComponent as Settings } from 'assets/icons/settings.svg';
+import { ReactComponent as CloseIcon } from 'assets/icons/close.svg';
+import { ReactComponent as SettingsIcon } from 'assets/icons/settings.svg';
 
 export default function ChartWrapper(props: {
 	sessionId: string;
@@ -89,7 +89,7 @@ export default function ChartWrapper(props: {
 					<button
 						onClick={() => props.setSettingsOpened(props.settingsIndex)}
 						className="text-primary">
-						<Settings />
+						<SettingsIcon />
 					</button>
 					{props.settingsOpened === props.settingsIndex && (
 						<div className="absolute top-0 right-0 bg-white z-10">
@@ -97,7 +97,7 @@ export default function ChartWrapper(props: {
 								<button
 									onClick={() => props.setSettingsOpened(0)}
 									className="absolute top-1 right-1 h-8">
-									<Close />
+									<CloseIcon />
 								</button>
 								<div>
 									<div className="flex">

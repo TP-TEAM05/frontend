@@ -10,6 +10,7 @@ import SessionData from 'components/SessionData/SessionData';
 import { SessionViewMode } from 'state/session/sessionSlice';
 import { useSetViewMode } from 'sockets/sessions';
 import { useUpdateCar } from '../../sockets/cars';
+import { ReactComponent as ChevronDoubleRightIcon } from 'assets/icons/chevron_double_right.svg';
 
 export default function Session() {
 	const { id } = useParams();
@@ -64,22 +65,7 @@ export default function Session() {
 					<button
 						className="text-stone-800 absolute top-0 right-2 justify-end h-8"
 						onClick={() => changeViewMode('map')}>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="16"
-							height="16"
-							fill="currentColor"
-							className="bi bi-chevron-double-right"
-							viewBox="0 0 16 16">
-							<path
-								fillRule="evenodd"
-								d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"
-							/>
-							<path
-								fillRule="evenodd"
-								d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"
-							/>
-						</svg>
+						<ChevronDoubleRightIcon />
 					</button>
 				)}
 			</div>
@@ -105,22 +91,7 @@ export default function Session() {
 					<button
 						className="text-stone-800 absolute top-2 right-2"
 						onClick={() => changeViewMode('map')}>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="16"
-							height="16"
-							fill="currentColor"
-							className="bi bi-chevron-double-right"
-							viewBox="0 0 16 16">
-							<path
-								fillRule="evenodd"
-								d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708z"
-							/>
-							<path
-								fillRule="evenodd"
-								d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708z"
-							/>
-						</svg>
+						<ChevronDoubleRightIcon />
 					</button>
 					{session.cars.map((car, i) => (
 						<div

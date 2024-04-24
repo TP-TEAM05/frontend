@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
-import { ReactComponent as Satellite } from 'assets/icons/satellite.svg';
-import { ReactComponent as Controlled } from 'assets/icons/controlled.svg';
+import { ReactComponent as SatelliteIcon } from 'assets/icons/satellite.svg';
+import { ReactComponent as ControlledIcon } from 'assets/icons/controlled.svg';
 import { CarState } from 'state/car/carSlice';
-import ControllerIcon from 'components/ControllerIcon/ControllerIcon';
+import { ReactComponent as ControllerIcon } from 'assets/icons/controller.svg';
+import { ReactComponent as CompassIcon } from 'assets/icons/compass.svg';
 
 export default function CarDetail(props: {
 	car: CarState;
@@ -50,7 +51,7 @@ export default function CarDetail(props: {
 							{car.vehicleState?.latitude ?? '0.00'}, {car.vehicleState?.longitude ?? '0.00'}
 							<br />
 							&plusmn; {((car.vehicleState?.gps_horizontal_accuracy ?? 0) / 1000).toFixed(2)} m
-							<Satellite className="inline-block ms-3 me-1" height={16} />5
+							<SatelliteIcon className="inline-block ms-3 me-1" height={16} />5
 						</>
 					) : (
 						'GPS Unavailable'
@@ -59,16 +60,7 @@ export default function CarDetail(props: {
 				<span className="text-xs text-stone-800 mt-6 mb-1">
 					{car.vehicleState?.gps_direction.toFixed(0) ?? '0'}°
 				</span>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="27"
-					height="27"
-					viewBox="0 0 27 27"
-					fill="none">
-					<circle cx="13.5" cy="13.5" r="13.5" fill="#EAEAEA" />
-					<path d="M14 0L17.4641 13.5H10.5359L14 0Z" fill="#C33434" />
-					<path d="M14 27L17.4641 13.5H10.5359L14 27Z" fill="#CACACA" />
-				</svg>
+				<CompassIcon />
 				<span className="mt-6 text-sm">
 					Lidar: {car.vehicleState?.front_lidar.toFixed(2) ?? '0.00'} cm
 				</span>
@@ -101,7 +93,7 @@ export default function CarDetail(props: {
 						className="flex items-center mt-1 font-semibold text-stone-500"
 						onClick={() => props.setControlledCarVin('')}>
 						<span>Controlled</span>
-						<Controlled className="text-red-700 bi bi-x" />
+						<ControlledIcon className="text-red-700 bi bi-x" />
 					</button>
 				) : (
 					<button
