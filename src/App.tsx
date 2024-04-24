@@ -1,16 +1,16 @@
 import React, { Fragment } from 'react';
 import { ReactComponent as Logo } from 'assets/recofiit_logo.svg';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import NewSession from 'pages/NewSession/NewSession';
-import LoadSession from 'pages/LoadSession/LoadSession';
-import Home from 'pages/Home/Home';
-import Session from 'pages/Session/Session';
+import NewSession from 'pages/NewSession';
+import LoadSession from 'pages/LoadSession';
+import Home from 'pages/Home';
+import Session from 'pages/Session';
 import { useSockets } from 'sockets/sockets';
 import { Menu, Transition } from '@headlessui/react';
-import Cars from 'pages/Configuration/Cars/Cars';
-import Controllers from 'pages/Configuration/Controllers/Controllers';
-import CarConfigDetail from 'pages/CarConfigDetail/CarConfigDetail';
-import ControllerConfigDetail from 'pages/ControllerConfigDetail/ControllerConfigDetail';
+import Cars from 'pages/Configuration/Cars';
+import Controllers from 'pages/Configuration/Controllers';
+import CarConfigDetail from 'pages/Configuration/CarConfigDetail';
+import ControllerConfigDetail from 'pages/Configuration/ControllerConfigDetail';
 
 export default function App() {
 	useSockets();

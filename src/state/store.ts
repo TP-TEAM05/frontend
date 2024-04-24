@@ -1,10 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
-import carReducer from 'state/car/carSlice';
-import sessionReducer from 'state/session/sessionSlice';
-import firmwareReducer from 'state/firmware/firmwareSlice';
-import controllerReducer from 'state/controller/controllerSlice';
-import sensorReducer from 'state/sensor/sensorSlice';
-import socketOpenReducer from 'state/socketOpen/socketOpenSlice';
+import carReducer from 'state/carSlice';
+import sessionReducer from 'state/sessionSlice';
+import firmwareReducer from 'state/firmwareSlice';
+import controllerReducer from 'state/controllerSlice';
+import sensorReducer from 'state/sensorSlice';
+import socketOpenReducer from 'state/socketOpenSlice';
 
 export const store = configureStore({
 	reducer: {

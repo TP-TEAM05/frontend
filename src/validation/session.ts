@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SessionState } from 'state/session/sessionSlice';
+import { SessionState } from 'state/sessionSlice';
 import { useCarSchema } from './car';
 import { useCallback, useMemo } from 'react';
 

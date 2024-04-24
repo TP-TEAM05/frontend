@@ -1,9 +1,4 @@
-import {
-	addFirmware,
-	firmwareList,
-	FirmwareState,
-	removeFirmware
-} from 'state/firmware/firmwareSlice';
+import { addFirmware, firmwareList, FirmwareState, removeFirmware } from 'state/firmwareSlice';
 import { Message, useSendData } from './sockets';
 import { useValidateFirmware, useValidateFirmwares } from 'validation/firmware';
 import { useCallback } from 'react';
