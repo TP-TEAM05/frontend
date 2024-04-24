@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
+import { ReactComponent as Satellite } from 'assets/icons/satellite.svg';
+import { ReactComponent as Controlled } from 'assets/icons/controlled.svg';
 import { CarState } from 'state/car/carSlice';
 import ControllerIcon from 'components/ControllerIcon/ControllerIcon';
 
@@ -43,7 +45,16 @@ export default function CarDetail(props: {
 			</div>
 			<div className="my-8 flex flex-col items-center justify-center">
 				<div className="text-center text-stone-800 text-sm">
-					{car.vehicleState?.latitude ?? '0.00'}, {car.vehicleState?.longitude ?? '0.00'}
+					{car.vehicleState?.gps_available ? (
+						<>
+							{car.vehicleState?.latitude ?? '0.00'}, {car.vehicleState?.longitude ?? '0.00'}
+							<br />
+							&plusmn; {((car.vehicleState?.gps_horizontal_accuracy ?? 0) / 1000).toFixed(2)} m
+							<Satellite className="inline-block ms-3 me-1" height={16} />5
+						</>
+					) : (
+						'GPS Unavailable'
+					)}
 				</div>
 				<span className="text-xs text-stone-800 mt-6 mb-1">
 					{car.vehicleState?.gps_direction.toFixed(0) ?? '0'}°
@@ -85,39 +96,16 @@ export default function CarDetail(props: {
 				<span className="text-sm">km/h</span>
 			</div>
 			<div className="flex flex-col justify-center items-center">
-				<button className="button secondary-button w-48">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="20"
-						height="20"
-						fill="currentColor"
-						className="bi bi-camera-video mr-2"
-						viewBox="0 0 16 16">
-						<path
-							fillRule="evenodd"
-							d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5zm11.5 5.175 3.5 1.556V4.269l-3.5 1.556v4.35zM2 4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H2z"
-						/>
-					</svg>
-					Camera View
-				</button>
 				{props.controlledCarVin === car.vin && connected ? (
 					<button
 						className="flex items-center mt-1 font-semibold text-stone-500"
 						onClick={() => props.setControlledCarVin('')}>
 						<span>Controlled</span>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							width="28"
-							height="28"
-							fill="currentColor"
-							className="text-red-700 bi bi-x"
-							viewBox="0 0 16 16">
-							<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
-						</svg>
+						<Controlled className="text-red-700 bi bi-x" />
 					</button>
 				) : (
 					<button
-						className="mt-1 font-semibold text-primary"
+						className="button secondary-button w-48"
 						onClick={() => props.setControlledCarVin(car.vin)}
 						disabled={!connected}>
 						Take control

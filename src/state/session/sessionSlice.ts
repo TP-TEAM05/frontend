@@ -22,6 +22,8 @@ export interface VehicleState {
 	vin: string;
 	latitude: number;
 	longitude: number;
+	gps_horizontal_accuracy?: number;
+	gps_available: boolean;
 	gps_direction: number;
 	front_ultrasonic: number;
 	rear_ultrasonic: number;
@@ -128,7 +130,10 @@ const sessionSlice = createSlice({
 				const cars = [...session.cars];
 				const vehicleState = action.payload.update.vehicle;
 				vehicleState.timestamp = new Date().getTime() / 1000;
-
+				vehicleState.gps_horizontal_accuracy = 5000;
+				vehicleState.gps_available = !(
+					48 - vehicleState.latitude > 5 || 17 - vehicleState.longitude > 5
+				);
 				if (session.started_at && !session.ended_at) {
 					debounce(
 						(timeSpent) => {

@@ -86,7 +86,11 @@ export default function Session() {
 
 			{viewMode === 'map' && (
 				<div className="flex">
-					<MapView session={session} />
+					<MapView
+						session={session}
+						setDetailedCarVin={setDetailedCarVin}
+						detailedCarVin={detailedCarVin}
+					/>
 					<CarSidePanel
 						session={session}
 						detailedCar={session.cars.find((car) => car.vin === detailedCarVin) || null}

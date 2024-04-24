@@ -1,23 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { DivIcon, Util } from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
 import { ReactComponent as RacingCar } from 'assets/racing_car.svg';
-import { LayersControl, MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
+import { Circle, LayersControl, MapContainer, Marker, TileLayer } from 'react-leaflet';
 import { SessionState, SessionViewMode } from 'state/session/sessionSlice';
 import { useSetViewMode } from 'sockets/sessions';
 
-export default function MapView(props: { session: SessionState }) {
+export default function MapView(props: {
+	session: SessionState;
+	detailedCarVin: string | null;
+	setDetailedCarVin: React.Dispatch<React.SetStateAction<string | null>>;
+}) {
 	const session = props.session;
-
-	const [rotation, setRotation] = useState(0);
-
-	document.onkeydown = function (e) {
-		if (e.key === 'd') {
-			setRotation(rotation + 5);
-		} else if (e.key === 'a') {
-			setRotation(rotation - 5);
-		}
-	};
 
 	const setViewMode = useSetViewMode();
 
@@ -67,33 +61,44 @@ export default function MapView(props: { session: SessionState }) {
 				</LayersControl.BaseLayer>
 			</LayersControl>
 
-			{session.cars.map((car) =>
-				car.vehicleState?.latitude === undefined ? null : (
-					<Marker
-						key={car.vin}
-						position={[car.vehicleState?.latitude, car.vehicleState?.longitude]}
-						icon={
-							new DivIcon({
-								className: 'marker',
-								html: ReactDOMServer.renderToString(
-									<div className="marker">
-										<RacingCar
-											fill={car.color}
-											transform={'rotate(' + Util.formatNum(rotation, 0) + ')'}
-										/>
-									</div>
-								),
-								iconSize: [50, 50],
-								iconAnchor: [25, 25]
-							})
-						}>
-						<Popup>
-							{car.name}
-							<br />
-							{car.vin}
-						</Popup>
-					</Marker>
-				)
+			{session.cars.map(
+				(car) =>
+					car.vehicleState?.gps_available &&
+					car.vehicleState?.latitude !== undefined && (
+						<div key={car.vin}>
+							{car.vin == props.detailedCarVin && (
+								<Circle
+									center={[car.vehicleState?.latitude, car.vehicleState?.longitude]}
+									radius={(car.vehicleState?.gps_horizontal_accuracy ?? 0) / 1000}
+									pathOptions={{ color: '#238eff', weight: 2, fillOpacity: 0.4 }}
+								/>
+							)}
+							<Marker
+								eventHandlers={{
+									click: () => {
+										props.setDetailedCarVin(car.vin);
+									}
+								}}
+								position={[car.vehicleState?.latitude, car.vehicleState?.longitude]}
+								icon={
+									new DivIcon({
+										className: 'marker',
+										html: ReactDOMServer.renderToString(
+											<div className="marker">
+												<RacingCar
+													fill={car.color}
+													transform={
+														'rotate(' + Util.formatNum(car.vehicleState?.gps_direction, 0) + ')'
+													}
+												/>
+											</div>
+										),
+										iconSize: [50, 50],
+										iconAnchor: [25, 25]
+									})
+								}></Marker>
+						</div>
+					)
 			)}
 			<button
 				className="button all-cars-data secondary-button absolute top-3 right-52 px-2 text-base shadow-sm"
