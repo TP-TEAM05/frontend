@@ -25,6 +25,7 @@ export interface VehicleState {
 	gps_horizontal_accuracy?: number;
 	gps_available: boolean;
 	gps_direction: number;
+	gps_satellite_count?: number;
 	front_ultrasonic: number;
 	rear_ultrasonic: number;
 	front_lidar: number;
