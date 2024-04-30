@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNamespacesMapping } from './useNamespacesMapping';
 import { useDispatch } from 'react-redux';
-import { setOpen } from 'state/socketOpen/socketOpenSlice';
+import { setOpen } from 'state/socketOpenSlice';
 
 export const manager = new WebSocket(process.env.REACT_APP_WS_SERVER_GO as string);
 

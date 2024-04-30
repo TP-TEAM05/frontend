@@ -1,4 +1,4 @@
-import { addCar, carList, CarState, removeCar } from 'state/car/carSlice';
+import { addCar, carList, CarState, removeCar } from 'state/carSlice';
 import { Message, useSendData } from './sockets';
 import { useValidateCar, useValidateCars } from 'validation/car';
 import { useCallback } from 'react';

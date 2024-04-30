@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CarState } from 'state/car/carSlice';
+import { CarState } from 'state/carSlice';
 import { useCallback, useMemo } from 'react';
 
 export const useCarSchema = () =>

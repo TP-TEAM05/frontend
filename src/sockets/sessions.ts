@@ -8,7 +8,7 @@ import {
 	setViewMode,
 	UpdateVehicleState,
 	useSessionOutputMapping
-} from 'state/session/sessionSlice';
+} from 'state/sessionSlice';
 import { Message, useSendData } from './sockets';
 import { useCallback } from 'react';
 import { useValidateSession } from 'validation/session';

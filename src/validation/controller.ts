@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ControllerState } from 'state/controller/controllerSlice';
+import { ControllerState } from 'state/controllerSlice';
 import { useCallback, useMemo } from 'react';
 
 export const useControllerSchema = () =>

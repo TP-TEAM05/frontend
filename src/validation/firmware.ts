@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FirmwareState } from 'state/firmware/firmwareSlice';
+import { FirmwareState } from 'state/firmwareSlice';
 import { useCallback, useMemo } from 'react';
 
 export const useFirmwareSchema = () =>

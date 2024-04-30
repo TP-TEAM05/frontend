@@ -3,7 +3,7 @@ import {
 	controllerList,
 	ControllerState,
 	removeController
-} from 'state/controller/controllerSlice';
+} from 'state/controllerSlice';
 import { Message, useSendData } from './sockets';
 import { useValidateController, useValidateControllers } from 'validation/controller';
 import { useCallback } from 'react';

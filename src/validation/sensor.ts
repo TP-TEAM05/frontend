@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SensorState } from 'state/sensor/sensorSlice';
+import { SensorState } from 'state/sensorSlice';
 import { useCallback, useMemo } from 'react';
 
 export const sensorTypeOptions = [
