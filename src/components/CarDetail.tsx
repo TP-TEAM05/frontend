@@ -51,7 +51,8 @@ export default function CarDetail(props: {
 							{car.vehicleState?.latitude ?? '0.00'}, {car.vehicleState?.longitude ?? '0.00'}
 							<br />
 							&plusmn; {((car.vehicleState?.gps_horizontal_accuracy ?? 0) / 1000).toFixed(2)} m
-							<SatelliteIcon className="inline-block ms-3 me-1" height={16} />5
+							<SatelliteIcon className="inline-block ms-3 me-1" height={16} />
+							{car.vehicleState?.gps_satellite_count ?? 0}
 						</>
 					) : (
 						'GPS Unavailable'
