@@ -134,6 +134,7 @@ const sessionSlice = createSlice({
 				vehicleState.gps_available = !(
 					48 - vehicleState.latitude > 5 || 17 - vehicleState.longitude > 5
 				);
+				vehicleState.gps_direction /= 100000.0;
 				if (session.started_at && !session.ended_at) {
 					debounce(
 						(timeSpent) => {
