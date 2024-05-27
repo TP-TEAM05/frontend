@@ -15,7 +15,7 @@ export interface CarState {
 	lastVehicleStateUpdateTime?: number;
 	lastVehicleStateHistoryUpdateTime?: number;
 	vehicleStateHistory?: VehicleState[];
-	is_controlled_by_user: boolean;
+	is_controlled_by_user?: boolean;
 	session_id?: number;
 }
 
