@@ -30,7 +30,9 @@ export default function CarConfigForm(props: {
 		const submitData = {
 			name: data.name,
 			vin: props.car ? props.car.vin : data.vin,
-			color: data.color
+			color: data.color,
+			// TODO: Temporary solution, should be changed to a checkbox
+			is_controlled_by_user: true
 		};
 		let ret;
 
