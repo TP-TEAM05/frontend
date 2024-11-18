@@ -36,6 +36,9 @@ export interface VehicleState {
 	speed?: number;
 	timestamp?: number;
 	time_spent?: number;
+	voltage0: number;
+	voltage1: number;
+	voltage2: number;
 }
 
 export type VehicleStateTypes =

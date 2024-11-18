@@ -83,6 +83,16 @@ export default function CarDetail(props: {
 				<span className="text-sm">
 					US: {car.vehicleState?.rear_ultrasonic.toFixed(2) ?? '0.00'} cm
 				</span>
+				<span className="mt-1 text-sm">
+					Voltage0: {car.vehicleState?.voltage0.toFixed(2) ?? '0.00'} V
+				</span>
+				<span className="mt-1 text-sm">
+					Voltage1: {car.vehicleState?.voltage1.toFixed(2) ?? '0.00'} V
+				</span>
+				<span className="mt-1 text-sm">
+					Voltage2: {car.vehicleState?.voltage2.toFixed(2) ?? '0.00'} V
+				</span>
+
 				<span className="text-4xl text-primary mt-7">
 					{car.vehicleState?.speed?.toFixed(2) ?? '0.00'}
 				</span>
