@@ -2,8 +2,8 @@ import React, { useMemo } from 'react';
 import { CarState } from 'state/carSlice';
 import { ReactComponent as ControllerIcon } from 'assets/icons/controller.svg';
 
-export default function SessionCar(props: { car: CarState; controlledCarVin: string }) {
-	const car = props.car;
+export default function SessionCar(props: { car: CarState; isControlledByUser: boolean }) {
+	const { car, isControlledByUser } = props;
 
 	if (car === undefined) {
 		return <div />;
@@ -42,7 +42,7 @@ export default function SessionCar(props: { car: CarState; controlledCarVin: str
 								{connected ? 'Available' : 'Offline'}
 							</div>
 						</div>
-						{props.controlledCarVin === car.vin && connected && <ControllerIcon />}
+						{isControlledByUser && connected && <ControllerIcon />}
 					</div>
 					<div className="flex flex-col w-full mt-1">
 						<span className="text-xs leading-tight">{car.vin}</span>

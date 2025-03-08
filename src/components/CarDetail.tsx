@@ -28,6 +28,9 @@ export default function CarDetail(props: {
 		return tc > t.getTime() / 1000;
 	}, [car]);
 
+	const isControlledByUser =
+		car.vehicleState?.is_controlled_by_user || (props.controlledCarVin === car.vin && connected);
+
 	return (
 		<div className="CarDetail">
 			<div className="flex items-center">
@@ -42,7 +45,7 @@ export default function CarDetail(props: {
 					</h2>
 					<span className="block italic text-xs leading-tight text-neutral-500">{car.vin}</span>
 				</div>
-				{props.controlledCarVin === car.vin && connected && <ControllerIcon />}
+				{isControlledByUser && <ControllerIcon />}
 			</div>
 			<div className="my-8 flex flex-col items-center justify-center">
 				<div className="text-center text-stone-800 text-sm">
@@ -99,7 +102,7 @@ export default function CarDetail(props: {
 				<span className="text-sm">km/h</span>
 			</div>
 			<div className="flex flex-col justify-center items-center">
-				{props.controlledCarVin === car.vin && connected ? (
+				{isControlledByUser ? (
 					<button
 						className="flex items-center mt-1 font-semibold text-stone-500"
 						onClick={() => props.setControlledCarVin('')}>

@@ -39,6 +39,7 @@ export interface VehicleState {
 	voltage0: number;
 	voltage1: number;
 	voltage2: number;
+	is_controlled_by_user?: boolean;
 }
 
 export type VehicleStateTypes =
