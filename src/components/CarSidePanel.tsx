@@ -49,14 +49,15 @@ export default function CarSidePanel(props: {
 							Start session
 						</button>
 					) : null}
-					{session.ended_at === null && session.started_at !== null ? (
+					{session.ended_at === null && session.started_at !== null && (
 						<button
 							className="button danger-button absolute bottom-16 w-48 -translate-x-1/2 left-1/2"
 							onClick={onEndSession}>
 							<StopFillIcon />
 							End session
 						</button>
-					) : (
+					)}
+					{session.ended_at !== null && (
 						<div className="absolute bottom-8 w-72 text-center">Session ended</div>
 					)}
 				</>
