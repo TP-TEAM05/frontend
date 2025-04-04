@@ -20,11 +20,17 @@ RUN yarn build
 FROM nginx:stable-alpine
 
 # Remove the default Nginx configuration file
+RUN rm /etc/nginx/nginx.conf
 RUN rm /etc/nginx/conf.d/default.conf
+
+# Copy the main Nginx configuration
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Copy the server block configuration
+COPY default.conf /etc/nginx/conf.d/default.conf
 
 # Copy the build output from the builder stage
 COPY --from=builder /app/build /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
