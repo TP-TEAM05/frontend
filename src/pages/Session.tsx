@@ -61,6 +61,7 @@ export default function Session() {
 		<div className="new-session max-w-screen">
 			<div className="flex justify-center py-1 border-b border-b-neutral-300 relative">
 				<h1 className="text-center text-stone-800">{session.name}</h1>
+				{session.ended_at && <span className="text-sm text-gray-500 ml-2">(Ended)</span>}
 				{viewMode === 'session-data' && (
 					<button
 						className="text-stone-800 absolute top-0 right-2 justify-end h-8"

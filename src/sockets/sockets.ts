@@ -32,6 +32,7 @@ export const useSockets = () => {
 	return useEffect(() => {
 		manager.onopen = () => {
 			console.log('connected to go backend');
+			dispatch(setOpen(true));
 			manager.send(
 				JSON.stringify({
 					namespace: 'car',
@@ -53,7 +54,6 @@ export const useSockets = () => {
 					body: {}
 				})
 			);
-			dispatch(setOpen(true));
 		};
 
 		manager.onmessage = (message) => {

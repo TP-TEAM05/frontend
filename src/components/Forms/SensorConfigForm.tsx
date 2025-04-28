@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Input from 'components/Forms/FormComponents/Input';
 import Select from 'components/Forms/FormComponents/Select';
 import Modal from 'components/Modal';
@@ -28,12 +28,24 @@ export default function SensorConfigForm(props: {
 	const {
 		register,
 		handleSubmit,
-		// watch,
-		formState: { errors }
+		formState: { errors },
+		watch,
+		setValue
 	} = useForm<Inputs>();
 
 	const updateSensor = useUpdateSensor();
 	const createSensor = useCreateSensor();
+
+	// Watch for changes in the sensor_type field
+	const sensorType = watch('sensor_type');
+	const name = watch('name');
+
+	// Update the name field when sensor_type changes and name is empty
+	useEffect(() => {
+		if (sensorType) {
+			setValue('name', sensorType);
+		}
+	}, [sensorType, name, setValue]);
 
 	const onSubmit: SubmitHandler<Inputs> = (data) => {
 		const submitData = {

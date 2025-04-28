@@ -7,7 +7,8 @@ import {
 	SessionViewMode,
 	setViewMode,
 	UpdateVehicleState,
-	useSessionOutputMapping
+	useSessionOutputMapping,
+	setHistoricalMeasurements
 } from 'state/sessionSlice';
 import { Message, useSendData } from './sockets';
 import { useCallback } from 'react';
@@ -88,12 +89,38 @@ const useHandleLive = () => {
 	);
 };
 
+const useHandleMeasurements = () => {
+	const dispatch = useDispatch();
+	return useCallback(
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		(body: any) => {
+			if (!body) return;
+			const measurements = body.measurements || [];
+			const sampling = body.sampling;
+			const totalCount = body.total_count || 0;
+			const count = body.count || 0;
+
+			console.log(`Loaded ${count} measurements (${sampling})`);
+
+			dispatch(
+				setHistoricalMeasurements({
+					measurements,
+					sampling,
+					total_count: totalCount
+				})
+			);
+		},
+		[dispatch]
+	);
+};
+
 export const useGetSessionNamespace = () => {
 	const list = useHandleList();
 	const create = useHandleCreate();
 	const update = useHandleUpdate();
 	const del = useHandleDelete();
 	const live = useHandleLive();
+	const measurements = useHandleMeasurements();
 	return useCallback(
 		(m: Message) => {
 			switch (m.endpoint.split('/')[0]) {
@@ -115,11 +142,14 @@ export const useGetSessionNamespace = () => {
 				case 'live':
 					live(m.body, parseInt(m.endpoint.split('/')[1]));
 					break;
+				case 'measurements':
+					measurements(m.body);
+					break;
 				default:
 					console.error('[Session] unknown endpoint: ', m.endpoint);
 			}
 		},
-		[create, list]
+		[create, del, list, live, measurements, update]
 	);
 };
 
@@ -192,6 +222,21 @@ export const useDeleteSession = () => {
 			});
 		},
 		[send, validate]
+	);
+};
+
+export const useGetMeasurements = () => {
+	const send = useSendData();
+
+	return useCallback(
+		(sessionId: number) => {
+			send({
+				namespace: 'session',
+				endpoint: 'measurements',
+				body: { session_id: sessionId }
+			});
+		},
+		[send]
 	);
 };
 

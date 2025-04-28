@@ -14,7 +14,10 @@ export const sensorTypeOptions = [
 	'GPS_SPEED',
 	'GPS_DIRECTION',
 	'GPS_ADDITIONAL',
-	'MAGNETOMETER_DIRECTION'
+	'MAGNETOMETER_DIRECTION',
+	'VOLTAGE0',
+	'VOLTAGE1',
+	'VOLTAGE2'
 ];
 
 export const useSensorSchema = () =>

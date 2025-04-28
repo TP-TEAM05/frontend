@@ -7,6 +7,21 @@ export type SessionViewMode = 'map' | 'session-data' | 'all-cars';
 interface SessionsState {
 	sessions: SessionState[];
 	openedView: SessionViewMode;
+	historicalMeasurements: MeasurementData[];
+	samplingInfo: string | null;
+	totalMeasurementsCount: number;
+}
+
+// New interface for measurement data from completed sessions
+export interface MeasurementData {
+	car_session_id: number;
+	sensor_type: string;
+	sensor_id: number;
+	car_id: number;
+	vin: string;
+	data1: number;
+	data2: number;
+	created_at: string;
 }
 
 export interface SessionState {
@@ -54,7 +69,10 @@ export type VehicleStateTypes =
 	| 'speed_rear_left'
 	| 'speed_rear_right'
 	| 'speed'
-	| 'time_spent';
+	| 'time_spent'
+	| 'voltage0'
+	| 'voltage1'
+	| 'voltage2';
 
 export const VEHICLE_STATE_TYPES = [
 	'time_spent',
@@ -68,7 +86,10 @@ export const VEHICLE_STATE_TYPES = [
 	'gps_direction',
 	'front_ultrasonic',
 	'rear_ultrasonic',
-	'front_lidar'
+	'front_lidar',
+	'voltage0',
+	'voltage1',
+	'voltage2'
 ];
 export const VEHICLE_STATE_TYPE_NAMES = [
 	'Time',
@@ -82,7 +103,10 @@ export const VEHICLE_STATE_TYPE_NAMES = [
 	'GPS Direction',
 	'Front Ultrasonic',
 	'Rear Ultrasonic',
-	'Front Lidar'
+	'Front Lidar',
+	'Voltage 0',
+	'Voltage 1',
+	'Voltage 2'
 ];
 
 const breakpoints = [30, 60, 300, 600];
@@ -100,7 +124,10 @@ const HISTORY_MULTIPLIER = 2;
 
 const initialState: SessionsState = {
 	sessions: localStorage.getItem('sessions') ? JSON.parse(localStorage.getItem('sessions')!) : [],
-	openedView: 'map'
+	openedView: 'map',
+	historicalMeasurements: [], // Add new field for historical measurements
+	samplingInfo: null,
+	totalMeasurementsCount: 0
 };
 
 const sessionSlice = createSlice({
@@ -169,6 +196,19 @@ const sessionSlice = createSlice({
 					}
 				}
 			}
+		},
+		// Update the reducer to store sampling information
+		setHistoricalMeasurements(
+			state,
+			action: PayloadAction<{
+				measurements: MeasurementData[];
+				sampling?: string;
+				total_count?: number;
+			}>
+		) {
+			state.historicalMeasurements = action.payload.measurements;
+			state.samplingInfo = action.payload.sampling || null;
+			state.totalMeasurementsCount = action.payload.total_count || 0;
 		}
 	}
 });
@@ -208,8 +248,14 @@ function filterSavedData(oldHistory: VehicleState[]) {
 }
 
 export default sessionSlice.reducer;
-export const { sessionList, removeSession, addSession, setViewMode, saveMeasurement } =
-	sessionSlice.actions;
+export const {
+	sessionList,
+	removeSession,
+	addSession,
+	setViewMode,
+	saveMeasurement,
+	setHistoricalMeasurements
+} = sessionSlice.actions;
 
 export const useSessionOutputMapping = () => {
 	return useCallback((session: Partial<SessionState>) => {

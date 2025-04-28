@@ -6,12 +6,14 @@ import ScatterPlot from 'components/Charts/ScatterPlot';
 import { useSelector } from 'react-redux';
 import { RootState } from 'state/store';
 import {
+	MeasurementData,
 	VEHICLE_STATE_TYPE_NAMES,
 	VEHICLE_STATE_TYPES,
 	VehicleStateTypes
 } from 'state/sessionSlice';
 import { ReactComponent as CloseIcon } from 'assets/icons/close.svg';
 import { ReactComponent as SettingsIcon } from 'assets/icons/settings.svg';
+import { DateTime } from 'luxon';
 
 export default function ChartWrapper(props: {
 	sessionId: string;
@@ -23,6 +25,11 @@ export default function ChartWrapper(props: {
 		state.sessions.sessions.find((session) => session.id?.toString() === props.sessionId)
 	);
 
+	// Get historical measurements from state
+	const historicalMeasurements = useSelector(
+		(state: RootState) => state.sessions.historicalMeasurements
+	);
+
 	type ChartType = 'bar' | 'line' | 'scatter';
 	const [type, setType] = useState('line' as ChartType);
 
@@ -31,6 +38,99 @@ export default function ChartWrapper(props: {
 	const [labelColumn, setLabelColumn] = useState('time_spent' as VehicleStateTypes);
 
 	const data = useMemo(() => {
+		// For ended sessions, use historical measurements
+		if (session?.ended_at) {
+			const dataPerVin = new Map<string, MeasurementData[]>();
+
+			// Group measurements by car VIN
+			historicalMeasurements.forEach((measurement) => {
+				const carVin = measurement.vin;
+				if (!dataPerVin.has(carVin)) {
+					dataPerVin.set(carVin, []);
+				}
+				dataPerVin.get(carVin)?.push(measurement);
+			});
+
+			// Process data for each car
+			return session.cars.map((car) => {
+				const measurements = dataPerVin.get(car.vin) || [];
+
+				// Sort measurements by timestamp
+				measurements.sort((a, b) => {
+					const timeA = DateTime.fromISO(a.created_at);
+					const timeB = DateTime.fromISO(b.created_at);
+					return timeA.toMillis() - timeB.toMillis();
+				});
+
+				let earliestTimestamp: DateTime | null = null;
+				if (measurements.length > 0) {
+					earliestTimestamp = DateTime.fromISO(measurements[0].created_at);
+				}
+
+				// Create data points for chart
+				const processedData = measurements.map((measurement) => {
+					// Create a vehicle state-like object from the measurement data
+					const currentTimestamp = DateTime.fromISO(measurement.created_at);
+
+					// Calculate time_spent in seconds from the earliest timestamp
+					const time_spent = earliestTimestamp
+						? (currentTimestamp.toMillis() - earliestTimestamp.toMillis()) / 1000
+						: 0;
+
+					// Map sensor type to corresponding vehicle state property
+					let valueX: number = 0;
+					let valueY: number = 0;
+
+					const columnMapping: Record<string, string> = {
+						latitude: 'gps_location',
+						longitude: 'gps_location'
+					};
+
+					if (labelColumn === 'time_spent') {
+						valueX = time_spent;
+					} else if (
+						measurement.sensor_type.toLowerCase() === labelColumn ||
+						columnMapping[labelColumn] === measurement.sensor_type.toLowerCase()
+					) {
+						switch (labelColumn) {
+							case 'longitude':
+								valueX = measurement.data2;
+								console.log('measurement.data2', measurement.data2);
+								break;
+							default:
+								valueX = measurement.data1;
+								break;
+						}
+					}
+
+					if (dataColumn === 'time_spent') {
+						valueY = time_spent;
+					} else if (
+						measurement.sensor_type.toLowerCase() === dataColumn ||
+						columnMapping[dataColumn] === measurement.sensor_type.toLowerCase()
+					) {
+						switch (dataColumn) {
+							case 'longitude':
+								valueY = measurement.data2;
+								console.log('measurement.data2', measurement.data2);
+								break;
+							default:
+								valueY = measurement.data1;
+								break;
+						}
+					}
+
+					return { x: valueX, y: valueY }; // Placeholder for other label columns
+				});
+
+				return {
+					id: car.name,
+					data: processedData
+				};
+			});
+		}
+
+		// For active sessions, use the existing logic with vehicleStateHistory
 		return session!.cars.map((car) => {
 			const newestTimestamp = car.vehicleStateHistory?.reduce(
 				(acc, cur) => (cur.timestamp! > acc ? cur.timestamp! : acc),
@@ -63,7 +163,7 @@ export default function ChartWrapper(props: {
 					})
 			};
 		});
-	}, [session, type, timeSlot, dataColumn, labelColumn]);
+	}, [session, historicalMeasurements, type, timeSlot, dataColumn, labelColumn]);
 
 	const xLabel = useMemo(() => {
 		return VEHICLE_STATE_TYPE_NAMES[VEHICLE_STATE_TYPES.findIndex((v) => v == labelColumn)];
