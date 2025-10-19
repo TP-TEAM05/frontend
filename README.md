@@ -1,6 +1,6 @@
-# ReCoFIIT frontend
+# TP-TEAM05 frontend
 
-This repository contains the frontend for the ReCoFIIT project. 
+This repository contains the frontend for the TP-TEAM05 project. 
 It is a [React](https://reactjs.org/) application (with [TypeScript](https://www.typescriptlang.org/))
  that uses the [Tailwind CSS](https://tailwindcss.com/) library for styling,
 [React Router](https://reactrouter.com/) for routing, and the [Redux Toolkit](https://redux-toolkit.js.org/) for state management.
