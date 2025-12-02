@@ -5,6 +5,7 @@ import NewSession from 'pages/NewSession';
 import LoadSession from 'pages/LoadSession';
 import Home from 'pages/Home';
 import Session from 'pages/Session';
+import ManualControlPage from 'pages/ManualControlPage';
 import { useSockets } from 'sockets/sockets';
 import { Menu, Transition } from '@headlessui/react';
 import Cars from 'pages/Configuration/Cars';
@@ -72,6 +73,11 @@ export default function App() {
 								className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
 								New Session
 							</Link>
+							<Link
+								to="/manual-control"
+								className="font-semibold text-primary hover:text-primary-hover hidden sm:block px-2 ml-12">
+								Manual Control
+							</Link>
 						</>
 					)}
 				</div>
@@ -81,6 +87,7 @@ export default function App() {
 				<Route path="/new-session" Component={NewSession} />
 				<Route path="/load-session" Component={LoadSession} />
 				<Route path="/session/:id" Component={Session} />
+				<Route path="/manual-control" Component={ManualControlPage} />
 				<Route path="/configuration/cars" Component={Cars} />
 				<Route path="/configuration/controllers" Component={Controllers} />
 				<Route path="/car/:vin" Component={CarConfigDetail} />

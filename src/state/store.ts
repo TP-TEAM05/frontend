@@ -5,6 +5,7 @@ import firmwareReducer from 'state/firmwareSlice';
 import controllerReducer from 'state/controllerSlice';
 import sensorReducer from 'state/sensorSlice';
 import socketOpenReducer from 'state/socketOpenSlice';
+import manualControlReducer from 'state/manualControlSlice';
 
 export const store = configureStore({
 	reducer: {
@@ -13,7 +14,8 @@ export const store = configureStore({
 		firmwares: firmwareReducer,
 		controllers: controllerReducer,
 		sensors: sensorReducer,
-		socketOpen: socketOpenReducer
+		socketOpen: socketOpenReducer,
+		manualControl: manualControlReducer
 	}
 });
 
