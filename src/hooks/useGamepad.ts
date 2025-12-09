@@ -305,110 +305,193 @@
 //     return [state, controls];
 // }
 
+// import { useEffect, useRef, useState } from "react";
+
+// export interface GamepadState {
+//     connected: boolean;
+//     id: string | null;
+//     axes: number[];
+//     buttons: number[]; // store values, not booleans
+//     direction: number;
+//     speed: number;
+// }
+
+// export interface GamepadControls {
+//     direction: number; // -1..1
+//     speed: number;     // -1..1
+// }
+
+// const DEADZONE = 0.15;
+// const dz = (v: number) => (Math.abs(v) < DEADZONE ? 0 : v);
+
+// export function useGamepad(): [GamepadState, GamepadControls] {
+//     const [state, setState] = useState<GamepadState>({
+//         connected: false,
+//         id: null,
+//         axes: [],
+//         buttons: [],
+//         direction: 0,
+//         speed: 0,
+//     });
+
+//     const frame = useRef<number | null>(null);
+
+//     useEffect(() => {
+//         let running = true;
+
+//         const readGamepad = () => {
+//             if (!running) return;
+
+//             const pads = navigator.getGamepads
+//                 ? navigator.getGamepads()
+//                 : [];
+
+//             const gp = Array.from(pads).find((p) => p && p.connected);
+
+//             if (gp) {
+//                 const id = gp.id;
+
+//                 // Axes with deadzone
+//                 const axes = Array.from(gp.axes).map(dz);
+
+//                 // Buttons stored as ANALOG values (the key fix)
+//                 const buttons = gp.buttons.map((b) => b.value);
+
+//                 // ----- DIRECTION -----
+//                 const direction = axes[0] ?? 0;
+
+//                 // ----- SPEED -----
+//                 let speed = 0;
+
+//                 // 1️⃣ DS4 ANALOG TRIGGERS (buttons[6], buttons[7])
+//                 const l2 = buttons[6] ?? 0;
+//                 const r2 = buttons[7] ?? 0;
+
+//                 if (l2 !== 0 || r2 !== 0) {
+//                     speed = r2 - l2;
+//                 } else {
+//                     // 2️⃣ XINPUT ANALOG TRIGGERS (axes 2 & 5)
+//                     const lt = axes[2] ?? 0;
+//                     const rt = axes[5] ?? 0;
+
+//                     if (lt !== 0 || rt !== 0) {
+//                         speed = rt - lt;
+//                     }
+//                 }
+
+//                 // 3️⃣ FALLBACK: digital triggers if analog unavailable
+//                 if (speed === 0) {
+//                     const l2dig = gp.buttons[6]?.pressed ? 1 : 0;
+//                     const r2dig = gp.buttons[7]?.pressed ? 1 : 0;
+//                     speed = r2dig - l2dig;
+//                 }
+
+//                 setState({
+//                     connected: true,
+//                     id,
+//                     axes,
+//                     buttons,
+//                     direction,
+//                     speed,
+//                 });
+//             } else {
+//                 setState({
+//                     connected: false,
+//                     id: null,
+//                     axes: [],
+//                     buttons: [],
+//                     direction: 0,
+//                     speed: 0,
+//                 });
+//             }
+
+//             frame.current = requestAnimationFrame(readGamepad);
+//         };
+
+//         frame.current = requestAnimationFrame(readGamepad);
+
+//         return () => {
+//             running = false;
+//             if (frame.current) cancelAnimationFrame(frame.current);
+//         };
+//     }, []);
+
+//     const controls: GamepadControls = {
+//         direction: state.direction,
+//         speed: state.speed,
+//     };
+
+//     return [state, controls];
+// }
+
+
 import { useEffect, useRef, useState } from "react";
 
 export interface GamepadState {
     connected: boolean;
     id: string | null;
-    axes: number[];
-    buttons: number[]; // store values, not booleans
     direction: number;
     speed: number;
 }
 
 export interface GamepadControls {
-    direction: number; // -1..1
-    speed: number;     // -1..1
+    direction: number;
+    speed: number;
 }
 
 const DEADZONE = 0.15;
-const dz = (v: number) => (Math.abs(v) < DEADZONE ? 0 : v);
+const applyDZ = (v: number) => (Math.abs(v) < DEADZONE ? 0 : v);
 
 export function useGamepad(): [GamepadState, GamepadControls] {
     const [state, setState] = useState<GamepadState>({
         connected: false,
         id: null,
-        axes: [],
-        buttons: [],
         direction: 0,
-        speed: 0,
+        speed: 0
     });
 
     const frame = useRef<number | null>(null);
+    const lastUpdate = useRef<number>(0);
 
     useEffect(() => {
         let running = true;
 
-        const readGamepad = () => {
+        const poll = () => {
             if (!running) return;
 
-            const pads = navigator.getGamepads
-                ? navigator.getGamepads()
-                : [];
+            const pads = navigator.getGamepads?.() ?? [];
+            const gp = Array.from(pads).find(p => p && p.connected);
 
-            const gp = Array.from(pads).find((p) => p && p.connected);
+            const now = performance.now();
+            const shouldUpdate = now - lastUpdate.current > 100; // 10Hz
 
-            if (gp) {
-                const id = gp.id;
+            if (gp && shouldUpdate) {
+                lastUpdate.current = now;
 
-                // Axes with deadzone
-                const axes = Array.from(gp.axes).map(dz);
+                const axes = gp.axes.map(applyDZ);
+                const buttons = gp.buttons.map(b => b.value);
 
-                // Buttons stored as ANALOG values (the key fix)
-                const buttons = gp.buttons.map((b) => b.value);
-
-                // ----- DIRECTION -----
+                // sticks
                 const direction = axes[0] ?? 0;
 
-                // ----- SPEED -----
+                // triggers
                 let speed = 0;
-
-                // 1️⃣ DS4 ANALOG TRIGGERS (buttons[6], buttons[7])
-                const l2 = buttons[6] ?? 0;
-                const r2 = buttons[7] ?? 0;
-
-                if (l2 !== 0 || r2 !== 0) {
-                    speed = r2 - l2;
-                } else {
-                    // 2️⃣ XINPUT ANALOG TRIGGERS (axes 2 & 5)
-                    const lt = axes[2] ?? 0;
-                    const rt = axes[5] ?? 0;
-
-                    if (lt !== 0 || rt !== 0) {
-                        speed = rt - lt;
-                    }
-                }
-
-                // 3️⃣ FALLBACK: digital triggers if analog unavailable
-                if (speed === 0) {
-                    const l2dig = gp.buttons[6]?.pressed ? 1 : 0;
-                    const r2dig = gp.buttons[7]?.pressed ? 1 : 0;
-                    speed = r2dig - l2dig;
-                }
+                const L2 = buttons[6] ?? 0;
+                const R2 = buttons[7] ?? 0;
+                speed = R2 - L2;
 
                 setState({
                     connected: true,
-                    id,
-                    axes,
-                    buttons,
+                    id: gp.id,
                     direction,
-                    speed,
-                });
-            } else {
-                setState({
-                    connected: false,
-                    id: null,
-                    axes: [],
-                    buttons: [],
-                    direction: 0,
-                    speed: 0,
+                    speed
                 });
             }
 
-            frame.current = requestAnimationFrame(readGamepad);
+            frame.current = requestAnimationFrame(poll);
         };
 
-        frame.current = requestAnimationFrame(readGamepad);
+        frame.current = requestAnimationFrame(poll);
 
         return () => {
             running = false;
@@ -416,10 +499,5 @@ export function useGamepad(): [GamepadState, GamepadControls] {
         };
     }, []);
 
-    const controls: GamepadControls = {
-        direction: state.direction,
-        speed: state.speed,
-    };
-
-    return [state, controls];
+    return [state, state];
 }

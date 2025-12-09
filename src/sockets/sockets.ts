@@ -12,17 +12,34 @@ export interface Message {
 	error?: object;
 }
 
+// export const useSendData = () => {
+// 	if (manager.readyState !== manager.OPEN) {
+// 		console.warn('Socket not ready');
+// 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// 		return (_: Message) => {
+// 			return undefined;
+// 		};
+// 	}
+// 	return (data: Message) => {
+// 		manager.send(JSON.stringify(data));
+// 	};
+// };
+
+const queue: Message[] = [];
+
+manager.onopen = () => {
+    queue.forEach(msg => manager.send(JSON.stringify(msg)));
+    queue.length = 0;
+};
+
 export const useSendData = () => {
-	if (manager.readyState !== manager.OPEN) {
-		console.warn('Socket not ready');
-		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		return (_: Message) => {
-			return undefined;
-		};
-	}
-	return (data: Message) => {
-		manager.send(JSON.stringify(data));
-	};
+    return (data: Message) => {
+        if (manager.readyState === WebSocket.OPEN) {
+            manager.send(JSON.stringify(data));
+        } else {
+            queue.push(data);
+        }
+    };
 };
 
 export const useSockets = () => {
@@ -78,3 +95,7 @@ export const useSockets = () => {
 		};
 	}, []);
 };
+
+// Expose websocket globally for debugging
+// @ts-ignore
+window.wsManager = manager;

@@ -30,12 +30,14 @@ export default function ManualControl() {
 		const THRESHOLD = 0.05;
 
 		const interval = setInterval(() => {
+			console.log("interval tick", controls.direction, controls.speed);
 			const directionChanged =
 				Math.abs(controls.direction - lastSentCommand.current.direction) > THRESHOLD;
 			const speedChanged =
 				Math.abs(controls.speed - lastSentCommand.current.speed) > THRESHOLD;
 
 			if (directionChanged || speedChanged) {
+				console.log("sending command...");  // TEMP LOG
 				sendManualControl(controlledVin, controls.direction, controls.speed);
 				lastSentCommand.current = {
 					direction: controls.direction,
@@ -44,8 +46,17 @@ export default function ManualControl() {
 			}
 		}, SEND_INTERVAL);
 
+		// let last = Date.now();
+
+		// const interval = setInterval(() => {
+		// 	const now = Date.now();
+		// 	console.log("Δ", now - last);
+		// 	last = now;
+		// }, 100);
+
 		return () => clearInterval(interval);
-	}, [isActive, controlledVin, controls, sendManualControl]);
+	// }, [isActive, controlledVin, controls, sendManualControl]);
+	}, [isActive, controlledVin, sendManualControl]);
 
 	const handleStartControl = (vin: string) => {
 		if (!gamepadConnected) {
